@@ -135,10 +135,17 @@
             link: { label: "GitHub ↗", url: REPO_ELEC }
           },
           {
-            tag: "MODELING & OS",
-            date: "2024–2026",
-            title: "高频遗传因子挖掘 & DanXi",
-            desc: "华东杯 AlphaTree 遗传搜索将 Extreme-Ret60 IC 提至 +0.0495；长期参与复旦校园应用 DanXi（Swift）开源维护。",
+            tag: "QUANT MODELING",
+            date: "2026.05",
+            title: "高频符号因子挖掘与收益预测",
+            desc: "华东杯数学建模竞赛，面向 3,417 万条高频数据搭建 AlphaTree 遗传搜索与分层集成，将 Extreme-Ret60 IC 提至 +0.0495。",
+            link: null
+          },
+          {
+            tag: "OPEN SOURCE · SWIFT",
+            date: "2024–至今",
+            title: "旦挞（DanXi）复旦校园客户端",
+            desc: "参与复旦校园社区 Swift 客户端架构重构与性能瓶颈优化，降低 Bug 反馈率 15%。",
             link: { label: "DanXi-swift ↗", url: REPO_DANXI }
           }
         ],
@@ -265,10 +272,17 @@
             link: { label: "GitHub ↗", url: REPO_ELEC }
           },
           {
-            tag: "MODELING & OS",
-            date: "2024–2026",
-            title: "AlphaTree GP & DanXi-swift",
-            desc: "East China Cup genetic alpha mining (Extreme-Ret60 IC +0.0495) and open-source Swift maintenance for Fudan's DanXi app.",
+            tag: "QUANT MODELING",
+            date: "May 2026",
+            title: "Symbolic Alpha Mining & HF Forecasting",
+            desc: "East China Cup; engineered 44 predictive alphas via AlphaTree genetic programming across 34.17M samples, lifting Extreme-Ret60 IC to +0.0495.",
+            link: null
+          },
+          {
+            tag: "OPEN SOURCE · SWIFT",
+            date: "2024–Present",
+            title: "DanXi Fudan Campus App",
+            desc: "Contributed Swift refactoring and performance fixes to Fudan's open-source campus community app, cutting bug feedback by 15%.",
             link: { label: "DanXi-swift ↗", url: REPO_DANXI }
           }
         ],
