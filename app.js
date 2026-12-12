@@ -640,11 +640,8 @@
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     const t = CONTENT[state.lang];
-    const label = state.theme === "dark" ? t.themeToLight : t.themeToDark;
-    ["theme-toggle", "m-theme-toggle"].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = label;
-    });
+    const el = document.getElementById("theme-toggle");
+    if (el) el.textContent = state.theme === "dark" ? t.themeToLight : t.themeToDark;
   }
 
   function showToast(msg) {
@@ -812,43 +809,30 @@
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.title = t.pageTitle;
 
-    ["lang-en", "m-lang-en"].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle("active", state.lang === "en");
-    });
-    ["lang-zh", "m-lang-zh"].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle("active", state.lang === "zh");
-    });
+    document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
+    document.getElementById("lang-zh").classList.toggle("active", state.lang === "zh");
     applyTheme();
 
-    // Sidebar & Mobile Brand
-    document.getElementById("mobile-brand").textContent = t.sidebar.name;
-    document.getElementById("side-name").textContent = t.sidebar.name;
-    document.getElementById("side-alt-name").textContent = t.sidebar.altName;
-    document.getElementById("side-affil").innerHTML = t.sidebar.affil;
+    // Top Nav
+    document.getElementById("nav-links").innerHTML = t.sidebar.nav.slice(1).map(function (n) {
+      return '<a href="' + n.href + '">' + n.label + "</a>";
+    }).join("") + '<a href="cv.html?lang=' + state.lang + '">' + (state.lang === "zh" ? "学术简历 ↗" : "CV ↗") + "</a>";
 
-    document.getElementById("side-meta").innerHTML = t.sidebar.meta.map(function (m) {
-      if (m.action === "copyEmail") {
-        return '<button type="button" class="side-meta-link" data-copy-email="1"><span class="k">' + m.k + '</span><span class="v">' + m.v + "</span></button>";
-      }
-      const href = m.href === "cv.html" ? "cv.html?lang=" + state.lang : m.href;
-      const attrs = m.href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : "";
-      return '<a class="side-meta-link" href="' + href + '"' + attrs + '><span class="k">' + m.k + '</span><span class="v">' + m.v + "</span></a>";
-    }).join("");
-
-    document.getElementById("side-nav").innerHTML = t.sidebar.nav.map(function (n, idx) {
-      return '<a href="' + n.href + '" class="' + (idx === 0 ? "active" : "") + '"><span class="idx">' + n.idx + "</span><span>" + n.label + "</span></a>";
-    }).join("");
-
-    // Opening Statement
-    document.getElementById("opening-kicker").textContent = t.opening.kicker;
-    document.getElementById("opening-headline").textContent = t.opening.headline;
-    document.getElementById("opening-bio").innerHTML = t.opening.bio;
-    document.getElementById("opening-actions").innerHTML =
+    // Hero Banner (Option A)
+    document.getElementById("hero-kicker").innerHTML = state.lang === "zh"
+      ? '复旦大学 高分子科学系 · <a href="' + LAB_URL + '" target="_blank" rel="noopener noreferrer">Polyorder 课题组（刘一新教授）↗</a>'
+      : 'Fudan University · <a href="' + LAB_URL + '" target="_blank" rel="noopener noreferrer">Polyorder Lab (Prof. Yi-Xin Liu) ↗</a>';
+    document.getElementById("hero-name").textContent = t.sidebar.name;
+    document.getElementById("hero-alt-name").textContent = t.sidebar.altName;
+    document.getElementById("hero-tagline").textContent = t.opening.headline;
+    document.getElementById("hero-actions").innerHTML =
       '<a class="btn-crimson" href="cv.html?lang=' + state.lang + '">' + t.opening.btnCv + "</a>" +
-      '<a class="btn-outline" href="' + ARXIV_URL + '" target="_blank" rel="noopener noreferrer">' + t.opening.btnArxiv + "</a>" +
-      '<button type="button" class="btn-outline" data-copy-email="1">' + t.opening.btnEmail + "</button>";
+      '<a class="btn-ghost" href="' + ARXIV_URL + '" target="_blank" rel="noopener noreferrer">arXiv:2610.20374 ↗</a>' +
+      '<a class="btn-ghost" href="' + GITHUB_URL + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
+      '<button type="button" class="btn-ghost" data-copy-email="1">' + t.opening.btnEmail + "</button>";
+
+    // Intro Bio + Connected 01 ── 02 ── 03 Axis
+    document.getElementById("intro-bio").innerHTML = t.opening.bio;
 
     document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1025,8 +1009,15 @@
     }).join("");
 
     // Footer
-    document.getElementById("col-footer").innerHTML =
-      "<span>" + t.footerLeft + "</span><span>" + t.footerRight + "</span>";
+    document.getElementById("site-footer").innerHTML =
+      "<span>" + t.footerLeft + "</span>" +
+      '<div class="footer-links">' +
+        '<a href="' + LAB_URL + '" target="_blank" rel="noopener noreferrer">Polyorder Lab ↗</a>' +
+        '<a href="' + ARXIV_URL + '" target="_blank" rel="noopener noreferrer">arXiv ↗</a>' +
+        '<a href="' + GITHUB_URL + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
+        '<a href="cv.html?lang=' + state.lang + '">CV ↗</a>' +
+        '<a href="mailto:' + EMAIL + '">Email ↗</a>' +
+      "</div>";
   }
 
   function setupScrollSpy() {
@@ -1038,34 +1029,27 @@
           current = sections[i].id;
         }
       }
-      document.querySelectorAll("#side-nav a").forEach(function (a) {
+      document.querySelectorAll("#nav-links a").forEach(function (a) {
         a.classList.toggle("active", a.getAttribute("href") === "#" + current);
       });
     }, { passive: true });
   }
 
   function bindLangTheme() {
-    function setLang(l) {
-      state.lang = l;
-      localStorage.setItem("hp_lang", l);
+    document.getElementById("lang-en").addEventListener("click", function () {
+      state.lang = "en";
+      localStorage.setItem("hp_lang", "en");
       render();
-    }
-    function toggleTheme() {
+    });
+    document.getElementById("lang-zh").addEventListener("click", function () {
+      state.lang = "zh";
+      localStorage.setItem("hp_lang", "zh");
+      render();
+    });
+    document.getElementById("theme-toggle").addEventListener("click", function () {
       state.theme = state.theme === "light" ? "dark" : "light";
       localStorage.setItem("hp_theme", state.theme);
       applyTheme();
-    }
-    ["lang-en", "m-lang-en"].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("click", function () { setLang("en"); });
-    });
-    ["lang-zh", "m-lang-zh"].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("click", function () { setLang("zh"); });
-    });
-    ["theme-toggle", "m-theme-toggle"].forEach(function (id) {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("click", toggleTheme);
     });
   }
 
