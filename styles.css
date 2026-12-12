@@ -1558,6 +1558,33 @@ html[lang="zh-CN"] .cv-entry-sub {
   height: auto;
 }
 
+.plot-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 15;
+  display: none;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--navy);
+  border-radius: 3px;
+  padding: 6px 9px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-float);
+  white-space: nowrap;
+}
+
+.plot-tooltip .tt-hd {
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 2px;
+}
+
+.plot-tooltip .tt-muted {
+  color: var(--text-muted);
+}
+
 .slider-box {
   margin-top: 14px;
   padding: 12px 14px;

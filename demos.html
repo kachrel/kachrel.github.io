@@ -6,7 +6,7 @@
   <title>Polymer Graph × RPA Interactive Demo — Xiyue Zhang</title>
   <meta name="description" content="Interactive browser playground for block copolymer topology graphs, 5-layer GINE message passing, and exact Gaussian-chain RPA instability limits (arXiv:2610.20374)." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2316284c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='28' font-weight='700'%3EXZ%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261213-11" />
+  <link rel="stylesheet" href="styles.css?v=20261213-12" />
 </head>
 <body>
   <header class="site-nav">
@@ -86,8 +86,9 @@
               <span id="spinodal-title"></span>
               <span class="plot-legend" id="spinodal-legend"></span>
             </div>
-            <div class="svg-stage">
-              <svg id="spinodal-svg" viewBox="0 0 560 220" role="img" aria-label="Spinodal curve"></svg>
+            <div class="svg-stage" id="spinodal-stage">
+              <svg id="spinodal-svg" viewBox="0 0 560 220" role="img" aria-label="Spinodal curve" style="cursor:crosshair;"></svg>
+              <div class="plot-tooltip" id="spinodal-tip"></div>
             </div>
           </div>
 
@@ -96,8 +97,9 @@
               <span id="scatter-title"></span>
               <span class="plot-legend" id="scatter-legend"></span>
             </div>
-            <div class="svg-stage">
-              <svg id="scatter-svg" viewBox="0 0 560 175" role="img" aria-label="RPA inverse structure factor"></svg>
+            <div class="svg-stage" id="scatter-stage">
+              <svg id="scatter-svg" viewBox="0 0 560 175" role="img" aria-label="RPA inverse structure factor" style="cursor:crosshair;"></svg>
+              <div class="plot-tooltip" id="scatter-tip"></div>
             </div>
           </div>
         </div>
@@ -112,6 +114,6 @@
     <div class="site-footer-inner" id="demo-footer"></div>
   </footer>
 
-  <script src="demo_rpa.js?v=20261213-11"></script>
+  <script src="demo_rpa.js?v=20261213-12"></script>
 </body>
 </html>

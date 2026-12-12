@@ -486,7 +486,10 @@
     fA: 0.45,
     layer: 2,
     playing: true,
-    spinodalCurve: []
+    spinodalCurve: [],
+    lastRpaPoint: null,
+    spinodalGeom: null,
+    scatterGeom: null
   };
 
   let animTimer = null;
@@ -707,7 +710,15 @@
       html += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="' + c.curveMain + '" stroke="#ffffff" stroke-width="1.5" />';
     }
 
+    // Dynamic hover crosshair layer
+    html += '<g id="spinodal-hover-g" style="display:none; pointer-events:none;">' +
+      '<line id="spinodal-hx" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ph) + '" stroke="' + c.vStroke + '" stroke-width="1" stroke-dasharray="3 2" opacity="0.7" />' +
+      '<circle id="spinodal-hdot-ref" cx="0" cy="0" r="3.5" fill="' + c.refLine + '" stroke="#ffffff" stroke-width="1.2" />' +
+      '<circle id="spinodal-hdot" cx="0" cy="0" r="4.8" fill="' + c.vStroke + '" stroke="#ffffff" stroke-width="1.5" />' +
+    "</g>";
+
     svg.innerHTML = html;
+    state.spinodalGeom = { W: W, H: H, padL: padL, padR: padR, padT: padT, padB: padB, pw: pw, ph: ph, yMin: yMin, yMax: yMax };
   }
 
   function renderScatterSVG(rpaPoint) {
@@ -771,12 +782,183 @@
     html += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + boxW + '" height="18" rx="3" fill="' + c.nodeFill + '" stroke="' + c.A + '" stroke-width="1" opacity="0.95" />';
     html += '<text x="' + (bx + boxW / 2).toFixed(1) + '" y="' + (by + 12.5).toFixed(1) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="' + c.A + '">' + lblText + "</text>";
 
+    // Dynamic hover crosshair layer
+    html += '<g id="scatter-hover-g" style="display:none; pointer-events:none;">' +
+      '<line id="scatter-hx" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ph) + '" stroke="' + c.curveMain + '" stroke-width="1" stroke-dasharray="3 2" opacity="0.75" />' +
+      '<circle id="scatter-hdot" cx="0" cy="0" r="4.5" fill="' + c.curveMain + '" stroke="#ffffff" stroke-width="1.5" />' +
+    "</g>";
+
     svg.innerHTML = html;
+    state.scatterGeom = { W: W, H: H, padL: padL, padR: padR, padT: padT, padB: padB, pw: pw, ph: ph, kMin: kMin, kMax: kMax, yMin: yMin, yMax: yMax };
+  }
+
+  function placeTooltip(tipEl, stageEl, px, py) {
+    const sw = stageEl.clientWidth;
+    const sh = stageEl.clientHeight;
+    tipEl.style.display = "block";
+    const tw = tipEl.offsetWidth || 160;
+    const th = tipEl.offsetHeight || 60;
+    let left = px + 14;
+    if (left + tw > sw - 8) left = Math.max(8, px - tw - 14);
+    let top = py - th - 10;
+    if (top < 8) top = Math.min(sh - th - 8, py + 12);
+    tipEl.style.left = left + "px";
+    tipEl.style.top = top + "px";
+  }
+
+  function bindPlotInteractions() {
+    const spSvg = document.getElementById("spinodal-svg");
+    const spStage = document.getElementById("spinodal-stage");
+    const spTip = document.getElementById("spinodal-tip");
+
+    function handleSpinodalMove(clientX, clientY) {
+      const g = state.spinodalGeom;
+      const pts = state.spinodalCurve;
+      if (!g || !pts.length) return;
+      const rect = spSvg.getBoundingClientRect();
+      const xSvg = ((clientX - rect.left) / rect.width) * g.W;
+      const fRaw = 0.1 + ((xSvg - g.padL) / g.pw) * 0.8;
+      if (fRaw < 0.12 || fRaw > 0.88) {
+        hideSpinodalHover();
+        return;
+      }
+
+      // Snap to nearest computed point
+      let best = pts[0];
+      let bestD = Infinity;
+      for (let i = 0; i < pts.length; i++) {
+        const d = Math.abs(pts[i].f - fRaw);
+        if (d < bestD) { bestD = d; best = pts[i]; }
+      }
+      let refBest = AB_REF_CURVE[0];
+      let refD = Infinity;
+      for (let i = 0; i < AB_REF_CURVE.length; i++) {
+        const d = Math.abs(AB_REF_CURVE[i].f - best.f);
+        if (d < refD) { refD = d; refBest = AB_REF_CURVE[i]; }
+      }
+
+      const sx = g.padL + ((best.f - 0.1) / 0.8) * g.pw;
+      const sy = g.padT + g.ph - ((Math.min(g.yMax, best.chi) - g.yMin) / (g.yMax - g.yMin)) * g.ph;
+      const syRef = g.padT + g.ph - ((Math.min(g.yMax, refBest.chi) - g.yMin) / (g.yMax - g.yMin)) * g.ph;
+
+      const hg = document.getElementById("spinodal-hover-g");
+      if (hg) {
+        hg.style.display = "block";
+        const hx = document.getElementById("spinodal-hx");
+        hx.setAttribute("x1", sx.toFixed(1));
+        hx.setAttribute("x2", sx.toFixed(1));
+        const hd = document.getElementById("spinodal-hdot");
+        hd.setAttribute("cx", sx.toFixed(1));
+        hd.setAttribute("cy", sy.toFixed(1));
+        const hr = document.getElementById("spinodal-hdot-ref");
+        hr.setAttribute("cx", sx.toFixed(1));
+        hr.setAttribute("cy", syRef.toFixed(1));
+      }
+
+      const delta = best.chi - refBest.chi;
+      const isZh = state.lang === "zh";
+      spTip.innerHTML =
+        '<div class="tt-hd">f_A = ' + best.f.toFixed(2) + "</div>" +
+        "<div>" + (isZh ? "当前 (χN)*: " : "Cur (χN)*: ") + "<strong>" + best.chi.toFixed(2) + "</strong></div>" +
+        "<div>" + (isZh ? "失稳波数 k*R_g: " : "k* R_g: ") + "<strong>" + best.k.toFixed(2) + "</strong></div>" +
+        '<div class="tt-muted">' + (isZh ? "AB 基准: " : "AB Ref: ") + refBest.chi.toFixed(2) + " (" + (delta >= 0 ? "+" : "") + delta.toFixed(2) + ")</div>" +
+        '<div class="tt-muted">' + (isZh ? "点击曲线跳转该 f_A" : "Click to set f_A") + "</div>";
+
+      placeTooltip(spTip, spStage, clientX - rect.left, clientY - rect.top);
+    }
+
+    function hideSpinodalHover() {
+      const hg = document.getElementById("spinodal-hover-g");
+      if (hg) hg.style.display = "none";
+      spTip.style.display = "none";
+    }
+
+    spSvg.addEventListener("mousemove", function (e) { handleSpinodalMove(e.clientX, e.clientY); });
+    spSvg.addEventListener("mouseleave", hideSpinodalHover);
+    spSvg.addEventListener("click", function (e) {
+      const g = state.spinodalGeom;
+      if (!g) return;
+      const rect = spSvg.getBoundingClientRect();
+      const xSvg = ((e.clientX - rect.left) / rect.width) * g.W;
+      const fClicked = 0.1 + ((xSvg - g.padL) / g.pw) * 0.8;
+      const clamped = Math.max(0.14, Math.min(0.86, Math.round(fClicked * 100) / 100));
+      state.fA = clamped;
+      document.getElementById("fa-slider").value = String(clamped);
+      renderDynamicViews();
+    });
+
+    const scSvg = document.getElementById("scatter-svg");
+    const scStage = document.getElementById("scatter-stage");
+    const scTip = document.getElementById("scatter-tip");
+
+    function handleScatterMove(clientX, clientY) {
+      const g = state.scatterGeom;
+      const rpa = state.lastRpaPoint;
+      if (!g || !rpa) return;
+      const rect = scSvg.getBoundingClientRect();
+      const xSvg = ((clientX - rect.left) / rect.width) * g.W;
+      const kVal = g.kMin + ((xSvg - g.padL) / g.pw) * (g.kMax - g.kMin);
+      if (kVal < g.kMin || kVal > g.kMax) {
+        hideScatterHover();
+        return;
+      }
+
+      const q = kVal * kVal;
+      const invS = evalChiN(q, rpa.scaled, rpa.dMat);
+      const sx = g.padL + ((kVal - g.kMin) / (g.kMax - g.kMin)) * g.pw;
+      const sy = g.padT + g.ph - ((Math.min(g.yMax, Math.max(g.yMin, invS)) - g.yMin) / (g.yMax - g.yMin)) * g.ph;
+
+      const hg = document.getElementById("scatter-hover-g");
+      if (hg) {
+        hg.style.display = "block";
+        const hx = document.getElementById("scatter-hx");
+        hx.setAttribute("x1", sx.toFixed(1));
+        hx.setAttribute("x2", sx.toFixed(1));
+        const hd = document.getElementById("scatter-hdot");
+        hd.setAttribute("cx", sx.toFixed(1));
+        hd.setAttribute("cy", sy.toFixed(1));
+      }
+
+      const isZh = state.lang === "zh";
+      scTip.innerHTML =
+        '<div class="tt-hd">k R_g = ' + kVal.toFixed(2) + "</div>" +
+        "<div>S⁻¹(k)/2 = <strong>" + (invS < 9999 ? invS.toFixed(2) : ">9999") + "</strong></div>" +
+        '<div class="tt-muted">' + (isZh ? "q = (kR_g)²: " : "q = (kR_g)²: ") + q.toFixed(2) + "</div>" +
+        '<div class="tt-muted">' + (isZh ? "对应尺度 D/R_g: " : "Scale D/R_g: ") + ((2 * Math.PI) / kVal).toFixed(2) + "</div>";
+
+      placeTooltip(scTip, scStage, clientX - rect.left, clientY - rect.top);
+    }
+
+    function hideScatterHover() {
+      const hg = document.getElementById("scatter-hover-g");
+      if (hg) hg.style.display = "none";
+      scTip.style.display = "none";
+    }
+
+    scSvg.addEventListener("mousemove", function (e) { handleScatterMove(e.clientX, e.clientY); });
+    scSvg.addEventListener("mouseleave", hideScatterHover);
+  }
+
+  function renderLayerControlsAndGraph() {
+    const t = TEXT[state.lang];
+    document.getElementById("layer-pills").innerHTML = t.layers.map(function (ly, i) {
+      return '<button type="button" class="layer-pill ' + (i === state.layer ? "active" : "") + '" data-layer="' + i + '">' + ly.tag + "</button>";
+    }).join("");
+    document.querySelectorAll("[data-layer]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.layer = Number(btn.getAttribute("data-layer"));
+        renderLayerControlsAndGraph();
+      });
+    });
+    document.getElementById("gine-note").textContent = t.layers[state.layer].note;
+    document.getElementById("play-btn").textContent = state.playing ? t.pause : t.play;
+    renderGraphSVG(state.lastRpaPoint);
   }
 
   function renderDynamicViews() {
     const t = TEXT[state.lang];
     const rpaPoint = solveRPAPoint(state.arch.nNodes, state.arch.edges, state.fA);
+    state.lastRpaPoint = rpaPoint;
     const refPoint = solveRPAPoint(PRESETS[0].nNodes, PRESETS[0].edges, state.fA);
 
     document.getElementById("fa-val").textContent = "f_A = " + state.fA.toFixed(2) + " · f_B = " + (1 - state.fA).toFixed(2);
@@ -810,20 +992,7 @@
       );
     }).join("");
 
-    // Layer pills & note
-    document.getElementById("layer-pills").innerHTML = t.layers.map(function (ly, i) {
-      return '<button type="button" class="layer-pill ' + (i === state.layer ? "active" : "") + '" data-layer="' + i + '">' + ly.tag + "</button>";
-    }).join("");
-    document.querySelectorAll("[data-layer]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.layer = Number(btn.getAttribute("data-layer"));
-        renderDynamicViews();
-      });
-    });
-    document.getElementById("gine-note").textContent = t.layers[state.layer].note;
-    document.getElementById("play-btn").textContent = state.playing ? t.pause : t.play;
-
-    renderGraphSVG(rpaPoint);
+    renderLayerControlsAndGraph();
     renderSpinodalSVG(rpaPoint);
     renderScatterSVG(rpaPoint);
   }
@@ -919,7 +1088,7 @@
     animTimer = setInterval(function () {
       if (!state.playing) return;
       state.layer = (state.layer + 1) % 6;
-      renderDynamicViews();
+      renderLayerControlsAndGraph();
     }, 1500);
   }
 
@@ -927,6 +1096,7 @@
     initPrefs();
     recomputeCurve();
     renderAll();
+    bindPlotInteractions();
     startAnim();
 
     const slider = document.getElementById("fa-slider");
@@ -938,7 +1108,7 @@
 
     document.getElementById("play-btn").addEventListener("click", function () {
       state.playing = !state.playing;
-      renderDynamicViews();
+      renderLayerControlsAndGraph();
     });
 
     document.getElementById("lang-en").addEventListener("click", function () {
