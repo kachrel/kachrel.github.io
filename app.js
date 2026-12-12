@@ -96,17 +96,6 @@
             summary: "10:00 决策时点 1,913 维特征经行业/市值中性化后 OOF 日频 IC 达 0.1123；全约束 Top-50 组合累计扣费净收益 +225.70%（Sharpe 0.998），10% 下尾分类 Transformer 将 Sharpe 提至 1.158、回撤收窄至 -25.32%。"
           },
           {
-            tab: "量函科技 · 中证 800 有向图",
-            venue: "量函科技量化研究实习 · 2025.01–2026.10 锁定盲测",
-            badge: "2026.05 – 2026.08",
-            title: "中证 800 申万先验有向图指数增强（五相位并行）",
-            figures: [
-              { tab: "四年净值与五相位超额", src: "assets/fig_quant_lianghan_csi800.png", alt: "中证 800 申万有向图指增净值与五相位超额", cap: "量函科技 · 中证 800 申万有向图指增四年净值与五相位超额" },
-              { tab: "有向图模型架构", src: "assets/fig_quant_lianghan_arch.png", alt: "申万先验有向图架构图", cap: "量函科技 · Qlib Alpha158 + 申万 PIT 四支路有向门控图架构" }
-            ],
-            summary: "申万 PIT 行业先验与成交额有向门控图网络结合 8 折因果滚动重训，1.5bp/8bp 双费率均 5/5 全相位跑赢中证 800；盲测年化 +13.88%、超额 +10.16%/年（无图 MLP 仅 +0.54%），最大回撤 14.06%。"
-          },
-          {
             tab: "量函科技 · 行业 ETF 轮动",
             venue: "量函科技量化研究实习 · 2023–2026 开发与盲测串联",
             badge: "2026.05 – 2026.08",
@@ -233,17 +222,6 @@
               { tab: "59-Path Sharpe Frontier", src: "assets/fig_quant_gaowei_frontier.png", alt: "59-path net Sharpe frontier", cap: "Gaowei Private Fund · Risk-Return & Net Sharpe Frontier across 59 Paths" }
             ],
             summary: "Neutralized 1,913 intraday & daily features lifted 5-fold OOF IC to 0.1123; execution-constrained Top-50 replay reached +225.70% net return (Sharpe 0.998), while a 10% lower-tail Factor Transformer achieved Sharpe 1.158 and MaxDD -25.32%."
-          },
-          {
-            tab: "Lianghan · CSI 800 GNN",
-            venue: "Lianghan Technology Internship · 2025.01–2026.10 Blind Test",
-            badge: "May – Aug 2026",
-            title: "Shenwan Industry-Hierarchy Directed Lead-Lag GNN Index Enhancement",
-            figures: [
-              { tab: "4-Yr NAV & 5-Phase Excess", src: "assets/fig_quant_lianghan_csi800.png", alt: "CSI 800 directed GNN 4-year NAV and 5-phase excess", cap: "Lianghan Technology · CSI 800 Directed GNN 4-Year NAV & 5-Phase Excess" },
-              { tab: "Directed GNN Architecture", src: "assets/fig_quant_lianghan_arch.png", alt: "Shenwan directed GNN architecture", cap: "Lianghan Technology · Qlib Alpha158 + 4-Branch Shenwan Directed GNN" }
-            ],
-            summary: "Point-in-time Shenwan directed gated GNN with 8-fold causal retraining beat CSI 800 in 5/5 phases at both 1.5bp and 8bp fees: +13.88% ann., +10.16%/yr excess (vs. +0.54% graph-free MLP), MaxDD 14.06%."
           },
           {
             tab: "Lianghan · Sector ETF",

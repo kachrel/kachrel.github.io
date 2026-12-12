@@ -74,9 +74,9 @@
           role: "Quantitative Research Intern, Shanghai",
           date: "2026.05 – 2026.08",
           bullets: [
-            "Designed a <strong>point-in-time Shenwan industry-hierarchy directed lead-lag GNN</strong> with Qlib Alpha158 (158→32 bottleneck + 5-step GRU) and <strong>8-fold causal rolling retraining</strong> (5-day purge, 3-seed ensemble) on CSI 800; beat CSI 800 in <strong>5/5 rebalance phases</strong> during 2025.01–2026.10 locked blind test (<strong>+13.88% ann., +10.16% excess/yr</strong> vs. +0.54% graph-free MLP, CAPM Alpha +11.34%, Beta 0.53, Sharpe +0.95, MaxDD 14.06% at 1.5bp);",
-            "Evaluated <strong>6 signals × 5 risk layers (90 configs)</strong> across CSI 300, CSI 800, and 64 sector ETFs; selected a 16-feature GRU with IC-MSE loss, Top-5/8 rank buffer, 10% drawdown/MA20 brake, and 5-phase execution achieving <strong>+30.52% ann.</strong> (+19.91% Alpha, IR +2.08, Sharpe +1.27, beating benchmark in 15/22 months);",
-            "Stress-tested strategy robustness via <strong>36-parameter plateau</strong> (+25.1%–+32.8% ann.), <strong>20bp one-way slippage</strong> (+12.50% ann.), <strong>Top-20 trade exclusion</strong> (+15.78% ann.), and <strong>1,540-ETF survivor-free index deduplication</strong> (463-ETF Top-10/20 portfolio cut MaxDD to 11.44%, +25.46% ann., Calmar 2.23)."
+            "Evaluated <strong>6 signals × 5 risk layers (90 configs)</strong> across broad-index and 64 pure sector ETF universes; selected a <strong>16-feature causal GRU with IC-MSE loss</strong>, Top-5/8 rank buffer, 10% drawdown/MA20 brake, and 5-phase parallel execution achieving <strong>+30.52% ann.</strong> during 2025.01–2026.10 locked blind test (<strong>+19.91% Alpha, IR +2.08, Sharpe +1.27</strong>, MaxDD 18.96%, beating benchmark in 15/22 months);",
+            "Stress-tested strategy robustness via <strong>36-parameter plateau</strong> (+25.1%–+32.8% ann.), <strong>20bp one-way slippage</strong> (+12.50% ann.), <strong>Top-20 trade exclusion</strong> (+15.78% ann.), and permanent Top-5 ETF removal (+12.56% ann.), ruling out outlier-trade dependence;",
+            "Extended the framework to a <strong>1,540-ETF survivor-free full-market universe</strong> with causal index-tracking deduplication (463-ETF dedup pool + Top-10/20 rank buffer), cutting MaxDD to <strong>11.44%</strong> with <strong>+25.46% ann.</strong> and <strong>Calmar 2.23</strong>."
           ]
         }
       ],
@@ -209,9 +209,9 @@
           role: "量化研究实习生，上海",
           date: "2026.05 – 2026.08",
           bullets: [
-            "<strong>中证 800 申万有向图指增：</strong>构建 <strong>申万 PIT 一二级行业先验与成交额有向门控图网络</strong>，结合 Qlib Alpha158（158→32 瓶颈 + 5 步 GRU）与 <strong>8 折半年严格因果滚动重训</strong>（5 日 Purge、3 种子集成）；2025.01–2026.10 锁定盲测期 <strong>5/5 全相位跑赢中证 800</strong>，1.5bp 费率下年化 <strong>+13.88%、超额 +10.16%/年</strong>（无图 MLP 仅 +0.54%），CAPM Alpha +11.34%、Beta 0.53、Sharpe +0.95、最大回撤 14.06%；",
-            "<strong>行业 ETF 轮动与机构级归因：</strong>完成 <strong>6 信号 × 5 风控（90 组）</strong>控制变量对照，锁定 64 只行业 ETF 的 16 维因果 GRU + Top-5/8 缓冲带 + 10% 回撤/MA20 刹车与五相位并行方案，盲测年化 <strong>+30.52%</strong>（Alpha +19.91%、IR +2.08、Sharpe +1.27，22 个月中 15 个月跑赢）；",
-            "<strong>极端压力测试与扩池去重审计：</strong>通过 <strong>36 组双参高原</strong>（+25.1%–+32.8%/年）、<strong>单边 20bp 滑点</strong>（+12.50%/年）、<strong>事前禁买 Top-20 交易消融</strong>（+15.78%/年）及 <strong>1,540 只零幸存者偏差 ETF 因果去重</strong>（463 只去重池将回撤压至 11.44%、年化 +25.46%、卡玛 2.23）。"
+            "<strong>行业 ETF 轮动与机构级归因：</strong>完成 <strong>6 信号底座 × 5 风控层（90 组）</strong>控制变量对照，锁定 64 只纯净行业 ETF 的 <strong>16 维因果量价 GRU（IC-MSE 联合损失）</strong>+ Top-5/8 排名缓冲带 + 10% 回撤/MA20 动态刹车与五相位并行方案，双边 0.08% 佣金下 2025.01–2026.10 锁定盲测年化 <strong>+30.52%</strong>（相对等权基准 <strong>Alpha +19.91%、IR +2.08、Sharpe +1.27</strong>、回撤 18.96%，22 个月中 15 个月跑赢）；",
+            "<strong>极端压力测试与收益归因审计：</strong>完成 <strong>36 组双参高原检验</strong>（五相位年化全落 +25.1%–+32.8%）、<strong>单边 20bp 滑点压测</strong>（仍达 +12.50%/年）及<strong>最赚钱交易消融</strong>（事前禁买 Top-20 笔顺延替补仍达 +15.78%/年、永久剔除 Top-5 只 ETF 仍有 +12.56%/年），排除单笔暴击依赖；",
+            "<strong>全市场扩池与跟踪指数因果去重：</strong>在全市场 <strong>1,540 只零幸存者偏差 ETF</strong> 上验证跟踪指数因果去重，463 只股票去重池 + Top-10/20 缓冲将回撤压至 <strong>11.44%</strong>，实现盲测年化 <strong>+25.46%、卡玛比率 2.23</strong>。"
           ]
         }
       ],
