@@ -1,158 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xiyue Zhang (张曦月) — Academic Homepage</title>
-  <meta name="description" content="Academic homepage of Xiyue Zhang (张曦月), M.S. student in Polymer Condensed Matter Physics at Fudan University. Research in AI for Science, Graph Neural Networks, Physics-Informed ML, GPU Kernel Optimization, and Quantitative ML." />
-  <meta property="og:title" content="Xiyue Zhang (张曦月) — Academic Homepage" />
-  <meta property="og:description" content="M.S. Student at Fudan University · AI for Science (GNN / PINN / Polymer Physics) · GPU Systems & Quantitative ML" />
+  <title>张曦月 Xiyue Zhang — 个人主页</title>
+  <meta name="description" content="张曦月 (Xiyue Zhang)，复旦大学高分子科学系在读硕士，研究方向涵盖 AI for Science、高分子图表示学习（GNN）、物理信息神经网络（PINN/SCFT）、GPU 算子优化与量化机器学习。" />
+  <meta property="og:title" content="张曦月 Xiyue Zhang — Academic Homepage" />
+  <meta property="og:description" content="Fudan University · Graph Representation Learning & Physics-Informed AI for Complex Polymer Systems" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5cab'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='28' font-weight='700'%3EXZ%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5cab'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='27' font-weight='700'%3EXZ%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Sticky Top Navigation Bar -->
+  <!-- Subtle Polymer Chain Margin Decoration -->
+  <svg class="bg-mesh left" viewBox="0 0 240 1200" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 40 C 120 110, 40 280, 150 380 C 230 455, 60 600, 130 740 C 195 870, 30 1010, 140 1180" stroke="currentColor" stroke-width="1.2" />
+    <path d="M40 -10 C 10 170, 190 250, 85 440 C -5 600, 195 720, 75 940 C 20 1040, 110 1120, 60 1210" stroke="currentColor" stroke-width="1" />
+    <path d="M-10 210 C 90 190, 180 310, 95 495 C 35 625, 160 800, 20 980" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6" />
+    <circle cx="85" cy="440" r="3.5" fill="currentColor" />
+    <circle cx="150" cy="380" r="3" fill="currentColor" />
+    <circle cx="130" cy="740" r="3.5" fill="currentColor" />
+    <circle cx="75" cy="940" r="3" fill="currentColor" />
+  </svg>
+  <svg class="bg-mesh right" viewBox="0 0 240 1200" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 40 C 120 110, 40 280, 150 380 C 230 455, 60 600, 130 740 C 195 870, 30 1010, 140 1180" stroke="currentColor" stroke-width="1.2" />
+    <path d="M40 -10 C 10 170, 190 250, 85 440 C -5 600, 195 720, 75 940 C 20 1040, 110 1120, 60 1210" stroke="currentColor" stroke-width="1" />
+    <path d="M-10 210 C 90 190, 180 310, 95 495 C 35 625, 160 800, 20 980" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6" />
+    <circle cx="85" cy="440" r="3.5" fill="currentColor" />
+    <circle cx="150" cy="380" r="3" fill="currentColor" />
+    <circle cx="130" cy="740" r="3.5" fill="currentColor" />
+    <circle cx="75" cy="940" r="3" fill="currentColor" />
+  </svg>
+
+  <!-- Minimal Sticky Top Navigation -->
   <header class="topbar-outer">
     <div class="topbar-inner">
-      <div class="brand-row">
-        <a href="#sec-about" class="brand-title" id="brand-title">Xiyue Zhang</a>
-        <nav class="anchor-links" id="nav-links" aria-label="Section navigation"></nav>
-      </div>
-      <div class="topbar-right">
-        <div class="seg-switch" role="group" aria-label="Language switch">
-          <button type="button" id="lang-en" data-lang="en">EN</button>
-          <button type="button" id="lang-zh" data-lang="zh">中文</button>
+      <a href="#top" class="brand-mark" id="brand-mark">Xiyue Zhang<span>.</span></a>
+      <nav class="top-nav" id="top-nav" aria-label="Primary navigation"></nav>
+      <div class="top-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">☾</button>
+        <div class="lang-pill" role="group" aria-label="Language switch">
+          <button type="button" id="lang-en">EN</button>
+          <button type="button" id="lang-zh">中文</button>
         </div>
-        <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">☀ Light</button>
-        <button type="button" class="btn btn-blue" id="print-cv-btn">Print CV</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- Hero / Profile Section -->
-    <section id="sec-about" class="card section sec-anchor">
-      <div class="hero-grid">
-        <div class="avatar-frame">
+  <main class="page-wrap" id="top">
+    <!-- Hero Editorial Card -->
+    <section id="about" class="hero-card sec-anchor">
+      <div class="hero-header">
+        <div class="hero-identity">
+          <div class="hero-name-row">
+            <h1 class="hero-name" id="hero-name"></h1>
+            <span class="hero-subname" id="hero-subname"></span>
+          </div>
+          <div class="hero-role" id="hero-role"></div>
+          <div class="hero-lab" id="hero-lab"></div>
+        </div>
+        <div class="hero-avatar">
           <img src="assets/avatar.jpg" alt="Portrait of Xiyue Zhang" loading="eager" />
         </div>
-        <div>
-          <div class="hero-top">
-            <div class="hero-name-group">
-              <h1 class="hero-name" id="hero-name"></h1>
-              <span class="hero-alt-name" id="hero-alt-name"></span>
-            </div>
-            <span class="pill green" id="hero-status"></span>
-          </div>
-          <div class="hero-affil" id="hero-affil"></div>
-          <p class="hero-bio" id="hero-bio"></p>
-          <div class="tag-row" id="hero-tags"></div>
-          <div class="action-row" id="hero-actions"></div>
-        </div>
       </div>
+
+      <h2 class="hero-headline" id="hero-headline"></h2>
+      <p class="hero-bio" id="hero-bio"></p>
+
+      <div class="hero-actions" id="hero-actions"></div>
     </section>
 
-    <!-- 4-Card Academic & Engineering Snapshot -->
-    <section class="kpi-grid section" id="kpi-grid" aria-label="Key academic highlights"></section>
+    <!-- In-Page Section Sub-Navigation -->
+    <nav class="subnav-strip" id="subnav-strip" aria-label="In-page sections"></nav>
 
-    <!-- Research Pillars (#sec-gates 3-column card layout) -->
-    <section id="sec-research" class="card section sec-anchor">
-      <div class="card-hd">
-        <div class="card-hd-left">
-          <h2 class="card-title" id="research-title"></h2>
-          <span class="pill blue" id="research-pill"></span>
-        </div>
-        <span class="card-sub" id="research-sub"></span>
+    <!-- Section 1: Representative Papers & Research -->
+    <section id="publications" class="editorial-sec sec-anchor">
+      <div class="sec-head">
+        <h2 class="sec-title" id="pub-sec-title"></h2>
+        <a class="sec-more" id="pub-sec-more" href="https://arxiv.org/abs/2610.20374" target="_blank" rel="noopener noreferrer"></a>
       </div>
-      <div class="info-banner" id="research-banner"></div>
-      <div class="gates-grid" id="research-grid"></div>
+
+      <div class="rep-grid" id="rep-grid"></div>
+
+      <h3 class="sub-group-title" id="other-works-title"></h3>
+      <div class="minimal-pub-list" id="other-works-list"></div>
+      <p class="footnote" id="pub-footnote"></p>
     </section>
 
-    <!-- Publications & Preprints -->
-    <section id="sec-publications" class="card section sec-anchor">
-      <div class="card-hd">
-        <div class="card-hd-left">
-          <h2 class="card-title" id="pub-title"></h2>
-          <span class="pill green" id="pub-pill"></span>
-        </div>
-        <span class="card-sub" id="pub-sub"></span>
+    <!-- Section 2: Research & Industry Projects -->
+    <section id="projects" class="editorial-sec sec-anchor">
+      <div class="sec-head">
+        <h2 class="sec-title" id="proj-sec-title"></h2>
+        <a class="sec-more" id="proj-sec-more" href="cv.html"></a>
       </div>
-      <div class="pub-list" id="pub-list"></div>
+      <div id="org-projects"></div>
     </section>
 
-    <!-- News & Experience Split / Stacked -->
-    <section id="sec-news" class="card section sec-anchor">
-      <div class="card-hd">
-        <div class="card-hd-left">
-          <h2 class="card-title" id="news-title"></h2>
-          <span class="pill" id="news-pill"></span>
-        </div>
-        <span class="card-sub" id="news-sub"></span>
+    <!-- Section 3: Honors & Awards -->
+    <section id="honors" class="editorial-sec sec-anchor">
+      <div class="sec-head">
+        <h2 class="sec-title" id="honors-sec-title"></h2>
       </div>
-      <div class="journal-feed" id="news-feed"></div>
+      <div class="honors-list" id="honors-list"></div>
     </section>
 
-    <!-- Research & Quantitative Experience -->
-    <section id="sec-experience" class="card section sec-anchor">
-      <div class="card-hd">
-        <div class="card-hd-left">
-          <h2 class="card-title" id="exp-title"></h2>
-          <div class="seg-group" id="exp-filters"></div>
-        </div>
-        <span class="card-sub" id="exp-sub"></span>
+    <!-- Section 4: Academic Timeline & Activities -->
+    <section id="timeline" class="editorial-sec sec-anchor">
+      <div class="sec-head">
+        <h2 class="sec-title" id="tl-sec-title"></h2>
       </div>
-      <div class="exp-list" id="exp-list"></div>
+      <div class="timeline" id="tl-list"></div>
     </section>
 
-    <!-- Selected Projects & Competitions -->
-    <section id="sec-projects" class="card section sec-anchor">
-      <div class="card-hd">
-        <div class="card-hd-left">
-          <h2 class="card-title" id="proj-title"></h2>
-          <span class="pill amber" id="proj-pill"></span>
-        </div>
-        <span class="card-sub" id="proj-sub"></span>
-      </div>
-      <div class="proj-grid" id="proj-grid"></div>
-    </section>
-
-    <!-- Education, Honors & Technical Stack -->
-    <section id="sec-education" class="two-col section sec-anchor">
-      <div class="card">
-        <div class="card-hd">
-          <div class="card-hd-left">
-            <h2 class="card-title" id="edu-title"></h2>
-            <span class="pill blue" id="edu-pill"></span>
-          </div>
-        </div>
-        <div id="edu-list"></div>
-        <div style="margin-top: 16px;">
-          <div class="check-title" id="honors-heading"></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr id="honors-thead"></tr>
-              </thead>
-              <tbody id="honors-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-hd">
-          <div class="card-hd-left">
-            <h2 class="card-title" id="skills-title"></h2>
-            <span class="pill" id="skills-pill"></span>
-          </div>
-        </div>
-        <div id="skills-list"></div>
-      </div>
-    </section>
+    <!-- Bottom External Links Strip & Footer -->
+    <div class="bottom-links" id="bottom-links"></div>
+    <footer class="site-footer" id="site-footer"></footer>
   </main>
 
-  <footer class="site-footer" id="site-footer"></footer>
+  <!-- Figure Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <span class="lightbox-cap" id="lightbox-cap"></span>
+        <button type="button" class="icon-btn" id="lightbox-close" aria-label="Close">✕</button>
+      </div>
+      <div class="lightbox-img-box">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
