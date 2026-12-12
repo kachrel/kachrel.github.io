@@ -158,11 +158,11 @@
       honors: {
         title: "荣誉与奖项",
         items: [
-          { year: "2026.09", title: "壁仞飞翔杯线下 SUPA 黑客松 · 人气奖（3,000+ 人中入选 29 人决赛）", org: "上海 AI Lab × 壁仞科技", url: BIREN_HACKATHON_URL },
-          { year: "2026.07", title: "壁仞飞翔杯·模型与算子挑战赛 · 三等奖", org: "上海 AI Lab × 壁仞科技", url: BIREN_TRACK_URL },
-          { year: "2025", title: "复旦大学硕士优秀奖学金", org: "复旦大学", url: "" },
-          { year: "2023.09", title: "全国大学生数学建模竞赛（CUMCM）· 上海赛区二等奖", org: "上海市工业与应用数学学会", url: "" },
-          { year: "2022–2024", title: "复旦大学本科生二等、三等奖学金", org: "复旦大学", url: "" }
+          { year: "2026.09", title: "壁仞飞翔杯线下 SUPA 黑客松 · 人气奖（3,000+ 人中入选 29 人决赛）", org: "上海 AI Lab × 壁仞科技", url: BIREN_HACKATHON_URL, linkLabel: "官方报道 ↗" },
+          { year: "2026.07", title: "壁仞飞翔杯·模型与算子挑战赛 · 三等奖", org: "上海 AI Lab × 壁仞科技", url: BIREN_TRACK_URL, linkLabel: "赛事官网 ↗" },
+          { year: "2025", title: "复旦大学硕士优秀奖学金", org: "复旦大学", url: "", linkLabel: "" },
+          { year: "2023.09", title: "全国大学生数学建模竞赛（CUMCM）· 上海赛区二等奖", org: "上海市工业与应用数学学会", url: "", linkLabel: "" },
+          { year: "2022–2024", title: "复旦大学本科生二等、三等奖学金", org: "复旦大学", url: "", linkLabel: "" }
         ]
       },
       timeline: {
@@ -341,11 +341,11 @@
       honors: {
         title: "Honors & Awards",
         items: [
-          { year: "2026.09", title: "BIREN GPU Hackathon Popularity Award (29/3,000+ On-Site Finalist)", org: "Shanghai AI Lab × BIREN", url: BIREN_HACKATHON_URL },
-          { year: "2026.07", title: "BIREN GPU Model & Operator Challenge — Third Prize", org: "Shanghai AI Lab × BIREN", url: BIREN_TRACK_URL },
-          { year: "2025", title: "Graduate Excellence Scholarship", org: "Fudan University", url: "" },
-          { year: "2023.09", title: "CUMCM — Shanghai Second Prize", org: "CSIAM Shanghai", url: "" },
-          { year: "2022–2024", title: "Undergraduate 2nd & 3rd Prize Scholarships", org: "Fudan University", url: "" }
+          { year: "2026.09", title: "BIREN GPU Hackathon Popularity Award (29/3,000+ On-Site Finalist)", org: "Shanghai AI Lab × BIREN", url: BIREN_HACKATHON_URL, linkLabel: "Official Report ↗" },
+          { year: "2026.07", title: "BIREN GPU Model & Operator Challenge — Third Prize", org: "Shanghai AI Lab × BIREN", url: BIREN_TRACK_URL, linkLabel: "Competition ↗" },
+          { year: "2025", title: "Graduate Excellence Scholarship", org: "Fudan University", url: "", linkLabel: "" },
+          { year: "2023.09", title: "CUMCM — Shanghai Second Prize", org: "CSIAM Shanghai", url: "", linkLabel: "" },
+          { year: "2022–2024", title: "Undergraduate 2nd & 3rd Prize Scholarships", org: "Fudan University", url: "", linkLabel: "" }
         ]
       },
       timeline: {
@@ -616,7 +616,7 @@
     document.getElementById("honors-sec-title").textContent = t.honors.title;
     document.getElementById("honors-list").innerHTML = t.honors.items.map(function (h) {
       const titleHtml = h.url
-        ? '<a href="' + h.url + '" target="_blank" rel="noopener noreferrer">' + h.title + '<span class="ext-arrow">↗</span></a>'
+        ? '<a href="' + h.url + '" target="_blank" rel="noopener noreferrer">' + h.title + '<span class="ext-tag">' + (h.linkLabel || "↗") + "</span></a>"
         : h.title;
       return (
         '<div class="honor-row">' +
