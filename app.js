@@ -62,26 +62,26 @@
           {
             venue: "J. Chem. Inf. Model. (Under Review) · arXiv:2610.20374 · 2026",
             title: "多嵌段共聚物拓扑图的 RPA 失稳极限预测",
-            img: "assets/fig_rpa_arch.png",
-            imgAlt: "多嵌段共聚物拓扑图表示学习与 GINE 编码器架构示意图",
-            desc: "面向非环 AB 多嵌段共聚物的指数级拓扑组合空间，构建 10 万种 2–5 嵌段共聚物图数据集与五层 GINE 编码器，以统一图表示替代传统逐架构解析 RPA 推导；5 种子域内预测 MAPE 达 0.42% ± 0.09%（固定描述符 MLP 为 2.21% ± 0.10%）。",
+            figures: [
+              {
+                tab: "图 1 · 拓扑图与 GINE 架构",
+                src: "assets/fig_rpa_arch.png",
+                alt: "多嵌段共聚物拓扑图表示学习与 GINE 编码器架构示意图",
+                cap: "图 1 · 多嵌段共聚物拓扑图表示与五层 GINE 编码器架构（arXiv:2610.20374）"
+              },
+              {
+                tab: "图 4 · 6–10 嵌段零样本外推",
+                src: "assets/fig_rpa_ood.png",
+                alt: "GNN、MLP 与 Transformer 在未见 6–10 嵌段共聚物上的外推误差对比",
+                cap: "图 4 · 从 2–5 嵌段零样本外推至未见 6–10 嵌段拓扑的性能对比（arXiv:2610.20374）"
+              }
+            ],
+            desc: "面向非环 AB 多嵌段共聚物的指数级拓扑组合空间，构建 10 万种 2–5 嵌段共聚物图数据集与五层 GINE 编码器，以统一图表示替代传统逐架构解析 RPA 推导。单模型 5 种子域内预测 MAPE 达 0.42% ± 0.09%（固定描述符 MLP 为 2.21% ± 0.10%）；冻结参数零样本外推至未见 6–10 嵌段拓扑仍保持 R² = 0.80 ± 0.11（Transformer 为 -0.17 ± 0.67），100 条目标标签迁移可将外推 MAPE 由 10.58% 降至 3.77%。",
             paperEn: "Effective Graph Neural Representation of Chain Architectures of Block Copolymers Tested by Predicting RPA Instability Limits",
-            authorsHtml: "<strong>Zhang X.</strong>, Wu Y., Liu Y.-X., arXiv:2610.20374",
-            abstract: "针对传统随机相近似（RPA）需逐架构解析推导、难以覆盖高维拓扑组合空间的问题，本文提出面向非环 AB 多嵌段共聚物链架构的通用图表示学习框架。我们在 10 万种 2–5 嵌段共聚物拓扑图数据集上训练五层 GINE 编码器，单模型 5 种子域内预测 MAPE 达 0.42% ± 0.09%，显著优于固定描述符 MLP 的 2.21% ± 0.10%，并能无缝迁移至失稳波数预测任务。",
+            authorsHtml: "<strong>Zhang X.</strong>, Wu Y., Liu Y.-X., arXiv:2610.20374 [cond-mat.soft, physics.comp-ph]",
+            abstract: "针对传统随机相近似（RPA）需逐架构解析推导、难以覆盖高维拓扑组合空间的问题，本文提出面向非环 AB 多嵌段共聚物链架构的通用图表示学习框架。我们在 10 万种 2–5 嵌段共聚物拓扑图数据集上训练五层 GINE 编码器，单模型 5 种子域内预测 MAPE 达 0.42% ± 0.09%（显著优于固定描述符 MLP 的 2.21% ± 0.10%）；在跨嵌段数外推测试中（未见 6–10 嵌段），冻结模型零样本保持 R² = 0.80 ± 0.11（Transformer 为 -0.17 ± 0.67），少量目标标签微调可将 MAPE 由 10.58% 压缩至 3.77%，并可迁移至失稳波数预测任务。",
             hasArxiv: true,
             bibtex: BIBTEX_RPA
-          },
-          {
-            venue: "OOD Extrapolation & Transfer · arXiv:2610.20374 · 2026",
-            title: "跨嵌段数零样本外推与小样本架构迁移",
-            img: "assets/fig_rpa_ood.png",
-            imgAlt: "GNN、MLP 与 Transformer 在未见 6–10 嵌段共聚物上的外推误差对比",
-            desc: "系统评估模型从 2–5 嵌段外推至未见 6–10 嵌段复杂拓扑的泛化能力：冻结参数的五层 GINE 零样本外推仍保持 R² = 0.80 ± 0.11（Transformer 为 -0.17 ± 0.67）；仅使用 100 条目标架构标签微调，即可将外推 MAPE 从 10.58% 降至 3.77%。",
-            paperEn: "Block-Count Extrapolation (6–10 Blocks) and Few-Shot Transfer Benchmarks",
-            authorsHtml: "<strong>Zhang X.</strong>, Wu Y., Liu Y.-X. · cond-mat.soft / physics.comp-ph",
-            abstract: "在更具挑战性的跨尺度外推实验中（训练集仅含 2–5 嵌段，测试集为完全未见的 6–10 嵌段复杂支化与多嵌段架构），固定描述符 MLP 与序列 Transformer 均出现明显失效，而基于局域图消息传递与虚拟节点的 GINE 编码器维持了 R² = 0.80 ± 0.11 的零样本外推精度；结合少量目标标签迁移可将 MAPE 进一步压缩至 3.77%。",
-            hasArxiv: true,
-            bibtex: ""
           }
         ],
         otherTitle: "其他学术与系统代表工作",
@@ -245,26 +245,26 @@
           {
             venue: "J. Chem. Inf. Model. (Under Review) · arXiv:2610.20374 · 2026",
             title: "Graph Neural Representations of Block Copolymer Architectures",
-            img: "assets/fig_rpa_arch.png",
-            imgAlt: "Architecture-to-graph representation and 5-layer GINE encoder for block copolymer RPA prediction",
-            desc: "Introduces a unified block-junction graph representation and 5-layer GINE encoder trained on 100k acyclic AB multiblock copolymer topologies (2–5 blocks), replacing per-architecture analytical RPA derivations with 0.42% ± 0.09% 5-seed MAPE (vs. 2.21% ± 0.10% for fixed-descriptor MLPs).",
+            figures: [
+              {
+                tab: "Fig. 1 · Architecture & GINE",
+                src: "assets/fig_rpa_arch.png",
+                alt: "Architecture-to-graph representation and 5-layer GINE encoder for block copolymer RPA prediction",
+                cap: "Fig. 1 · Polymer topology graph representation and 5-layer GINE encoder (arXiv:2610.20374)"
+              },
+              {
+                tab: "Fig. 4 · 6–10 Block Extrapolation",
+                src: "assets/fig_rpa_ood.png",
+                alt: "Out-of-distribution extrapolation comparison of GNN, MLP, and Transformer on unseen 6-10 block copolymers",
+                cap: "Fig. 4 · Zero-shot extrapolation from 2–5 blocks to unseen 6–10 block topologies (arXiv:2610.20374)"
+              }
+            ],
+            desc: "Introduces a unified block-junction graph representation and 5-layer GINE encoder trained on 100k acyclic AB multiblock copolymer topologies (2–5 blocks), replacing per-architecture analytical RPA derivations. Achieves 0.42% ± 0.09% 5-seed MAPE (vs. 2.21% ± 0.10% for fixed-descriptor MLPs), retains zero-shot R² = 0.80 ± 0.11 on unseen 6–10 block topologies (vs. -0.17 ± 0.67 for Transformers), and lowers OOD MAPE from 10.58% to 3.77% with 100 target labels.",
             paperEn: "Effective Graph Neural Representation of Chain Architectures of Block Copolymers Tested by Predicting RPA Instability Limits",
-            authorsHtml: "<strong>Zhang X.</strong>, Wu Y., Liu Y.-X., arXiv:2610.20374",
-            abstract: "Predicting microphase separation across the combinatorially large topology space of multiblock copolymers traditionally requires case-by-case analytical Random Phase Approximation (RPA) derivations. We present a general graph representation for acyclic AB multiblock copolymer chain architectures and train a five-layer GINE encoder on 100,000 topologies (2–5 blocks). The unified model achieves 0.42% ± 0.09% five-seed MAPE (versus 2.21% ± 0.10% for fixed-descriptor MLPs) and transfers cleanly to instability wavenumber prediction.",
+            authorsHtml: "<strong>Zhang X.</strong>, Wu Y., Liu Y.-X., arXiv:2610.20374 [cond-mat.soft, physics.comp-ph]",
+            abstract: "Predicting microphase separation across the combinatorially large topology space of multiblock copolymers traditionally requires case-by-case analytical Random Phase Approximation (RPA) derivations. We present a general graph representation for acyclic AB multiblock copolymer chain architectures and train a five-layer GINE encoder on 100,000 topologies (2–5 blocks). The unified model achieves 0.42% ± 0.09% five-seed MAPE (versus 2.21% ± 0.10% for fixed-descriptor MLPs), generalizes zero-shot to unseen 6–10 block topologies with R² = 0.80 ± 0.11 (vs. -0.17 ± 0.67 for Transformers), reduces OOD MAPE from 10.58% to 3.77% with 100 target labels, and transfers cleanly to instability wavenumber prediction.",
             hasArxiv: true,
             bibtex: BIBTEX_RPA
-          },
-          {
-            venue: "OOD Extrapolation & Transfer · arXiv:2610.20374 · 2026",
-            title: "Zero-Shot Block-Count Extrapolation & Few-Shot Transfer",
-            img: "assets/fig_rpa_ood.png",
-            imgAlt: "Out-of-distribution extrapolation comparison of GNN, MLP, and Transformer on unseen 6-10 block copolymers",
-            desc: "Evaluates strict zero-shot extrapolation from 2–5 block training topologies to unseen 6–10 block branched architectures: the frozen GINE encoder retains R² = 0.80 ± 0.11 (vs. -0.17 ± 0.67 for Transformers), and few-shot adaptation with 100 target labels cuts OOD MAPE from 10.58% to 3.77%.",
-            paperEn: "Block-Count Extrapolation (6–10 Blocks) and Few-Shot Transfer Benchmarks",
-            authorsHtml: "<strong>Zhang X.</strong>, Wu Y., Liu Y.-X. · cond-mat.soft / physics.comp-ph",
-            abstract: "When extrapolating zero-shot from 2–5 block training chains to unseen 6–10 block topologies, both fixed-descriptor MLPs and sequence Transformers degrade sharply, whereas message-passing GINE with virtual nodes preserves R² = 0.80 ± 0.11. Fine-tuning with just 100 labeled target architectures further lowers extrapolation MAPE from 10.58% to 3.77%.",
-            hasArxiv: true,
-            bibtex: ""
           }
         ],
         otherTitle: "Other Selected Academic & Systems Work",
@@ -515,7 +515,21 @@
     document.getElementById("pub-sec-title").textContent = t.publications.title;
     document.getElementById("pub-sec-more").textContent = t.publications.moreLabel;
 
-    document.getElementById("rep-grid").innerHTML = t.publications.featured.map(function (item, idx) {
+    const repGrid = document.getElementById("rep-grid");
+    const isSingle = t.publications.featured.length === 1;
+    repGrid.classList.toggle("single", isSingle);
+
+    repGrid.innerHTML = t.publications.featured.map(function (item, idx) {
+      const figs = item.figures || [{ tab: "", src: item.img, alt: item.imgAlt, cap: item.title }];
+      const firstFig = figs[0];
+      const figTabsHtml = figs.length > 1
+        ? '<div class="rep-fig-tabs">' + figs.map(function (f, fi) {
+            return (
+              '<button type="button" class="rep-fig-tab ' + (fi === 0 ? "active" : "") + '" ' +
+                'data-fig-card="' + idx + '" data-fig-idx="' + fi + '">' + f.tab + "</button>"
+            );
+          }).join("") + "</div>"
+        : "";
       const bibBtns = item.bibtex
         ? '<button type="button" class="inline-btn" data-toggle="bib-' + idx + '">' + t.publications.btnBibtex + "</button>" +
           '<button type="button" class="inline-btn" data-copy-bib="' + idx + '">' + t.publications.btnCopyBib + "</button>"
@@ -523,14 +537,20 @@
       const bibDrawer = item.bibtex
         ? '<div class="drawer-box" id="bib-' + idx + '"><pre class="bibtex-pre">' + item.bibtex + "</pre></div>"
         : "";
-      return (
-        '<article class="rep-card">' +
-          '<div class="rep-venue">' + item.venue + "</div>" +
-          '<h3 class="rep-title">' + item.title + "</h3>" +
-          '<div class="rep-fig-wrap" data-zoom-src="' + item.img + '" data-zoom-cap="' + item.title + '">' +
-            '<img src="' + item.img + '" alt="' + item.imgAlt + '" loading="lazy" />' +
+
+      const mediaCol =
+        '<div class="rep-media-col">' +
+          '<div class="rep-fig-wrap" id="fig-wrap-' + idx + '" data-zoom-src="' + firstFig.src + '" data-zoom-cap="' + firstFig.cap + '" style="margin-bottom:0;">' +
+            '<img id="fig-img-' + idx + '" src="' + firstFig.src + '" alt="' + firstFig.alt + '" loading="lazy" />' +
             '<span class="rep-fig-hint">' + t.publications.zoomHint + "</span>" +
           "</div>" +
+          figTabsHtml +
+        "</div>";
+
+      const bodyCol =
+        '<div class="rep-body-col">' +
+          '<div class="rep-venue">' + item.venue + "</div>" +
+          '<h3 class="rep-title">' + item.title + "</h3>" +
           '<p class="rep-desc">' + item.desc + "</p>" +
           '<div class="rep-citation">' +
             '<div class="rep-paper-en">' + item.paperEn + "</div>" +
@@ -543,9 +563,29 @@
             '<div class="drawer-box" id="abs-' + idx + '">' + item.abstract + "</div>" +
             bibDrawer +
           "</div>" +
-        "</article>"
-      );
+        "</div>";
+
+      return '<article class="rep-card ' + (isSingle ? "featured-wide" : "") + '">' + mediaCol + bodyCol + "</article>";
     }).join("");
+
+    document.querySelectorAll("[data-fig-card]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const cardIdx = Number(btn.getAttribute("data-fig-card"));
+        const figIdx = Number(btn.getAttribute("data-fig-idx"));
+        const fig = t.publications.featured[cardIdx].figures[figIdx];
+        const imgEl = document.getElementById("fig-img-" + cardIdx);
+        const wrapEl = document.getElementById("fig-wrap-" + cardIdx);
+        if (imgEl && wrapEl && fig) {
+          imgEl.src = fig.src;
+          imgEl.alt = fig.alt;
+          wrapEl.setAttribute("data-zoom-src", fig.src);
+          wrapEl.setAttribute("data-zoom-cap", fig.cap);
+        }
+        document.querySelectorAll('[data-fig-card="' + cardIdx + '"]').forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+      });
+    });
 
     document.querySelectorAll("[data-zoom-src]").forEach(function (box) {
       box.addEventListener("click", function () {

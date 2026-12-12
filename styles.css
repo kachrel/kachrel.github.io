@@ -455,26 +455,79 @@ a:hover {
   color: var(--accent);
 }
 
-/* 2-Column Representative Research Cards */
+/* Featured Publication Card (Single Wide Flagship Layout, scales to 2-col when 2+ papers) */
 .rep-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 22px;
 }
 
+.rep-grid.single {
+  grid-template-columns: 1fr;
+}
+
 .rep-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 24px 24px 22px;
+  padding: 24px 26px 22px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   transition: border-color 0.16s ease, transform 0.16s ease;
 }
 
+.rep-card.featured-wide {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
 .rep-card:hover {
   border-color: var(--border-strong);
+}
+
+.rep-media-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rep-fig-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rep-fig-tab {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 11px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.rep-fig-tab:hover {
+  color: var(--text);
+}
+
+.rep-fig-tab.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-bd);
+}
+
+.rep-body-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .rep-venue {
@@ -1096,6 +1149,7 @@ a:hover {
 /* Responsive */
 @media (max-width: 860px) {
   .rep-grid,
+  .rep-card.featured-wide,
   .proj-row-grid,
   .proj-row-grid.cols-2 {
     grid-template-columns: 1fr;
