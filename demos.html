@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polymer Graph × RPA Interactive Demo — Xiyue Zhang</title>
+  <meta name="description" content="Interactive browser playground for block copolymer topology graphs, 5-layer GINE message passing, and exact Gaussian-chain RPA instability limits (arXiv:2610.20374)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2316284c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='28' font-weight='700'%3EXZ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=20261213-11" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="nav-brand">Xiyue Zhang<span>.</span></a>
+      <nav class="nav-links" id="demo-nav-links" aria-label="Navigation"></nav>
+      <div class="nav-controls">
+        <button type="button" class="nav-ctrl-btn" id="theme-toggle">深色</button>
+        <div class="nav-ctrl-seg" role="group" aria-label="Language switch">
+          <button type="button" id="lang-en">EN</button>
+          <button type="button" id="lang-zh">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="demo-wrap">
+    <section class="demo-head">
+      <div>
+        <div class="demo-kicker" id="demo-kicker"></div>
+        <h1 class="demo-title" id="demo-title"></h1>
+        <p class="demo-sub" id="demo-sub"></p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn-crimson" href="https://arxiv.org/abs/2610.20374" target="_blank" rel="noopener noreferrer">arXiv:2610.20374 ↗</a>
+        <a class="ctrl-btn" id="back-home-btn" href="index.html" style="padding:8px 13px;"></a>
+      </div>
+    </section>
+
+    <!-- Architecture Preset Bar -->
+    <div class="preset-bar" id="preset-bar"></div>
+
+    <!-- Main Interactive Two-Column Workbench -->
+    <div class="demo-grid">
+      <!-- Left: Interactive Topology Graph + 5-Layer GINE Message Passing -->
+      <section class="demo-panel">
+        <div class="demo-panel-hd">
+          <h2 class="demo-panel-title" id="graph-panel-title"></h2>
+          <span class="demo-badge" id="regime-badge"></span>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="graph-svg" viewBox="0 0 500 330" role="img" aria-label="Polymer topology graph"></svg>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-row">
+            <span id="fa-label"></span>
+            <strong id="fa-val">f_A = 0.50</strong>
+          </div>
+          <input type="range" id="fa-slider" class="slider-input" min="0.14" max="0.86" step="0.01" value="0.50" />
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-muted); margin-top:4px;">
+            <span id="click-hint"></span>
+            <span class="mono" id="block-summary"></span>
+          </div>
+        </div>
+
+        <div class="gine-bar">
+          <div class="layer-pills" id="layer-pills"></div>
+          <button type="button" class="ctrl-btn" id="play-btn"></button>
+        </div>
+        <p class="gine-note" id="gine-note"></p>
+      </section>
+
+      <!-- Right: Live Exact Analytical RPA Spinodal & Scattering Curves -->
+      <section class="demo-panel">
+        <div class="demo-panel-hd">
+          <h2 class="demo-panel-title" id="rpa-panel-title"></h2>
+          <span class="mono" style="font-size:11.5px; color:var(--text-muted);" id="rpa-solver-tag"></span>
+        </div>
+
+        <div class="readout-grid" id="readout-grid"></div>
+
+        <div class="plot-stack">
+          <div>
+            <div class="plot-card-label">
+              <span id="spinodal-title"></span>
+              <span class="plot-legend" id="spinodal-legend"></span>
+            </div>
+            <div class="svg-stage">
+              <svg id="spinodal-svg" viewBox="0 0 560 220" role="img" aria-label="Spinodal curve"></svg>
+            </div>
+          </div>
+
+          <div>
+            <div class="plot-card-label">
+              <span id="scatter-title"></span>
+              <span class="plot-legend" id="scatter-legend"></span>
+            </div>
+            <div class="svg-stage">
+              <svg id="scatter-svg" viewBox="0 0 560 175" role="img" aria-label="RPA inverse structure factor"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Published Benchmark Context Strip -->
+    <section class="bench-strip" id="bench-strip"></section>
+  </main>
+
+  <footer class="site-footer-band">
+    <div class="site-footer-inner" id="demo-footer"></div>
+  </footer>
+
+  <script src="demo_rpa.js?v=20261213-11"></script>
+</body>
+</html>

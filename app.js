@@ -30,6 +30,7 @@
         { label: "量化实践", href: "#quant" },
         { label: "项目与荣誉", href: "#projects" }
       ],
+      demoNavLabel: "交互演示",
       cvNavLabel: "简历 CV ↗",
       hero: {
         kicker: '复旦大学 高分子科学系 · <a href="' + LAB_URL + '" target="_blank" rel="noopener noreferrer">Polyorder 课题组（刘一新教授）↗</a>',
@@ -54,6 +55,7 @@
         moreLabel: "arXiv:2610.20374 ↗",
         zoomNote: "点击放大",
         btnArxiv: "arXiv 原文 ↗",
+        btnDemo: "在线交互演示 ↗",
         btnAbstract: "展开摘要",
         btnBibtex: "BibTeX",
         btnCopyBib: "复制 BibTeX",
@@ -167,6 +169,7 @@
         { label: "Quantitative ML", href: "#quant" },
         { label: "Projects & Honors", href: "#projects" }
       ],
+      demoNavLabel: "Demos",
       cvNavLabel: "Full CV ↗",
       hero: {
         kicker: 'Fudan University · <a href="' + LAB_URL + '" target="_blank" rel="noopener noreferrer">Polyorder Lab (Prof. Yi-Xin Liu) ↗</a>',
@@ -191,6 +194,7 @@
         moreLabel: "arXiv:2610.20374 ↗",
         zoomNote: "Click to enlarge",
         btnArxiv: "arXiv Paper ↗",
+        btnDemo: "Interactive Demo ↗",
         btnAbstract: "Abstract",
         btnBibtex: "BibTeX",
         btnCopyBib: "Copy BibTeX",
@@ -440,7 +444,9 @@
     // Top Nav
     document.getElementById("nav-links").innerHTML = t.nav.map(function (n) {
       return '<a href="' + n.href + '">' + n.label + "</a>";
-    }).join("") + '<a href="cv.html?lang=' + state.lang + '">' + t.cvNavLabel + "</a>";
+    }).join("") +
+      '<a href="demos.html?lang=' + state.lang + '">' + t.demoNavLabel + "</a>" +
+      '<a href="cv.html?lang=' + state.lang + '">' + t.cvNavLabel + "</a>";
 
     // Hero
     document.getElementById("hero-kicker").innerHTML = t.hero.kicker;
@@ -497,6 +503,7 @@
         '<p class="pub-summary">' + sp.summary + "</p>" +
         '<div class="inline-actions">' +
           '<a class="text-action" href="' + ARXIV_URL + '" target="_blank" rel="noopener noreferrer">' + t.research.btnArxiv + "</a>" +
+          '<a class="text-action" href="demos.html?lang=' + state.lang + '" style="color:var(--crimson); border-bottom-color:var(--crimson-bd);">' + t.research.btnDemo + "</a>" +
           '<button type="button" class="text-action" data-toggle="pub-abs">' + t.research.btnAbstract + "</button>" +
           '<button type="button" class="text-action" data-toggle="pub-bib">' + t.research.btnBibtex + "</button>" +
           '<button type="button" class="text-action" id="copy-bib-btn">' + t.research.btnCopyBib + "</button>" +
