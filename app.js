@@ -113,7 +113,85 @@
         ]
       },
       experience: {
-        title: "科研与实习经历",
+        title: "量化研究与实习经历",
+        quantShowcase: {
+          zoomNote: "点击回测图放大查看",
+          disclaimer: "* 注：所有净值与回撤曲线均基于严格防前视泄漏的样本外 / 锁定盲测回放协议（含涨跌停、T+1、成交量参与率上限及真实双边佣金与印花税），仅作研究方法与性能结果展示。",
+          strategies: [
+            {
+              tab: "高维基金 · 10:00 首窗口多因子",
+              venue: "Gaowei Private Fund · 2020–2024 OOF Execution Replay · 1,212 Signal Days",
+              badge: "2026.08 – 2026.11",
+              title: "开盘首窗口 1,913 维多因子建模与下尾风险控制",
+              figures: [
+                {
+                  tab: "净值与回撤对比（2020–2024）",
+                  src: "assets/fig_quant_gaowei_nav.png",
+                  alt: "2020-2024 高维基金首窗口多因子与下尾风控净值回撤曲线对比",
+                  cap: "高维基金 · 2020–2024 全执行约束净值与回撤对比（Baseline → V132 HL5 225.70% → 下尾 Transformer Sharpe 1.158）"
+                },
+                {
+                  tab: "59 条路径风险收益前沿",
+                  src: "assets/fig_quant_gaowei_frontier.png",
+                  alt: "59 条候选策略路径的累计收益、最大回撤与夏普前沿分布",
+                  cap: "高维基金 · 59 条策略路径的累计收益 vs. 最大回撤与净夏普前沿分布"
+                }
+              ],
+              summary: "以 10:00 为决策时点整合 1,913 维特征（91 维首半小时量价、1,051 维公式因子、771 维前日日频）并完成行业/log 市值中性化；结合 15 维可买概率预测、EWMA 排名平滑与 10% 下尾分类 Transformer，在涨跌停、T+1、5% 成交量参与率及双边费率约束下实现高夏普与显著回撤收窄。",
+              metrics: [
+                { k: "主策略扣费累计净收益", v: "+225.70%", sub: "年化 26.60% · 相对沪深 300 超额 ~230pct" },
+                { k: "下尾风控 Transformer", v: "Sharpe 1.158", sub: "最大回撤收窄至 -25.32% · 尾部权重降至 1.2%" },
+                { k: "5 折扩展 OOF 日频 IC", v: "0.1123", sub: "较基线 0.0950 提升 · Rank IC 0.0685 (+18%)" }
+              ]
+            },
+            {
+              tab: "量函科技 · 中证 800 有向图指增",
+              venue: "Lianghan Technology · CSI 800 Directed GNN · 2025.01–2026.10 Locked Blind Test",
+              badge: "2026.05 – 2026.08",
+              title: "中证 800 申万先验有向图指数增强（五相位并行）",
+              figures: [
+                {
+                  tab: "四年净值、超额与五相位柱图",
+                  src: "assets/fig_quant_lianghan_csi800.png",
+                  alt: "中证 800 申万有向图指增四年串联净值、超额净值与五相位盲测稳定性",
+                  cap: "量函科技 · 中证 800 申万有向图指增：四年净值、累计超额、五相位全胜与逐月超额分布"
+                },
+                {
+                  tab: "申万有向图模型与指增架构",
+                  src: "assets/fig_quant_lianghan_arch.png",
+                  alt: "中证 800 申万先验大带小有向图指增架构图",
+                  cap: "量函科技 · Qlib Alpha158（158→32 瓶颈）+ 申万 PIT 四支路有向门控图网络架构"
+                }
+              ],
+              summary: "针对大截面统计图伪相关问题，构建申万 PIT 一二级行业先验与成交额有向门控图网络（龙头向滞涨股单向传导），结合 Qlib Alpha158 与 8 折半年严格因果滚动重训（5 日 Purge、3 种子集成）；在 2025.01–2026.10 锁定盲测期 1.5bp 与 8bp 双费率下均实现 5/5 全相位跑赢中证 800。",
+              metrics: [
+                { k: "盲测期年化净收益 (1.5bp)", v: "+13.88% / yr", sub: "夏普 +0.95 · 最大回撤 14.06% · Beta 0.53" },
+                { k: "相对中证 800 年化超额", v: "+10.16% / yr", sub: "无图 MLP 仅 +0.54%/年 · CAPM Alpha +11.34%" },
+                { k: "五相位盲测胜率", v: "5 / 5 全相位", sub: "双费率 (1.5bp / 8bp) 全部跑赢指数" }
+              ]
+            },
+            {
+              tab: "量函科技 · 行业 ETF 轮动与避险",
+              venue: "Lianghan Technology · Sector ETF Rotation & Cross-Asset Safe Haven · 2023–2026",
+              badge: "2026.05 – 2026.08",
+              title: "全行业 ETF 残差相关性去重与跨资产动态风控",
+              figures: [
+                {
+                  tab: "2023–2026 四年净值与动态回撤",
+                  src: "assets/fig_quant_lianghan_etf.png",
+                  alt: "全行业 ETF 残差去重与跨资产避险 2023-2026 四年串联净值与动态回撤曲线",
+                  cap: "量函科技 · 2023–2026 开发期与锁定盲测期行业 ETF 轮动串联净值及动态水下回撤"
+                }
+              ],
+              summary: "在 6 信号 × 5 风控（90 组）控制变量对照基础上，锁定 16 维因果量价 GRU + Top-5/8 缓冲带 + 回撤/MA20 动态刹车与跨资产避险锚；通过 36 组双参高原、单边 20bp 滑点、禁买 Top-20 交易消融及 1,540 只零幸存者偏差 ETF 因果去重压测。",
+              metrics: [
+                { k: "64 行业 ETF 盲测年化", v: "+30.52% / yr", sub: "相对等权基准 Alpha +19.91% · 15/22 月跑赢" },
+                { k: "风险调整收益", v: "IR +2.08", sub: "夏普 +1.27（加避险锚回撤压至 16.44%）" },
+                { k: "1,540 ETF 因果去重审计", v: "Calmar 2.23", sub: "463 只去重池年化 +25.46% · 回撤 11.44%" }
+              ]
+            }
+          ]
+        },
         filters: [
           { id: "all", label: "全部 (4)" },
           { id: "academic", label: "科研与工程 (2)" },
@@ -331,7 +409,85 @@
         ]
       },
       experience: {
-        title: "Research & Industry Experience",
+        title: "Quantitative Research & Experience",
+        quantShowcase: {
+          zoomNote: "Click chart to enlarge",
+          disclaimer: "* All equity and drawdown curves are generated under strict anti-leakage OOF / locked blind-test replay protocols incorporating limit-up/down, T+1, volume participation caps, commissions, and stamp duty; shown solely as methodological research results.",
+          strategies: [
+            {
+              tab: "Gaowei · 10:00 Intraday Alpha",
+              venue: "Gaowei Private Fund · 2020–2024 OOF Execution Replay · 1,212 Signal Days",
+              badge: "Aug – Nov 2026",
+              title: "10:00 AM First-Window Multi-Factor Alpha (1,913 Features) & Lower-Tail Control",
+              figures: [
+                {
+                  tab: "Net Wealth & Drawdown (2020–2024)",
+                  src: "assets/fig_quant_gaowei_nav.png",
+                  alt: "2020-2024 Net wealth and drawdown comparison across LightGBM and lower-tail Transformer vs CSI 300",
+                  cap: "Gaowei Private Fund · 2020–2024 Execution-Constrained Net Wealth & Drawdown (Baseline → V132 HL5 +225.70% → Lower-Tail Transformer Sharpe 1.158)"
+                },
+                {
+                  tab: "59-Path Sharpe Frontier",
+                  src: "assets/fig_quant_gaowei_frontier.png",
+                  alt: "Net cumulative return vs maximum drawdown frontier colored by net Sharpe across 59 paths",
+                  cap: "Gaowei Private Fund · Risk-Return & Net Sharpe Frontier across 59 Unique Strategy Paths"
+                }
+              ],
+              summary: "Engineered 1,913 features at the 10:00 AM decision window (91 intraday stats, 1,051 formula alphas, 771 lagged daily) with industry/log-size neutralization; paired a 15-feature tradability predictor and EWMA rank smoothing with a 10% lower-tail Factor Transformer under full A-share execution constraints.",
+              metrics: [
+                { k: "Main Strategy Net Return", v: "+225.70%", sub: "26.60% ann. · ~+230pct excess vs. CSI 300" },
+                { k: "Lower-Tail Transformer", v: "Sharpe 1.158", sub: "MaxDD narrowed to -25.32% · Tail weight 1.2%" },
+                { k: "5-Fold Expanding OOF IC", v: "0.1123", sub: "Up from 0.0950 baseline · Rank IC 0.0685 (+18%)" }
+              ]
+            },
+            {
+              tab: "Lianghan · CSI 800 Directed GNN",
+              venue: "Lianghan Technology · CSI 800 Directed GNN · 2025.01–2026.10 Locked Blind Test",
+              badge: "May – Aug 2026",
+              title: "Shenwan Industry-Hierarchy Directed Lead-Lag GNN Index Enhancement",
+              figures: [
+                {
+                  tab: "4-Yr NAV, Excess & 5-Phase Stability",
+                  src: "assets/fig_quant_lianghan_csi800.png",
+                  alt: "CSI 800 Shenwan directed GNN 4-year NAV, relative excess curve, 5-phase bars, and monthly excess",
+                  cap: "Lianghan Technology · CSI 800 Directed GNN: 4-Year NAV, Relative Excess, 5/5 Phase Wins & Monthly Blind-Test Distribution"
+                },
+                {
+                  tab: "Directed GNN Architecture",
+                  src: "assets/fig_quant_lianghan_arch.png",
+                  alt: "Shenwan point-in-time directed gated graph architecture diagram",
+                  cap: "Lianghan Technology · Qlib Alpha158 (158→32 bottleneck) + 4-Branch Point-in-Time Shenwan Directed GNN"
+                }
+              ],
+              summary: "Addressed spurious undirected correlations via a point-in-time Shenwan industry-hierarchy directed gated GNN paired with Qlib Alpha158 and 8-fold causal rolling retraining (5-day purge, 3-seed ensemble); outperformed CSI 800 in 5/5 rebalance phases under both 1.5bp and 8bp fee tiers.",
+              metrics: [
+                { k: "Blind-Test Ann. Return (1.5bp)", v: "+13.88% / yr", sub: "Sharpe +0.95 · MaxDD 14.06% · Beta 0.53" },
+                { k: "Excess Return vs. CSI 800", v: "+10.16% / yr", sub: "Graph-free MLP +0.54%/yr · CAPM Alpha +11.34%" },
+                { k: "5-Phase Blind-Test Consistency", v: "5 / 5 Phases", sub: "Beat CSI 800 across all phases at 1.5bp & 8bp" }
+              ]
+            },
+            {
+              tab: "Lianghan · Sector ETF Rotation",
+              venue: "Lianghan Technology · Sector ETF Rotation & Cross-Asset Safe Haven · 2023–2026",
+              badge: "May – Aug 2026",
+              title: "Survivor-Free ETF Deduplication & Regime-Aware Rotation",
+              figures: [
+                {
+                  tab: "2023–2026 NAV & Dynamic Drawdown",
+                  src: "assets/fig_quant_lianghan_etf.png",
+                  alt: "2023-2026 Sector ETF rotation and cross-asset safe-haven NAV and underwater drawdown curves",
+                  cap: "Lianghan Technology · 2023–2026 Development vs. Locked Blind-Test Sector ETF Rotation NAV & Underwater Drawdown"
+                }
+              ],
+              summary: "Selected a 16-feature causal GRU with IC-MSE loss, Top-5/8 rank buffer, drawdown/MA20 brake, and cross-asset safe-haven anchors from 90 signal × risk configs; validated across 36-param plateaus, 20bp slippage, Top-20 trade exclusion, and 1,540-ETF index deduplication.",
+              metrics: [
+                { k: "64-ETF Blind-Test Return", v: "+30.52% / yr", sub: "Alpha +19.91% vs. equal-weight · 15/22 mo. wins" },
+                { k: "Risk-Adjusted Performance", v: "IR +2.08", sub: "Sharpe +1.27 (safe-haven anchor MaxDD 16.44%)" },
+                { k: "1,540-ETF Dedup Audit", v: "Calmar 2.23", sub: "463-ETF dedup pool +25.46%/yr · MaxDD 11.44%" }
+              ]
+            }
+          ]
+        },
         filters: [
           { id: "all", label: "All (4)" },
           { id: "academic", label: "Research & Systems (2)" },
@@ -461,7 +617,9 @@
   const state = {
     lang: "zh",
     theme: "light",
-    expFilter: "all"
+    expFilter: "all",
+    stratIdx: 0,
+    stratFigIdx: 0
   };
 
   let toastTimer = null;
@@ -538,6 +696,79 @@
 
   function closeLightbox() {
     document.getElementById("lightbox").classList.remove("open");
+  }
+
+  function renderQuantShowcase() {
+    const qs = CONTENT[state.lang].experience.quantShowcase;
+    const wrap = document.getElementById("quant-showcase-wrap");
+    if (!qs || !wrap) return;
+
+    const strat = qs.strategies[state.stratIdx] || qs.strategies[0];
+    const figs = strat.figures;
+    const fIdx = Math.min(state.stratFigIdx, figs.length - 1);
+    const activeFig = figs[fIdx];
+
+    const stratTabsHtml = qs.strategies.map(function (s, i) {
+      return '<button type="button" class="strat-tab ' + (i === state.stratIdx ? "active" : "") + '" data-strat-idx="' + i + '">' + s.tab + "</button>";
+    }).join("");
+
+    const figTabsHtml = figs.length > 1
+      ? figs.map(function (f, i) {
+          return '<button type="button" class="fig-tab ' + (i === fIdx ? "active" : "") + '" data-sfig-idx="' + i + '">' + f.tab + "</button>";
+        }).join("")
+      : '<span class="fig-tab active" style="cursor:default;">' + activeFig.tab + "</span>";
+
+    wrap.innerHTML =
+      '<article class="quant-showcase">' +
+        '<div class="strat-tabs">' + stratTabsHtml + "</div>" +
+        '<div class="pub-meta-bar">' +
+          '<span class="pub-venue-tag" style="color:var(--teal);">' + strat.venue + "</span>" +
+          '<span class="pub-status-chip">' + strat.badge + "</span>" +
+        "</div>" +
+        '<h3 class="pub-spotlight-title" style="font-size:18.5px; margin-bottom:12px;">' + strat.title + "</h3>" +
+        '<div class="pub-fig-stage" id="quant-fig-stage" data-zoom-src="' + activeFig.src + '" data-zoom-cap="' + activeFig.cap + '">' +
+          '<img id="quant-fig-img" src="' + activeFig.src + '" alt="' + activeFig.alt + '" loading="lazy" />' +
+        "</div>" +
+        '<div class="fig-bar">' +
+          '<div class="fig-tabs">' + figTabsHtml + "</div>" +
+          '<span class="fig-zoom-note">' + qs.zoomNote + "</span>" +
+        "</div>" +
+        '<p class="pub-summary">' + strat.summary + "</p>" +
+        '<div class="metrics-strip" style="margin-bottom:4px;">' +
+          strat.metrics.map(function (m) {
+            return (
+              '<div class="m-cell">' +
+                '<div class="m-k">' + m.k + "</div>" +
+                '<div class="m-v">' + m.v + "</div>" +
+                '<div class="m-sub">' + m.sub + "</div>" +
+              "</div>"
+            );
+          }).join("") +
+        "</div>" +
+        '<div class="quant-disclaimer">' + qs.disclaimer + "</div>" +
+      "</article>";
+
+    wrap.querySelectorAll("[data-strat-idx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.stratIdx = Number(btn.getAttribute("data-strat-idx"));
+        state.stratFigIdx = 0;
+        renderQuantShowcase();
+      });
+    });
+
+    wrap.querySelectorAll("[data-sfig-idx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.stratFigIdx = Number(btn.getAttribute("data-sfig-idx"));
+        renderQuantShowcase();
+      });
+    });
+
+    const stage = document.getElementById("quant-fig-stage");
+    if (stage) {
+      stage.addEventListener("click", function () {
+        openLightbox(this.getAttribute("data-zoom-src"), this.getAttribute("data-zoom-cap"));
+      });
+    }
   }
 
   function renderExperience() {
@@ -735,8 +966,9 @@
       );
     }).join("");
 
-    // 02 Experience
+    // 02 Experience & Quant Backtest Showcase
     document.getElementById("exp-sec-title").textContent = t.experience.title;
+    renderQuantShowcase();
     renderExperience();
 
     // 03 Projects

@@ -638,8 +638,8 @@ body::before {
 }
 
 .fig-tab {
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: 11.8px;
   font-weight: 600;
   color: var(--text-muted);
   background: var(--bg);
@@ -841,6 +841,62 @@ body::before {
 .ext-pill:hover {
   background: var(--crimson);
   color: #ffffff;
+}
+
+/* 02. Quant Backtest Showcase (Teal-Accented Companion to Paper Spotlight) */
+.quant-showcase {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--teal);
+  border-radius: 3px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 24px;
+}
+
+.strat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.strat-tab {
+  font-family: var(--sans);
+  font-size: 12.6px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.strat-tab:hover {
+  color: var(--text);
+  border-color: var(--teal);
+}
+
+.strat-tab.active {
+  background: var(--teal);
+  color: #ffffff;
+  border-color: var(--teal);
+}
+
+[data-theme="dark"] .strat-tab.active {
+  color: #0c1626;
+}
+
+.quant-disclaimer {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  line-height: 1.55;
 }
 
 /* 02. Experience Filter Tabs */
@@ -1129,11 +1185,11 @@ body::before {
   transform: translateY(0);
 }
 
-/* CV Dedicated Page Layout */
+/* CV Dedicated Page Layout (Classic Serif Academic-Quant Resume inspired by Hao Li CV) */
 .cv-shell {
-  max-width: 880px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 36px 28px 72px;
+  padding: 32px 24px 68px;
 }
 
 .cv-topbar {
@@ -1142,18 +1198,22 @@ body::before {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding-bottom: 16px;
-  margin-bottom: 26px;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
   border-bottom: 1px solid var(--rule);
 }
 
 .cv-sheet {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-top: 3px solid var(--crimson);
-  border-radius: 3px;
-  padding: 34px 38px;
+  border-top: 3px solid var(--navy);
+  border-radius: 2px;
+  padding: 40px 46px;
   box-shadow: var(--shadow-subtle);
+  font-family: var(--serif);
+  font-size: 13.8px;
+  line-height: 1.54;
+  color: var(--text);
 }
 
 .cv-head {
@@ -1161,30 +1221,53 @@ body::before {
   justify-content: space-between;
   align-items: flex-start;
   flex-wrap: wrap;
-  gap: 16px;
-  padding-bottom: 20px;
-  border-bottom: 1.5px solid var(--rule-strong);
-  margin-bottom: 24px;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.cv-name {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.cv-contact-line {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-body);
+}
+
+.cv-contact-line a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cv-contact-line a:hover {
+  color: var(--crimson);
 }
 
 .cv-sec {
-  margin-bottom: 26px;
+  margin-bottom: 18px;
 }
 
 .cv-sec-hd {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--serif);
+  font-size: 13.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--crimson);
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--rule-strong);
+  margin-bottom: 9px;
 }
 
 .cv-entry {
-  margin-bottom: 15px;
+  margin-bottom: 11px;
 }
 
 .cv-entry:last-child {
@@ -1195,30 +1278,102 @@ body::before {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: 12px;
 }
 
 .cv-entry-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text);
 }
 
+.cv-entry-role {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-body);
+}
+
 .cv-entry-sub {
   font-size: 13.2px;
-  color: var(--teal);
-  font-weight: 600;
+  font-style: italic;
+  color: var(--text-body);
+  margin-top: 1px;
+}
+
+.cv-entry-meta {
+  font-size: 13px;
+  color: var(--text-body);
   margin-top: 2px;
 }
 
+.cv-entry-date {
+  font-size: 13px;
+  color: var(--text-body);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cv-bullets {
+  margin-top: 4px;
+  padding-left: 18px;
+  font-size: 13.3px;
+  color: var(--text-body);
+  line-height: 1.54;
+}
+
+.cv-bullets li {
+  margin-bottom: 3.5px;
+}
+
+.cv-bullets strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.cv-bullets a,
+.cv-entry-meta a,
 .cv-entry-sub a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cv-bullets a:hover {
   color: var(--crimson);
 }
 
-.cv-entry-date {
-  font-family: var(--mono);
-  font-size: 12px;
+.cv-skills-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13.3px;
+  color: var(--text-body);
+}
+
+.cv-skills-inline strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.cv-pub-me {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--text);
+}
+
+html[lang="zh-CN"] .cv-sheet {
+  font-family: var(--sans);
+}
+
+html[lang="zh-CN"] .cv-name,
+html[lang="zh-CN"] .cv-sec-hd {
+  font-family: var(--serif);
+}
+
+html[lang="zh-CN"] .cv-entry-role,
+html[lang="zh-CN"] .cv-entry-sub {
+  font-style: normal;
   color: var(--text-muted);
 }
 
