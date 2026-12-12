@@ -359,25 +359,24 @@ a:hover {
 
 /* Single-Column Main Container */
 .main-wrap {
-  max-width: 1040px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 34px 28px 64px;
+  padding: 36px 28px 72px;
 }
 
 .sec-anchor {
   scroll-margin-top: 68px;
 }
 
-/* Intro Bio + Connected 01 ── 02 ── 03 Research Axis */
+/* Brief Calm Intro */
 .intro-section {
-  padding-bottom: 32px;
+  padding-bottom: 18px;
 }
 
 .intro-bio {
-  font-size: 15px;
-  line-height: 1.84;
+  font-size: 15.2px;
+  line-height: 1.88;
   color: var(--text-body);
-  margin-bottom: 24px;
 }
 
 .intro-bio strong {
@@ -453,9 +452,9 @@ a:hover {
 
 /* Numbered Monograph Section Header */
 .mono-sec {
-  padding-top: 34px;
-  margin-top: 12px;
-  border-top: 1.5px solid var(--rule-strong);
+  padding-top: 40px;
+  margin-top: 22px;
+  border-top: 1px solid var(--rule);
 }
 
 .mono-sec-hd {
@@ -482,16 +481,21 @@ a:hover {
 
 .mono-sec-title {
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.01em;
 }
 
-.mono-sec-note {
+.mono-sec-link {
   font-family: var(--mono);
-  font-size: 11.8px;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--text-muted);
+}
+
+.mono-sec-link:hover {
+  color: var(--crimson);
 }
 
 /* 01. Featured Publication Spotlight (Wide Single-Column Card) */
@@ -903,6 +907,15 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px 32px;
+}
+
+.proj-columns.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.calm-divider-block {
+  margin-top: 34px;
 }
 
 .proj-entry {
@@ -1422,6 +1435,7 @@ html[lang="zh-CN"] .cv-entry-sub {
   .axis-strip,
   .metrics-strip,
   .proj-columns,
+  .proj-columns.cols-3,
   .edu-grid,
   .stack-grid {
     grid-template-columns: 1fr;

@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>张曦月 Xiyue Zhang — Academic Homepage</title>
-  <meta name="description" content="张曦月 (Xiyue Zhang)，复旦大学高分子科学系 Polyorder 课题组硕士研究生。研究方向：AI for Science、高分子图神经网络（GNN）、物理信息神经网络（PINN/SCFT）、GPU 算子优化与量化机器学习。" />
+  <meta name="description" content="张曦月 (Xiyue Zhang)，复旦大学高分子科学系 Polyorder 课题组硕士研究生。研究方向：AI for Science、高分子图神经网络（GNN）、物理信息神经网络（PINN/SCFT）与量化机器学习。" />
   <meta property="og:title" content="张曦月 Xiyue Zhang — Academic Homepage" />
   <meta property="og:description" content="Polyorder Lab, Fudan University · Graph Representation Learning, Polymer Physics & Quantitative ML" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2316284c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='28' font-weight='700'%3EXZ%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261213-7" />
+  <link rel="stylesheet" href="styles.css?v=20261213-8" />
 </head>
 <body>
-  <!-- Polyorder-Style Dark Top Navigation -->
+  <!-- Clean Top Navigation -->
   <header class="site-nav">
     <div class="site-nav-inner">
-      <a href="#top" class="nav-brand" id="nav-brand">Xiyue Zhang<span>.</span></a>
+      <a href="#top" class="nav-brand">Xiyue Zhang<span>.</span></a>
       <nav class="nav-links" id="nav-links" aria-label="Main navigation"></nav>
       <div class="nav-controls">
         <button type="button" class="nav-ctrl-btn" id="theme-toggle">深色</button>
@@ -27,7 +27,7 @@
     </div>
   </header>
 
-  <!-- Compact Full-Width Scientific Visual Hero Banner (Option A) -->
+  <!-- Compact Scientific Visual Hero Banner -->
   <section id="top" class="hero-banner">
     <div class="hero-banner-inner">
       <div class="hero-portrait">
@@ -45,77 +45,60 @@
     </div>
   </section>
 
-  <!-- Clean Single-Column Academic Content -->
+  <!-- Calm Single-Column Editorial Stream -->
   <main class="main-wrap">
-    <!-- Bio + Connected 01 ── 02 ── 03 Research Axis -->
+    <!-- Brief Introduction -->
     <section id="about" class="intro-section sec-anchor">
       <p class="intro-bio" id="intro-bio"></p>
-      <div class="axis-strip" id="focus-strip"></div>
     </section>
 
-    <!-- 01 / Publications & Research -->
-    <section id="publications" class="mono-sec sec-anchor">
+    <!-- 01 / Academic Research -->
+    <section id="research" class="mono-sec sec-anchor">
       <div class="mono-sec-hd">
         <div class="mono-sec-title-wrap">
           <span class="mono-sec-num">01</span>
           <h2 class="mono-sec-title" id="pub-sec-title"></h2>
         </div>
-        <span class="mono-sec-note" id="pub-sec-note"></span>
+        <a class="mono-sec-link" id="pub-sec-link" href="https://arxiv.org/abs/2610.20374" target="_blank" rel="noopener noreferrer"></a>
       </div>
 
       <div id="pub-spotlight-wrap"></div>
-
-      <div class="sub-kicker" id="other-kicker"></div>
-      <div class="ledger-list" id="other-list"></div>
+      <div class="ledger-list" id="thesis-list"></div>
     </section>
 
-    <!-- 02 / Quantitative Research & Experience -->
-    <section id="experience" class="mono-sec sec-anchor">
+    <!-- 02 / Quantitative Research & Backtests -->
+    <section id="quant" class="mono-sec sec-anchor">
       <div class="mono-sec-hd">
         <div class="mono-sec-title-wrap">
           <span class="mono-sec-num">02</span>
-          <h2 class="mono-sec-title" id="exp-sec-title"></h2>
+          <h2 class="mono-sec-title" id="quant-sec-title"></h2>
         </div>
-        <div class="filter-tabs" id="exp-filters"></div>
+        <a class="mono-sec-link" id="quant-sec-link" href="cv.html"></a>
       </div>
 
       <div id="quant-showcase-wrap"></div>
-      <div class="ledger-list" id="exp-list"></div>
     </section>
 
-    <!-- 03 / Projects, Open Source & Competitions -->
+    <!-- 03 / Selected Projects, Education & Honors -->
     <section id="projects" class="mono-sec sec-anchor">
       <div class="mono-sec-hd">
         <div class="mono-sec-title-wrap">
           <span class="mono-sec-num">03</span>
           <h2 class="mono-sec-title" id="proj-sec-title"></h2>
         </div>
-        <span class="mono-sec-note" id="proj-sec-note"></span>
-      </div>
-      <div class="proj-columns" id="proj-grid"></div>
-    </section>
-
-    <!-- 04 / Education, Honors & Technical Stack -->
-    <section id="education" class="mono-sec sec-anchor">
-      <div class="mono-sec-hd">
-        <div class="mono-sec-title-wrap">
-          <span class="mono-sec-num">04</span>
-          <h2 class="mono-sec-title" id="edu-sec-title"></h2>
-        </div>
-        <span class="mono-sec-note" id="edu-sec-note"></span>
+        <a class="mono-sec-link" id="proj-sec-link" href="https://github.com/kachrel" target="_blank" rel="noopener noreferrer"></a>
       </div>
 
-      <div class="edu-grid" id="edu-grid"></div>
+      <div class="proj-columns cols-3" id="proj-grid"></div>
 
-      <div class="sub-kicker" id="honors-kicker"></div>
-      <div class="ledger-list" id="honors-list" style="margin-bottom:26px;"></div>
-
-      <div class="sub-kicker" id="stack-kicker"></div>
-      <div class="stack-grid" id="stack-grid"></div>
+      <div class="calm-divider-block">
+        <div class="sub-kicker" id="edu-honors-kicker"></div>
+        <div class="ledger-list" id="edu-honors-list"></div>
+      </div>
     </section>
   </main>
 
-  <!-- Polyorder-Style Dark Footer Band -->
+  <!-- Minimal Dark Footer -->
   <footer class="site-footer-band">
     <div class="site-footer-inner" id="site-footer"></div>
   </footer>
@@ -135,6 +118,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261213-7"></script>
+  <script src="app.js?v=20261213-8"></script>
 </body>
 </html>
