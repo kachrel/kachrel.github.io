@@ -4,19 +4,19 @@
   const EMAIL = "25210440034@m.fudan.edu.cn";
   const GITHUB = "https://github.com/kachrel";
   const ARXIV = "https://arxiv.org/abs/2610.20374";
+  const LAB = "https://www.yxliu.group/";
   const BIREN_HACKATHON = "https://www.birentech.com/news/wt7ai73vylhdotina0w9np0f/";
   const BIREN_TRACK = "https://ai4scompetition.intern-ai.org.cn/detail/operator";
 
   const CV = {
     zh: {
       pageTitle: "学术简历 — 张曦月 (Xiyue Zhang)",
-      nav: [
-        { label: "返回主页", href: "index.html", active: false },
-        { label: "完整学术简历", href: "cv.html", active: true }
-      ],
+      backLabel: "← 返回个人主页",
+      themeToDark: "深色",
+      themeToLight: "浅色",
       name: "张曦月",
       subname: "Xiyue Zhang",
-      meta: "复旦大学 高分子科学系 · 上海市 · 25210440034@m.fudan.edu.cn · github.com/kachrel",
+      meta: "复旦大学 高分子科学系 · Polyorder 课题组 · 25210440034@m.fudan.edu.cn · github.com/kachrel",
       printBtn: "打印 / 导出 PDF",
       sections: {
         edu: "教育背景",
@@ -130,13 +130,12 @@
 
     en: {
       pageTitle: "Curriculum Vitae — Xiyue Zhang (张曦月)",
-      nav: [
-        { label: "Back to Profile", href: "index.html", active: false },
-        { label: "Full Academic CV", href: "cv.html", active: true }
-      ],
+      backLabel: "← Back to Homepage",
+      themeToDark: "Dark",
+      themeToLight: "Light",
       name: "Xiyue Zhang",
       subname: "张曦月",
-      meta: "Department of Macromolecular Science, Fudan University · Shanghai, China · 25210440034@m.fudan.edu.cn · github.com/kachrel",
+      meta: "Department of Macromolecular Science, Fudan University · Polyorder Lab · 25210440034@m.fudan.edu.cn · github.com/kachrel",
       printBtn: "Print / Save PDF",
       sections: {
         edu: "Education",
@@ -267,7 +266,8 @@
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     const btn = document.getElementById("theme-toggle");
-    if (btn) btn.textContent = state.theme === "dark" ? "☀" : "☾";
+    const t = CV[state.lang];
+    if (btn && t) btn.textContent = state.theme === "dark" ? t.themeToLight : t.themeToDark;
   }
 
   function renderEntries(items) {
@@ -279,7 +279,7 @@
             '<div class="cv-entry-date">' + it.date + "</div>" +
           "</div>" +
           '<div class="cv-entry-sub">' + it.sub + "</div>" +
-          '<ul class="cv-bullets">' + it.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul>" +
+          '<ul class="exp-bullets">' + it.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul>" +
         "</div>"
       );
     }).join("");
@@ -291,36 +291,37 @@
     document.title = t.pageTitle;
     document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
     document.getElementById("lang-zh").classList.toggle("active", state.lang === "zh");
+    applyTheme();
 
-    document.getElementById("cv-top-nav").innerHTML = t.nav.map(function (n) {
-      const href = n.href + "?lang=" + state.lang;
-      return '<a href="' + href + '" class="' + (n.active ? "active" : "") + '">' + n.label + "</a>";
-    }).join("");
+    const back = document.getElementById("cv-back-link");
+    back.textContent = t.backLabel;
+    back.href = "index.html?lang=" + state.lang;
 
     document.getElementById("cv-root").innerHTML =
-      '<div class="cv-header-bar">' +
+      '<div class="cv-head">' +
         "<div>" +
-          '<div class="hero-name-row" style="margin-bottom:6px;">' +
-            '<h1 class="hero-name" style="font-size:30px;">' + t.name + "</h1>" +
-            '<span class="hero-subname">' + t.subname + "</span>" +
+          '<div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px;">' +
+            '<h1 class="side-name" style="font-size:30px;">' + t.name + "</h1>" +
+            '<span class="side-alt-name">' + t.subname + "</span>" +
           "</div>" +
-          '<div class="hero-lab">' + t.meta + "</div>" +
-          '<div class="inline-actions no-print" style="margin-top:8px;">' +
-            '<a class="inline-btn" href="mailto:' + EMAIL + '">Email ↗</a>' +
-            '<a class="inline-btn" href="' + GITHUB + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
-            '<a class="inline-btn" href="' + ARXIV + '" target="_blank" rel="noopener noreferrer">arXiv:2610.20374 ↗</a>' +
+          '<div style="font-size:13px; color:var(--text-muted);">' + t.meta + "</div>" +
+          '<div class="inline-actions no-print" style="margin-top:9px;">' +
+            '<a class="text-action" href="mailto:' + EMAIL + '">Email ↗</a>' +
+            '<a class="text-action" href="' + LAB + '" target="_blank" rel="noopener noreferrer">Polyorder Lab ↗</a>' +
+            '<a class="text-action" href="' + GITHUB + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
+            '<a class="text-action" href="' + ARXIV + '" target="_blank" rel="noopener noreferrer">arXiv:2610.20374 ↗</a>' +
           "</div>" +
         "</div>" +
-        '<button type="button" class="btn-primary-soft no-print" id="print-btn">' + t.printBtn + "</button>" +
+        '<button type="button" class="btn-crimson no-print" id="print-btn">' + t.printBtn + "</button>" +
       "</div>" +
-      '<section class="cv-sec"><h2 class="cv-sec-title">' + t.sections.edu + "</h2>" + renderEntries(t.education) + "</section>" +
-      '<section class="cv-sec"><h2 class="cv-sec-title">' + t.sections.pub + "</h2>" + renderEntries(t.publications) + "</section>" +
-      '<section class="cv-sec"><h2 class="cv-sec-title">' + t.sections.exp + "</h2>" + renderEntries(t.experience) + "</section>" +
-      '<section class="cv-sec"><h2 class="cv-sec-title">' + t.sections.comp + "</h2>" + renderEntries(t.competitions) + "</section>" +
-      '<section class="cv-sec" style="margin-bottom:0;"><h2 class="cv-sec-title">' + t.sections.skills + "</h2>" +
-        '<div class="cv-skill-grid">' +
+      '<section class="cv-sec"><h2 class="cv-sec-hd">' + t.sections.edu + "</h2>" + renderEntries(t.education) + "</section>" +
+      '<section class="cv-sec"><h2 class="cv-sec-hd">' + t.sections.pub + "</h2>" + renderEntries(t.publications) + "</section>" +
+      '<section class="cv-sec"><h2 class="cv-sec-hd">' + t.sections.exp + "</h2>" + renderEntries(t.experience) + "</section>" +
+      '<section class="cv-sec"><h2 class="cv-sec-hd">' + t.sections.comp + "</h2>" + renderEntries(t.competitions) + "</section>" +
+      '<section class="cv-sec" style="margin-bottom:0;"><h2 class="cv-sec-hd">' + t.sections.skills + "</h2>" +
+        '<div class="stack-grid" style="border-top:none; padding-top:0;">' +
           t.skills.map(function (row) {
-            return '<div class="cv-skill-k">' + row[0] + '</div><div class="cv-skill-v">' + row[1] + "</div>";
+            return '<div class="stack-k">' + row[0] + '</div><div class="stack-v">' + row[1] + "</div>";
           }).join("") +
         "</div>" +
       "</section>";

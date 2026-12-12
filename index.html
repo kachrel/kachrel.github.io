@@ -3,126 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>张曦月 Xiyue Zhang — 个人主页</title>
-  <meta name="description" content="张曦月 (Xiyue Zhang)，复旦大学高分子科学系在读硕士，研究方向涵盖 AI for Science、高分子图表示学习（GNN）、物理信息神经网络（PINN/SCFT）、GPU 算子优化与量化机器学习。" />
+  <title>张曦月 Xiyue Zhang — Academic Homepage</title>
+  <meta name="description" content="张曦月 (Xiyue Zhang)，复旦大学高分子凝聚态物理硕士研究生。研究方向：AI for Science、图神经网络、物理信息神经网络（PINN/SCFT）、GPU 算子优化与量化机器学习。" />
   <meta property="og:title" content="张曦月 Xiyue Zhang — Academic Homepage" />
-  <meta property="og:description" content="Fudan University · Graph Representation Learning & Physics-Informed AI for Complex Polymer Systems" />
+  <meta property="og:description" content="Fudan University · Graph Representation Learning, Polymer Physics & High-Performance ML" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b5cab'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='27' font-weight='700'%3EXZ%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261213-3" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2316284c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='28' font-weight='700'%3EXZ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=20261213-5" />
 </head>
 <body>
-  <!-- Subtle Polymer Chain Margin Decoration -->
-  <svg class="bg-mesh left" viewBox="0 0 240 1200" fill="none" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-20 40 C 120 110, 40 280, 150 380 C 230 455, 60 600, 130 740 C 195 870, 30 1010, 140 1180" stroke="currentColor" stroke-width="1.2" />
-    <path d="M40 -10 C 10 170, 190 250, 85 440 C -5 600, 195 720, 75 940 C 20 1040, 110 1120, 60 1210" stroke="currentColor" stroke-width="1" />
-    <path d="M-10 210 C 90 190, 180 310, 95 495 C 35 625, 160 800, 20 980" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6" />
-    <circle cx="85" cy="440" r="3.5" fill="currentColor" />
-    <circle cx="150" cy="380" r="3" fill="currentColor" />
-    <circle cx="130" cy="740" r="3.5" fill="currentColor" />
-    <circle cx="75" cy="940" r="3" fill="currentColor" />
-  </svg>
-  <svg class="bg-mesh right" viewBox="0 0 240 1200" fill="none" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-20 40 C 120 110, 40 280, 150 380 C 230 455, 60 600, 130 740 C 195 870, 30 1010, 140 1180" stroke="currentColor" stroke-width="1.2" />
-    <path d="M40 -10 C 10 170, 190 250, 85 440 C -5 600, 195 720, 75 940 C 20 1040, 110 1120, 60 1210" stroke="currentColor" stroke-width="1" />
-    <path d="M-10 210 C 90 190, 180 310, 95 495 C 35 625, 160 800, 20 980" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 6" />
-    <circle cx="85" cy="440" r="3.5" fill="currentColor" />
-    <circle cx="150" cy="380" r="3" fill="currentColor" />
-    <circle cx="130" cy="740" r="3.5" fill="currentColor" />
-    <circle cx="75" cy="940" r="3" fill="currentColor" />
-  </svg>
-
-  <!-- Minimal Sticky Top Navigation -->
-  <header class="topbar-outer">
-    <div class="topbar-inner">
-      <a href="#top" class="brand-mark" id="brand-mark">Xiyue Zhang<span>.</span></a>
-      <nav class="top-nav" id="top-nav" aria-label="Primary navigation"></nav>
-      <div class="top-controls">
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">☾</button>
-        <div class="lang-pill" role="group" aria-label="Language switch">
-          <button type="button" id="lang-en">EN</button>
-          <button type="button" id="lang-zh">中文</button>
-        </div>
+  <!-- Mobile Compact Bar (shown on < 960px) -->
+  <header class="mobile-bar">
+    <a href="#about" class="mobile-brand" id="mobile-brand">张曦月</a>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button type="button" class="ctrl-btn" id="m-theme-toggle">Dark</button>
+      <div class="ctrl-seg">
+        <button type="button" id="m-lang-en">EN</button>
+        <button type="button" id="m-lang-zh">中文</button>
       </div>
     </div>
   </header>
 
-  <main class="page-wrap" id="top">
-    <!-- Hero Editorial Card -->
-    <section id="about" class="hero-card sec-anchor">
-      <div class="hero-header">
-        <div class="hero-identity">
-          <div class="hero-name-row">
-            <h1 class="hero-name" id="hero-name"></h1>
-            <span class="hero-subname" id="hero-subname"></span>
+  <div class="shell">
+    <!-- Sticky Left Monograph Sidebar -->
+    <aside class="sidebar">
+      <div class="portrait-box">
+        <img src="assets/avatar.jpg" alt="Portrait of Xiyue Zhang" loading="eager" />
+      </div>
+
+      <div>
+        <h1 class="side-name" id="side-name"></h1>
+        <div class="side-alt-name" id="side-alt-name"></div>
+        <div class="side-affil" id="side-affil"></div>
+      </div>
+
+      <div class="side-meta-list" id="side-meta"></div>
+
+      <nav class="side-nav" id="side-nav" aria-label="Section index"></nav>
+
+      <div class="side-controls">
+        <div class="ctrl-seg" role="group" aria-label="Language switch">
+          <button type="button" id="lang-en">EN</button>
+          <button type="button" id="lang-zh">中文</button>
+        </div>
+        <button type="button" class="ctrl-btn" id="theme-toggle">Dark</button>
+      </div>
+    </aside>
+
+    <!-- Main Editorial Stream -->
+    <main class="content-col">
+      <!-- Opening Research Statement -->
+      <section id="about" class="opening-block sec-anchor">
+        <div class="kicker" id="opening-kicker"></div>
+        <h2 class="opening-headline" id="opening-headline"></h2>
+        <p class="opening-bio" id="opening-bio"></p>
+        <div class="opening-actions" id="opening-actions"></div>
+        <div class="axis-strip" id="focus-strip"></div>
+      </section>
+
+      <!-- 01 / Publications & Research -->
+      <section id="publications" class="mono-sec sec-anchor">
+        <div class="mono-sec-hd">
+          <div class="mono-sec-title-wrap">
+            <span class="mono-sec-num">01</span>
+            <h2 class="mono-sec-title" id="pub-sec-title"></h2>
           </div>
-          <div class="hero-role" id="hero-role"></div>
-          <div class="hero-lab" id="hero-lab"></div>
+          <span class="mono-sec-note" id="pub-sec-note"></span>
         </div>
-        <div class="hero-avatar">
-          <img src="assets/avatar.jpg" alt="Portrait of Xiyue Zhang" loading="eager" />
+
+        <div id="pub-spotlight-wrap"></div>
+
+        <div class="sub-kicker" id="other-kicker"></div>
+        <div class="ledger-list" id="other-list"></div>
+      </section>
+
+      <!-- 02 / Research & Quantitative Experience -->
+      <section id="experience" class="mono-sec sec-anchor">
+        <div class="mono-sec-hd">
+          <div class="mono-sec-title-wrap">
+            <span class="mono-sec-num">02</span>
+            <h2 class="mono-sec-title" id="exp-sec-title"></h2>
+          </div>
+          <div class="filter-tabs" id="exp-filters"></div>
         </div>
-      </div>
+        <div class="ledger-list" id="exp-list"></div>
+      </section>
 
-      <h2 class="hero-headline" id="hero-headline"></h2>
-      <p class="hero-bio" id="hero-bio"></p>
+      <!-- 03 / Selected Projects & Competitions -->
+      <section id="projects" class="mono-sec sec-anchor">
+        <div class="mono-sec-hd">
+          <div class="mono-sec-title-wrap">
+            <span class="mono-sec-num">03</span>
+            <h2 class="mono-sec-title" id="proj-sec-title"></h2>
+          </div>
+          <span class="mono-sec-note" id="proj-sec-note"></span>
+        </div>
+        <div class="proj-columns" id="proj-grid"></div>
+      </section>
 
-      <div class="hero-actions" id="hero-actions"></div>
-    </section>
+      <!-- 04 / Education, Honors & Technical Stack -->
+      <section id="education" class="mono-sec sec-anchor">
+        <div class="mono-sec-hd">
+          <div class="mono-sec-title-wrap">
+            <span class="mono-sec-num">04</span>
+            <h2 class="mono-sec-title" id="edu-sec-title"></h2>
+          </div>
+          <span class="mono-sec-note" id="edu-sec-note"></span>
+        </div>
 
-    <!-- In-Page Section Sub-Navigation -->
-    <nav class="subnav-strip" id="subnav-strip" aria-label="In-page sections"></nav>
+        <div class="edu-grid" id="edu-grid"></div>
 
-    <!-- Section 1: Representative Papers & Research -->
-    <section id="publications" class="editorial-sec sec-anchor">
-      <div class="sec-head">
-        <h2 class="sec-title" id="pub-sec-title"></h2>
-        <a class="sec-more" id="pub-sec-more" href="https://arxiv.org/abs/2610.20374" target="_blank" rel="noopener noreferrer"></a>
-      </div>
+        <div class="sub-kicker" id="honors-kicker"></div>
+        <div class="ledger-list" id="honors-list" style="margin-bottom:26px;"></div>
 
-      <div class="rep-grid" id="rep-grid"></div>
+        <div class="sub-kicker" id="stack-kicker"></div>
+        <div class="stack-grid" id="stack-grid"></div>
+      </section>
 
-      <h3 class="sub-group-title" id="other-works-title"></h3>
-      <div class="minimal-pub-list" id="other-works-list"></div>
-      <p class="footnote" id="pub-footnote"></p>
-    </section>
+      <footer class="col-footer" id="col-footer"></footer>
+    </main>
+  </div>
 
-    <!-- Section 2: Research & Industry Projects -->
-    <section id="projects" class="editorial-sec sec-anchor">
-      <div class="sec-head">
-        <h2 class="sec-title" id="proj-sec-title"></h2>
-        <a class="sec-more" id="proj-sec-more" href="cv.html"></a>
-      </div>
-      <div id="org-projects"></div>
-    </section>
-
-    <!-- Section 3: Honors & Awards -->
-    <section id="honors" class="editorial-sec sec-anchor">
-      <div class="sec-head">
-        <h2 class="sec-title" id="honors-sec-title"></h2>
-      </div>
-      <div class="honors-list" id="honors-list"></div>
-    </section>
-
-    <!-- Section 4: Academic Timeline & Activities -->
-    <section id="timeline" class="editorial-sec sec-anchor">
-      <div class="sec-head">
-        <h2 class="sec-title" id="tl-sec-title"></h2>
-      </div>
-      <div class="timeline" id="tl-list"></div>
-    </section>
-
-    <!-- Bottom External Links Strip & Footer -->
-    <div class="bottom-links" id="bottom-links"></div>
-    <footer class="site-footer" id="site-footer"></footer>
-  </main>
-
-  <!-- Figure Lightbox Modal -->
+  <!-- Figure Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure preview">
     <div class="lightbox-inner">
       <div class="lightbox-top">
         <span class="lightbox-cap" id="lightbox-cap"></span>
-        <button type="button" class="icon-btn" id="lightbox-close" aria-label="Close">✕</button>
+        <button type="button" class="ctrl-btn" id="lightbox-close">ESC / ✕</button>
       </div>
       <div class="lightbox-img-box">
         <img id="lightbox-img" src="" alt="" />
@@ -132,6 +139,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261213-3"></script>
+  <script src="app.js?v=20261213-5"></script>
 </body>
 </html>

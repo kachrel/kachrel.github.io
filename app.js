@@ -4,6 +4,7 @@
   const EMAIL = "25210440034@m.fudan.edu.cn";
   const GITHUB_URL = "https://github.com/kachrel";
   const ARXIV_URL = "https://arxiv.org/abs/2610.20374";
+  const LAB_URL = "https://www.yxliu.group/";
   const REPO_ELEC = "https://github.com/kachrel/Electricity_Consumption_Forecast";
   const REPO_DANXI = "https://github.com/DanXi-Dev/DanXi-swift";
   const BIREN_HACKATHON_URL = "https://www.birentech.com/news/wt7ai73vylhdotina0w9np0f/";
@@ -22,374 +23,445 @@
   const CONTENT = {
     zh: {
       pageTitle: "张曦月 Xiyue Zhang — 个人学术主页",
-      brand: "Xiyue Zhang",
-      topNav: [
-        { label: "个人主页", href: "index.html", active: true },
-        { label: "代表研究", href: "#publications", active: false },
-        { label: "项目与实习", href: "#projects", active: false },
-        { label: "完整学术简历", href: "cv.html", active: false }
-      ],
-      hero: {
+      themeToDark: "深色",
+      themeToLight: "浅色",
+      sidebar: {
         name: "张曦月",
-        subname: "Xiyue Zhang",
-        role: "复旦大学 · 高分子科学系 · 在读硕士",
-        lab: "高分子凝聚态物理（2025–2028） / GPA 3.55 · 硕士优秀奖学金",
-        headline: "面向多嵌段高分子与复杂系统的图表示学习与物理人工智能",
-        bio: "张曦月，复旦大学高分子科学系高分子凝聚态物理方向在读硕士（2025 年获复旦工学学士）。主要研究方向为 AI for Science、图神经网络与统计场论计算加速，致力于构建拓扑感知的图表示学习框架与物理信息神经网络（PINN），用于高效预测复杂嵌段共聚物的相行为与微相分离；同时长期开展 GPU 自定义算子优化与量化机器学习研究。",
-        ctaPrimary: "代表论文 ↓",
-        ctaCv: "完整学术简历 ↗",
-        ctaContact: "联系方式 ↗",
-        ctaCopy: "复制邮箱",
-        emailCopied: "已复制邮箱：" + EMAIL,
-        bibtexCopied: "已复制 BibTeX 引用"
+        altName: "Xiyue Zhang",
+        affil: '<strong>复旦大学 · 高分子科学系</strong><br/>高分子凝聚态物理 · 理学硕士在读<br/><a href="' + LAB_URL + '" target="_blank" rel="noopener noreferrer">Polyorder 课题组（刘一新教授）↗</a>',
+        meta: [
+          { k: "Email", v: "复制复旦邮箱", action: "copyEmail" },
+          { k: "Lab", v: "yxliu.group ↗", href: LAB_URL },
+          { k: "arXiv", v: "2610.20374 ↗", href: ARXIV_URL },
+          { k: "GitHub", v: "@kachrel ↗", href: GITHUB_URL },
+          { k: "CV", v: "完整学术简历 ↗", href: "cv.html" }
+        ],
+        nav: [
+          { idx: "00", label: "研究概述", href: "#about" },
+          { idx: "01", label: "代表论文与工作", href: "#publications" },
+          { idx: "02", label: "科研与实习经历", href: "#experience" },
+          { idx: "03", label: "项目与开源竞赛", href: "#projects" },
+          { idx: "04", label: "教育、荣誉与技能", href: "#education" }
+        ]
       },
-      subnav: [
-        { label: "个人简介", href: "#about" },
-        { label: "代表研究", href: "#publications" },
-        { label: "科研与实习", href: "#projects" },
-        { label: "荣誉与奖项", href: "#honors" },
-        { label: "学术历程", href: "#timeline" }
-      ],
+      opening: {
+        kicker: "Architecture → Algorithms → Systems · Polyorder Lab, Fudan University",
+        headline: "用图表示学习、物理先验与高性能计算理解复杂高分子与时序系统。",
+        bio: "我是复旦大学高分子科学系 <strong>Polyorder 课题组</strong>（刘一新教授）在读硕士（2025 年获复旦工学学士，硕士 GPA <strong>3.55/4.00</strong>，获硕士优秀奖学金）。科研工作聚焦 <strong>AI for Science</strong>、<strong>拓扑图神经网络（GNN）</strong>与<strong>物理信息神经网络（PINN）</strong>，面向复杂嵌段共聚物统计场论（RPA / SCFT）的快速建模与跨尺度外推；同时在 <strong>GPU 自定义算子调优</strong>与<strong>量化机器学习</strong>领域保持持续实践。",
+        btnCv: "查看完整学术简历 ↗",
+        btnArxiv: "阅读 arXiv:2610.20374 ↗",
+        btnEmail: "复制邮箱",
+        emailCopied: "已复制邮箱：" + EMAIL,
+        bibtexCopied: "已复制 BibTeX 引用",
+        focus: [
+          { num: "01", title: "拓扑与图表示", desc: "10 万拓扑图 GINE 编码器预测 RPA 失稳极限，零样本外推至未见 6–10 嵌段。" },
+          { num: "02", title: "物理先验与求解器", desc: "以自由能变分约束 δH[φ]/δφ = 0 预测平衡尺寸，显著加速 Polyorder.jl SCFT 迭代。" },
+          { num: "03", title: "算子与量化系统", desc: "壁仞 GPU 底层 WGMMA/TMA 算子调优，以及因果图网络与高频多因子建模。" }
+        ]
+      },
       publications: {
-        title: "代表研究",
-        moreLabel: "arXiv 预印本 ↗",
-        zoomHint: "点击放大",
+        title: "代表论文与工作",
+        note: "1 篇一作预印本 · 3 项代表工作",
+        zoomNote: "点击图片放大查看",
+        btnArxiv: "arXiv 原文 ↗",
         btnAbstract: "展开摘要",
         btnBibtex: "BibTeX",
         btnCopyBib: "复制 BibTeX",
-        btnArxiv: "arXiv 原文 ↗",
-        featured: [
-          {
-            venue: "J. Chem. Inf. Model. (Under Review) · arXiv:2610.20374 · 2026",
-            title: "多嵌段共聚物拓扑图的 RPA 失稳极限预测",
-            figures: [
-              {
-                tab: "图 1 · 拓扑图与 GINE 架构",
-                src: "assets/fig_rpa_arch.png",
-                alt: "多嵌段共聚物拓扑图表示学习与 GINE 编码器架构示意图",
-                cap: "图 1 · 多嵌段共聚物拓扑图表示与五层 GINE 编码器架构（arXiv:2610.20374）"
-              },
-              {
-                tab: "图 4 · 6–10 嵌段零样本外推",
-                src: "assets/fig_rpa_ood.png",
-                alt: "GNN、MLP 与 Transformer 在未见 6–10 嵌段共聚物上的外推误差对比",
-                cap: "图 4 · 从 2–5 嵌段零样本外推至未见 6–10 嵌段拓扑的性能对比（arXiv:2610.20374）"
-              }
-            ],
-            desc: "面向非环 AB 多嵌段共聚物的指数级拓扑组合空间，构建 10 万种 2–5 嵌段共聚物图数据集与五层 GINE 编码器，以统一图表示替代传统逐架构解析 RPA 推导。单模型 5 种子域内预测 MAPE 达 0.42% ± 0.09%（固定描述符 MLP 为 2.21% ± 0.10%）；冻结参数零样本外推至未见 6–10 嵌段拓扑仍保持 R² = 0.80 ± 0.11（Transformer 为 -0.17 ± 0.67），100 条目标标签迁移可将外推 MAPE 由 10.58% 降至 3.77%。",
-            paperEn: "Effective Graph Neural Representation of Chain Architectures of Block Copolymers Tested by Predicting RPA Instability Limits",
-            authorsHtml: "<strong>Zhang X.</strong>, Wu Y., Liu Y.-X., arXiv:2610.20374 [cond-mat.soft, physics.comp-ph]",
-            abstract: "针对传统随机相近似（RPA）需逐架构解析推导、难以覆盖高维拓扑组合空间的问题，本文提出面向非环 AB 多嵌段共聚物链架构的通用图表示学习框架。我们在 10 万种 2–5 嵌段共聚物拓扑图数据集上训练五层 GINE 编码器，单模型 5 种子域内预测 MAPE 达 0.42% ± 0.09%（显著优于固定描述符 MLP 的 2.21% ± 0.10%）；在跨嵌段数外推测试中（未见 6–10 嵌段），冻结模型零样本保持 R² = 0.80 ± 0.11（Transformer 为 -0.17 ± 0.67），少量目标标签微调可将 MAPE 由 10.58% 压缩至 3.77%，并可迁移至失稳波数预测任务。",
-            hasArxiv: true,
-            bibtex: BIBTEX_RPA
-          }
-        ],
-        otherTitle: "其他学术与系统代表工作",
+        spotlight: {
+          venue: "Journal of Chemical Information and Modeling · arXiv:2610.20374 · Oct 2026",
+          status: "第一作者 · Under Review",
+          title: "Effective Graph Neural Representation of Chain Architectures of Block Copolymers Tested by Predicting RPA Instability Limits",
+          authorsHtml: "<strong>Xiyue Zhang (张曦月)</strong>, Yutong Wu, Yi-Xin Liu · cond-mat.soft / physics.comp-ph",
+          figures: [
+            { tab: "Fig. 1 · 拓扑图与 GINE 架构", src: "assets/fig_rpa_arch.png", alt: "多嵌段共聚物拓扑图表示与 GINE 编码器架构", cap: "Fig. 1 · 多嵌段共聚物链架构的图表示学习与五层 GINE 编码器（arXiv:2610.20374）" },
+            { tab: "Fig. 4 · 6–10 嵌段外推对比", src: "assets/fig_rpa_ood.png", alt: "6-10 嵌段外推对比图", cap: "Fig. 4 · 2–5 嵌段训练后零样本外推至未见 6–10 嵌段拓扑的性能对比（arXiv:2610.20374）" }
+          ],
+          summary: "针对传统随机相近似（RPA）需逐架构解析推导、难以覆盖指数级多嵌段拓扑组合空间的问题，提出面向非环 AB 多嵌段共聚物的统一图表示与五层 GINE 编码器，在 10 万拓扑图数据集（2–5 嵌段）上实现高精度端到端预测，并展现出显著优于固定描述符 MLP 与序列 Transformer 的跨嵌段数外推及波数迁移能力。",
+          metrics: [
+            { k: "域内 5 种子 MAPE", v: "0.42% ± 0.09%", sub: "对比固定描述符 MLP: 2.21%" },
+            { k: "6–10 嵌段零样本外推", v: "R² = 0.80 ± 0.11", sub: "对比 Transformer: -0.17" },
+            { k: "百样本目标迁移", v: "10.58% → 3.77%", sub: "仅需 100 条目标架构标签" }
+          ],
+          abstract: "针对传统随机相近似（RPA）需逐架构解析推导、难以覆盖高维拓扑组合空间的问题，本文提出面向非环 AB 多嵌段共聚物链架构的通用图表示学习框架。我们在 10 万种 2–5 嵌段共聚物拓扑图数据集上训练五层 GINE 编码器，单模型 5 种子域内预测 MAPE 达 0.42% ± 0.09%（显著优于固定描述符 MLP 的 2.21% ± 0.10%）；在跨嵌段数外推测试中（未见 6–10 嵌段），冻结模型零样本保持 R² = 0.80 ± 0.11（Transformer 为 -0.17 ± 0.67），少量目标标签微调可将 MAPE 由 10.58% 压缩至 3.77%，并可迁移至失稳波数预测任务。"
+        },
+        otherKicker: "其他学术与系统代表工作",
         others: [
           {
-            venue: "复旦大学本科毕业论文 · 2025",
+            date: "2025.06",
             title: "基于物理信息神经网络（PINN-DFT）的嵌段共聚物平衡相结构尺寸预测",
+            sub: "复旦大学本科毕业论文 · 独立研究",
+            desc: "将平衡态自由能泛函变分条件 δH[φ]/δφ = 0 写入物理损失预测 11 个展开系数；接入课题组 Polyorder.jl SCFT 求解器，将迭代步数由无经验初值约 2,750 步降至约 1,650 步（相对 RPA 初值亦可减少 50–100 步）并规避多倍周期亚稳态。",
             url: "",
-            meta: "张曦月 · 将自由能泛函变分平衡条件 δH[φ]/δφ = 0 写入损失函数预测 11 个展开系数，接入 Polyorder.jl SCFT 求解器，将迭代步数由无经验初值约 2,750 步降至约 1,650 步（相对 RPA 初值亦可减少 50–100 步）。"
+            linkLabel: ""
           },
           {
-            venue: "GPU 自定义算子优化 · 壁仞飞翔杯（上海 AI Lab × 壁仞科技）· 2026",
-            title: "面向壁仞 GPU 的复数 GEMM、Radix-8 FFT、自适应 MoE 分发与 Spectral Convolution 算子",
+            date: "2026.07–09",
+            title: "壁仞 GPU 复数 GEMM、Radix-8 FFT、自适应 MoE 分发与 Spectral Convolution 算子优化",
+            sub: "壁仞飞翔杯（上海 AI Lab × 壁仞科技）· 三等奖 & 线下 29 人黑客松人气奖",
+            desc: "独立实现 SUPA/C++ Spectral Convolution PyTorch Extension（13/13 用例通过，最大相对误差 8.93e-08）；36 小时线下黑客松基于 WGMMA/TMA 双缓冲、radix-8 分解与三路径自适应 warp 路由实现活跃周期加速：复数 GEMM 17.50×（2/32）、C2C FFT 1.83×（8/32）、MoE 分发 4.43×（9/32）。",
             url: BIREN_HACKATHON_URL,
-            meta: "从 3,000 余人中入选 29 人线下 SUPA 黑客松；独立实现 SUPA/C++ Spectral Convolution PyTorch Extension（13/13 数值用例通过，最大相对误差 8.93e-08）；活跃周期基准实测复数 GEMM 0.0092 ms（2/32，17.50×）、C2C FFT 0.00575 ms（8/32，1.83×）、MoE 分发 0.211 ms（9/32，4.43×）。"
+            linkLabel: "官方报道 ↗"
           },
           {
-            venue: "开源生产系统 · 复旦大学信息化办公室 · 2026",
-            title: "复旦校园数字孪生用电预测自动化生产管线（Electricity_Consumption_Forecast）",
+            date: "2026.03–06",
+            title: "复旦四校区与江湾化学楼数字孪生用电预测生产系统",
+            sub: "复旦大学信息化办公室 · 开源生产管线",
+            desc: "整合 PostgreSQL 历史用电、Open-Meteo 天气与校历（18/52 维特征），显式区分 original_only_R2 与填补点指标；化学楼集成模型达 R² 0.856、MAPE 4.53%，定时自动重训并滚动写回 5 张生产业务表。",
             url: REPO_ELEC,
-            meta: "整合 PostgreSQL 历史用电、Open-Meteo 天气与校历（18/52 维特征），显式区分 original_only_R2 与填补点指标；江湾化学楼集成模型达 R² 0.856、MAPE 4.53%，定时重训并滚动写回 5 张生产业务表。"
+            linkLabel: "GitHub ↗"
           }
+        ]
+      },
+      experience: {
+        title: "科研与实习经历",
+        filters: [
+          { id: "all", label: "全部 (4)" },
+          { id: "academic", label: "科研与工程 (2)" },
+          { id: "quant", label: "量化研究 (2)" }
         ],
-        footnote: "* 以上公开论文与代码指标均来自已验证的实验报告与预印本。"
+        items: [
+          {
+            cat: "academic",
+            date: "2025.09 – 至今",
+            title: "复旦大学 高分子科学系 · 硕士研究生",
+            sub: "高分子凝聚态物理 · AI for Science / 统计场论加速",
+            bullets: [
+              "独立构建 10 万拓扑图嵌段共聚物数据集与五层 GINE 编码器（<strong>arXiv:2610.20374</strong>），系统完成架构消融、6–10 嵌段零样本外推与小样本波数迁移研究。",
+              "结合本科 PINN-DFT 自由能变分约束工作，探索深度学习先验与 Polyorder.jl SCFT 数值求解器的耦合加速。"
+            ]
+          },
+          {
+            cat: "quant",
+            date: "2026.08 – 2026.11",
+            title: "高维基金 · 量化研究实习生",
+            sub: "上海 · 股票日内多因子建模与下尾风险控制",
+            bullets: [
+              "围绕 10:00 首窗口构建 <strong>1,913 维</strong>量价与前日日频特征并完成行业/log 市值中性化；2020–2024 五折扩展 OOF 日频 Pearson IC 由 <strong>0.0950 提至 0.1123</strong>（Rank IC 0.0596 → 0.0685）。",
+              "结合 15 维可买概率与 EWMA 排名平滑纳入涨跌停、T+1、5% 成交量参与率与真实费率约束，主策略扣费净收益 <strong>225.70%</strong>（Sharpe 0.998）；13 组因子 Transformer 下尾二分类将 Sharpe 提至 <strong>1.158</strong>、最大回撤收窄至 -25.32%。",
+              "完成 GP+EI 年度折调参（OOF IC 0.1174 / 0.0879），并验证信号层 LambdaRank 将 2021–2024 基线 Sharpe 由 0.848 提至 1.076。"
+            ]
+          },
+          {
+            cat: "quant",
+            date: "2026.05 – 2026.08",
+            title: "量函科技有限公司 · 量化研究实习生",
+            sub: "上海 · 中证 800 申万有向图指增与行业 ETF 轮动",
+            bullets: [
+              "构建申万 PIT 一二级行业先验与成交额有向门控图网络（结合 Qlib Alpha158 与 8 折严格因果滚动重训、5 日 Purge），2025.01–2026.10 盲测 5/5 全相位跑赢中证 800，1.5bp 下年化 <strong>+13.88%、超额 +10.16%/年</strong>（无图 MLP 仅 +0.54%），Sharpe +0.95、回撤 14.06%。",
+              "完成 90 组信号×风控对照，行业 ETF 轮动年化净收益 <strong>+30.52%</strong>（Alpha +19.91%、IR +2.08）；通过 36 组双参高原、20bp 滑点、Top-20 交易消融及 1,540 ETF 因果去重压测。"
+            ]
+          },
+          {
+            cat: "academic",
+            date: "2024.08 – 2026.06",
+            title: "复旦大学信息化办公室 · 科研工程助管",
+            sub: "上海 · 校园数字孪生用电预测（2026.03–06）与物理约束逃生模拟（2024.08–2025.02）",
+            bullets: [
+              "独立开发并部署复旦四校区与江湾化学楼日用电滚动预测生产管线，化学楼集成模型 <strong>R² 0.856、MAPE 4.53%</strong>，并开源至 GitHub。",
+              "结合物理约束优化 1D 火灾逃生深度学习代理模拟，降低计算开销 20%，同步负责校园网 BI 数据看板整理。"
+            ]
+          }
+        ]
       },
       projects: {
-        title: "科研与实习项目",
-        moreLabel: "查看完整经历与指标 ↗",
-        groups: [
+        title: "项目、开源与竞赛",
+        note: "可复现工程与极限性能基准",
+        items: [
           {
-            org: "量化机器学习研究实习",
-            cols: "cols-2",
-            items: [
-              {
-                date: "2026.08 — 2026.11",
-                title: "高维基金 · 开盘首窗口多因子建模与下尾风控",
-                desc: "围绕 10:00 决策时点构建 1,913 维特征并完成行业/市值中性化，2020–2024 五折 OOF 日频 IC 由 0.0950 提至 0.1123；全约束回放扣费净收益 225.70%（Sharpe 0.998），13 组因子 Transformer 下尾二分类将 Sharpe 提至 1.158、最大回撤收窄至 -25.32%。",
-                link: null
-              },
-              {
-                date: "2026.05 — 2026.08",
-                title: "量函科技 · 中证 800 申万有向图指增与 ETF 轮动",
-                desc: "设计申万 PIT 行业先验与成交额有向门控图网络结合 8 折严格因果滚动重训，盲测 5/5 全相位跑赢中证 800（年化 +13.88%、超额 +10.16%/年 vs. 无图 MLP +0.54%）；行业 ETF 轮动年化 +30.52% 并通过 36 组双参高原、20bp 滑点与 1,540 ETF 因果去重压测。",
-                link: null
-              }
-            ]
+            tag: "GPU KERNELS",
+            date: "2026.07–09",
+            title: "壁仞飞翔杯 · 模型与算子 & 线下 SUPA 黑客松",
+            desc: "3,000+ 人中入选 29 人线下 36 小时极限挑战。实现 Spectral Convolution SUPA/C++ 扩展（13/13 通过），独立优化复数 GEMM（17.50×，2/32）、C2C FFT（1.83×，8/32）与 MoE 分发（4.43×，9/32）。",
+            stack: "SUPA · C++ · WGMMA/TMA",
+            link: { label: "壁仞官方报道 ↗", url: BIREN_HACKATHON_URL }
           },
           {
-            org: "校内科研、开源与建模工程",
-            cols: "",
-            items: [
-              {
-                date: "2026.03 — 2026.06",
-                title: "复旦四校区与化学楼数字孪生用电预测",
-                desc: "独立部署 PostgreSQL 数据清洗、多模型集成与未来 30 天滚动预测生产管线，化学楼 R² 0.856、MAPE 4.53%。",
-                link: { label: "GitHub 源码 ↗", url: REPO_ELEC }
-              },
-              {
-                date: "2026.05",
-                title: "华东杯 · 3,417 万样本高频符号因子挖掘",
-                desc: "构建支持 GPU 批量评估的 AlphaTree 遗传编程框架与 Normal/Extreme 分层集成，Extreme-Ret60 IC 由 -0.0061 升至 +0.0495。",
-                link: null
-              },
-              {
-                date: "2024.01 — 至今",
-                title: "旦挞（DanXi）复旦校园社区开源维护",
-                desc: "参与 Swift 客户端架构重构与性能瓶颈排查，降低 Bug 反馈率 15%，持续保障校园应用稳定迭代。",
-                link: { label: "DanXi-swift ↗", url: REPO_DANXI }
-              }
-            ]
+            tag: "OPEN SOURCE",
+            date: "2026.03–06",
+            title: "复旦校园数字孪生用电预测管线",
+            desc: "覆盖四校区与江湾化学楼的自动化 PostgreSQL 训练/推理系统，显式区分原始与填补 R²，配备部署验收与回查脚本（化学楼 R² 0.856, MAPE 4.53%）。",
+            stack: "Python · PostgreSQL · Ensemble",
+            link: { label: "GitHub 源码 ↗", url: REPO_ELEC }
+          },
+          {
+            tag: "QUANT MODELING",
+            date: "2026.05",
+            title: "华东杯 · 高频符号因子挖掘与收益预测",
+            desc: "面向 30 个高频数据集（3,417 万条样本），搭建 GPU 批量评估 AlphaTree 遗传编程框架并融合 44 维因子，Extreme-Ret60 IC 由 -0.0061 升至 +0.0495。",
+            stack: "Genetic Prog. · LightGBM · Ridge",
+            link: null
+          },
+          {
+            tag: "OPEN SOURCE & OR",
+            date: "2023 – 至今",
+            title: "旦挞（DanXi）Swift 维护 & 数学建模",
+            desc: "参与复旦校园社区应用 DanXi 架构重构与性能优化（Bug 反馈下降 15%）；CUMCM 上海二等奖中结合 ARIMA 与混合整数规划优化 251 个生鲜 SKU 补货定价。",
+            stack: "Swift · ARIMA · MIP",
+            link: { label: "DanXi-swift ↗", url: REPO_DANXI }
           }
         ]
       },
-      honors: {
-        title: "荣誉与奖项",
-        items: [
-          { year: "2026.09", title: "壁仞飞翔杯线下 SUPA 黑客松 · 人气奖（3,000+ 人中入选 29 人决赛）", org: "上海 AI Lab × 壁仞科技", url: BIREN_HACKATHON_URL, linkLabel: "官方报道 ↗" },
-          { year: "2026.07", title: "壁仞飞翔杯·模型与算子挑战赛 · 三等奖", org: "上海 AI Lab × 壁仞科技", url: BIREN_TRACK_URL, linkLabel: "赛事官网 ↗" },
-          { year: "2025", title: "复旦大学硕士优秀奖学金", org: "复旦大学", url: "", linkLabel: "" },
-          { year: "2023.09", title: "全国大学生数学建模竞赛（CUMCM）· 上海赛区二等奖", org: "上海市工业与应用数学学会", url: "", linkLabel: "" },
-          { year: "2022–2024", title: "复旦大学本科生二等、三等奖学金", org: "复旦大学", url: "", linkLabel: "" }
-        ]
-      },
-      timeline: {
-        title: "学术历程与动态",
-        items: [
+      education: {
+        title: "教育背景、荣誉与技能",
+        note: "Fudan University · 2021 – 2028",
+        edu: [
           {
-            date: "2026.10",
-            title: "第一作者预印本上线 arXiv 并投稿 J. Chem. Inf. Model.",
-            url: ARXIV_URL,
-            desc: "发布论文 arXiv:2610.20374，系统验证图表示学习在多嵌段共聚物 RPA 失稳极限预测、跨嵌段数零样本外推及波数迁移中的有效性。"
+            period: "2025.09 – 2028.06（预计）",
+            deg: "理学硕士 · 高分子凝聚态物理",
+            inst: "复旦大学 · 高分子科学系",
+            note: "硕士 GPA 3.55 / 4.00 · 硕士优秀奖学金 · 研究方向：AI for Science、图神经网络、物理信息神经网络、场论加速 · 课程：《量化金融实务》。"
           },
           {
-            date: "2026.09",
-            title: "入选壁仞飞翔杯 29 人线下 SUPA 黑客松并获人气奖",
-            url: BIREN_HACKATHON_URL,
-            desc: "继 7 月获模型与算子赛道三等奖后，在壁仞上海总部 36 小时线下黑客松中独立完成复数 GEMM（2/32）、C2C FFT（8/32）与 MoE 分发（9/32）三项底层 GPU 算子调优。"
-          },
-          {
-            date: "2026.05 — 2026.11",
-            title: "量函科技 & 高维基金量化研究实习",
-            desc: "将图表示学习、严格因果交叉验证与高性能计算范式迁移至股票与 ETF 市场，完成申万有向图指增、行业 ETF 轮动与日内 1,913 维多因子风控研究。"
-          },
-          {
-            date: "2025.09",
-            title: "进入复旦大学高分子凝聚态物理方向攻读理学硕士",
-            desc: "在本科 PINN-DFT 毕业论文基础上进一步转向大规模图表示学习与统计场论计算加速研究，获硕士优秀奖学金。"
+            period: "2021.09 – 2025.06",
+            deg: "工学学士 · 高分子材料与工程",
+            inst: "复旦大学 · 高分子科学系",
+            note: "本科毕业论文聚焦 PINN-DFT 加速嵌段共聚物 SCFT · 获复旦大学本科生二、三等奖学金与全国数学建模竞赛上海赛区二等奖。"
           }
+        ],
+        honorsKicker: "荣誉与奖项",
+        honors: [
+          { date: "2026.09", title: "壁仞飞翔杯线下 SUPA 黑客松 · 人气奖（3,000+ 人中入选 29 人决赛）", sub: "上海人工智能实验室 × 壁仞科技", url: BIREN_HACKATHON_URL, linkLabel: "官方报道 ↗" },
+          { date: "2026.07", title: "壁仞飞翔杯·模型与算子挑战赛 · 三等奖", sub: "上海人工智能实验室 × 壁仞科技", url: BIREN_TRACK_URL, linkLabel: "赛事官网 ↗" },
+          { date: "2025", title: "复旦大学硕士优秀奖学金", sub: "复旦大学", url: "", linkLabel: "" },
+          { date: "2023.09", title: "全国大学生数学建模竞赛（CUMCM）· 上海赛区二等奖", sub: "上海市工业与应用数学学会", url: "", linkLabel: "" },
+          { date: "2022–2024", title: "复旦大学本科生二等、三等奖学金", sub: "复旦大学", url: "", linkLabel: "" }
+        ],
+        stackKicker: "技术栈与语言",
+        stack: [
+          ["Languages", "Python（熟练）、C++、SQL / PostgreSQL、DolphinDB、Julia、Swift、Git"],
+          ["AI4S & ML", "PyTorch、PyTorch Geometric (GINE / GAT)、PINN、Transformer、LightGBM / XGBoost、SCFT / RPA"],
+          ["GPU & HPC", "SUPA 自定义算子、WGMMA / TMA 双缓冲、PyTorch C++ Extension、活跃周期 Profiling"],
+          ["Quant ML", "多因子检验 (IC / Rank IC)、行业市值中性化、严格因果 Walk-Forward、遗传编程挖掘、Qlib / VeighNa"],
+          ["English", "CET-6 566（英文学术论文写作与技术面试）"]
         ]
       },
-      bottomLinks: [
-        { label: "完整学术简历 ↗", href: "cv.html", external: false },
-        { label: "arXiv:2610.20374 ↗", href: ARXIV_URL, external: true },
-        { label: "GitHub ↗", href: GITHUB_URL, external: true },
-        { label: "用电预测开源项目 ↗", href: REPO_ELEC, external: true },
-        { label: "Email ↗", href: "mailto:" + EMAIL, external: false }
-      ],
-      footerLeft: "© 2026 张曦月 (Xiyue Zhang) · 复旦大学高分子科学系",
-      footerRight: "GitHub Pages · 更新于 2026.12"
+      footerLeft: "© 2026 张曦月 (Xiyue Zhang) · Fudan University",
+      footerRight: "kachrel.github.io · Updated 2026.12"
     },
 
     en: {
       pageTitle: "Xiyue Zhang (张曦月) — Academic Homepage",
-      brand: "Xiyue Zhang",
-      topNav: [
-        { label: "Profile", href: "index.html", active: true },
-        { label: "Research", href: "#publications", active: false },
-        { label: "Projects", href: "#projects", active: false },
-        { label: "Full CV", href: "cv.html", active: false }
-      ],
-      hero: {
+      themeToDark: "Dark",
+      themeToLight: "Light",
+      sidebar: {
         name: "Xiyue Zhang",
-        subname: "张曦月",
-        role: "Fudan University · Department of Macromolecular Science · M.S. Student",
-        lab: "Polymer Condensed Matter Physics (2025–2028) / GPA 3.55 · Graduate Excellence Scholarship",
-        headline: "Graph Representation Learning & Physics-Informed AI for Complex Polymer Systems",
-        bio: "I am an M.S. student in Polymer Condensed Matter Physics at Fudan University (B.Eng. 2025). My research focuses on AI for Science, topology-aware graph neural networks, and physics-informed machine learning to accelerate polymer phase-behavior and statistical field-theory computation (RPA / SCFT). Alongside soft matter physics, I work on low-level GPU kernel optimization and quantitative machine learning.",
-        ctaPrimary: "Selected Work ↓",
-        ctaCv: "Full Academic CV ↗",
-        ctaContact: "Contact ↗",
-        ctaCopy: "Copy Email",
-        emailCopied: "Email copied: " + EMAIL,
-        bibtexCopied: "BibTeX copied to clipboard"
+        altName: "张曦月",
+        affil: '<strong>Fudan University</strong><br/>M.S. Student, Polymer Condensed Matter Physics<br/><a href="' + LAB_URL + '" target="_blank" rel="noopener noreferrer">Polyorder Lab (Prof. Yi-Xin Liu) ↗</a>',
+        meta: [
+          { k: "Email", v: "Copy Fudan Email", action: "copyEmail" },
+          { k: "Lab", v: "yxliu.group ↗", href: LAB_URL },
+          { k: "arXiv", v: "2610.20374 ↗", href: ARXIV_URL },
+          { k: "GitHub", v: "@kachrel ↗", href: GITHUB_URL },
+          { k: "CV", v: "Full Academic CV ↗", href: "cv.html" }
+        ],
+        nav: [
+          { idx: "00", label: "Research Overview", href: "#about" },
+          { idx: "01", label: "Publications & Work", href: "#publications" },
+          { idx: "02", label: "Experience", href: "#experience" },
+          { idx: "03", label: "Projects & Contests", href: "#projects" },
+          { idx: "04", label: "Education & Honors", href: "#education" }
+        ]
       },
-      subnav: [
-        { label: "About", href: "#about" },
-        { label: "Research", href: "#publications" },
-        { label: "Experience", href: "#projects" },
-        { label: "Honors", href: "#honors" },
-        { label: "Timeline", href: "#timeline" }
-      ],
+      opening: {
+        kicker: "Architecture → Algorithms → Systems · Polyorder Lab, Fudan University",
+        headline: "Combining graph representation learning, physics priors, and high-performance computing for polymer and time-series systems.",
+        bio: "I am an M.S. student in the <strong>Polyorder Lab</strong> (Prof. Yi-Xin Liu) at Fudan University (B.Eng. 2025, M.S. GPA <strong>3.55/4.00</strong>, Graduate Excellence Scholarship). My research sits at the intersection of <strong>AI for Science</strong>, <strong>topology-aware graph neural networks</strong>, and <strong>physics-informed neural networks (PINNs)</strong> to accelerate block copolymer statistical field theory (RPA / SCFT). Alongside soft matter physics, I work on <strong>low-level GPU kernel optimization</strong> and <strong>quantitative machine learning</strong>.",
+        btnCv: "Full Academic CV ↗",
+        btnArxiv: "Read arXiv:2610.20374 ↗",
+        btnEmail: "Copy Email",
+        emailCopied: "Email copied: " + EMAIL,
+        bibtexCopied: "BibTeX copied to clipboard",
+        focus: [
+          { num: "01", title: "Topology & GNNs", desc: "100k-topology GINE encoder predicting RPA instability with zero-shot 6–10 block extrapolation." },
+          { num: "02", title: "Physics & Solvers", desc: "Variational free-energy loss δH[φ]/δφ = 0 to warm-start Polyorder.jl SCFT solvers." },
+          { num: "03", title: "Kernels & Quant ML", desc: "WGMMA/TMA GPU kernels on BIREN hardware alongside directed industry GNNs & intraday alpha." }
+        ]
+      },
       publications: {
-        title: "Selected Research",
-        moreLabel: "arXiv Preprint ↗",
-        zoomHint: "Click to zoom",
+        title: "Publications & Selected Work",
+        note: "1 First-Author Preprint · 3 Technical Works",
+        zoomNote: "Click figure to enlarge",
+        btnArxiv: "arXiv Paper ↗",
         btnAbstract: "Abstract",
         btnBibtex: "BibTeX",
         btnCopyBib: "Copy BibTeX",
-        btnArxiv: "arXiv Paper ↗",
-        featured: [
-          {
-            venue: "J. Chem. Inf. Model. (Under Review) · arXiv:2610.20374 · 2026",
-            title: "Graph Neural Representations of Block Copolymer Architectures",
-            figures: [
-              {
-                tab: "Fig. 1 · Architecture & GINE",
-                src: "assets/fig_rpa_arch.png",
-                alt: "Architecture-to-graph representation and 5-layer GINE encoder for block copolymer RPA prediction",
-                cap: "Fig. 1 · Polymer topology graph representation and 5-layer GINE encoder (arXiv:2610.20374)"
-              },
-              {
-                tab: "Fig. 4 · 6–10 Block Extrapolation",
-                src: "assets/fig_rpa_ood.png",
-                alt: "Out-of-distribution extrapolation comparison of GNN, MLP, and Transformer on unseen 6-10 block copolymers",
-                cap: "Fig. 4 · Zero-shot extrapolation from 2–5 blocks to unseen 6–10 block topologies (arXiv:2610.20374)"
-              }
-            ],
-            desc: "Introduces a unified block-junction graph representation and 5-layer GINE encoder trained on 100k acyclic AB multiblock copolymer topologies (2–5 blocks), replacing per-architecture analytical RPA derivations. Achieves 0.42% ± 0.09% 5-seed MAPE (vs. 2.21% ± 0.10% for fixed-descriptor MLPs), retains zero-shot R² = 0.80 ± 0.11 on unseen 6–10 block topologies (vs. -0.17 ± 0.67 for Transformers), and lowers OOD MAPE from 10.58% to 3.77% with 100 target labels.",
-            paperEn: "Effective Graph Neural Representation of Chain Architectures of Block Copolymers Tested by Predicting RPA Instability Limits",
-            authorsHtml: "<strong>Zhang X.</strong>, Wu Y., Liu Y.-X., arXiv:2610.20374 [cond-mat.soft, physics.comp-ph]",
-            abstract: "Predicting microphase separation across the combinatorially large topology space of multiblock copolymers traditionally requires case-by-case analytical Random Phase Approximation (RPA) derivations. We present a general graph representation for acyclic AB multiblock copolymer chain architectures and train a five-layer GINE encoder on 100,000 topologies (2–5 blocks). The unified model achieves 0.42% ± 0.09% five-seed MAPE (versus 2.21% ± 0.10% for fixed-descriptor MLPs), generalizes zero-shot to unseen 6–10 block topologies with R² = 0.80 ± 0.11 (vs. -0.17 ± 0.67 for Transformers), reduces OOD MAPE from 10.58% to 3.77% with 100 target labels, and transfers cleanly to instability wavenumber prediction.",
-            hasArxiv: true,
-            bibtex: BIBTEX_RPA
-          }
-        ],
-        otherTitle: "Other Selected Academic & Systems Work",
+        spotlight: {
+          venue: "Journal of Chemical Information and Modeling · arXiv:2610.20374 · Oct 2026",
+          status: "First Author · Under Review",
+          title: "Effective Graph Neural Representation of Chain Architectures of Block Copolymers Tested by Predicting RPA Instability Limits",
+          authorsHtml: "<strong>Xiyue Zhang</strong>, Yutong Wu, Yi-Xin Liu · cond-mat.soft / physics.comp-ph",
+          figures: [
+            { tab: "Fig. 1 · Architecture & GINE", src: "assets/fig_rpa_arch.png", alt: "Polymer topology graph representation and 5-layer GINE encoder", cap: "Fig. 1 · Polymer topology graph representation and 5-layer GINE encoder (arXiv:2610.20374)" },
+            { tab: "Fig. 4 · 6–10 Block Extrapolation", src: "assets/fig_rpa_ood.png", alt: "Zero-shot 6-10 block extrapolation benchmark", cap: "Fig. 4 · Zero-shot extrapolation from 2–5 blocks to unseen 6–10 block topologies (arXiv:2610.20374)" }
+          ],
+          summary: "Replaces per-architecture analytical Random Phase Approximation (RPA) derivations across the combinatorial space of acyclic AB multiblock copolymers with a unified block-junction graph representation and 5-layer GINE encoder trained on 100,000 topologies (2–5 blocks), demonstrating strong zero-shot extrapolation to unseen 6–10 block architectures and transfer to instability wavenumbers.",
+          metrics: [
+            { k: "5-Seed In-Domain MAPE", v: "0.42% ± 0.09%", sub: "vs. Fixed-Descriptor MLP: 2.21%" },
+            { k: "Zero-Shot 6–10 Blocks", v: "R² = 0.80 ± 0.11", sub: "vs. Transformer: -0.17" },
+            { k: "100-Shot Adaptation", v: "10.58% → 3.77%", sub: "MAPE with 100 target labels" }
+          ],
+          abstract: "Predicting microphase separation across the combinatorially large topology space of multiblock copolymers traditionally requires case-by-case analytical Random Phase Approximation (RPA) derivations. We present a general graph representation for acyclic AB multiblock copolymer chain architectures and train a five-layer GINE encoder on 100,000 topologies (2–5 blocks). The unified model achieves 0.42% ± 0.09% five-seed MAPE (versus 2.21% ± 0.10% for fixed-descriptor MLPs), generalizes zero-shot to unseen 6–10 block topologies with R² = 0.80 ± 0.11 (vs. -0.17 ± 0.67 for Transformers), reduces OOD MAPE from 10.58% to 3.77% with 100 target labels, and transfers cleanly to instability wavenumber prediction."
+        },
+        otherKicker: "Other Selected Academic & Systems Work",
         others: [
           {
-            venue: "B.Eng. Thesis · Fudan University · 2025",
+            date: "2025.06",
             title: "Physics-Informed Neural Network Prediction of Equilibrium Domain Spacing in Block Copolymers",
+            sub: "B.Eng. Thesis · Department of Macromolecular Science, Fudan University",
+            desc: "Formulated a PINN-DFT surrogate enforcing variational equilibrium δH[φ]/δφ = 0 to predict 11 free-energy coefficients; integrated into Polyorder.jl SCFT, reducing iterations from ~2,750 (uninformed init) to ~1,650 and saving 50–100 iterations over RPA initialization.",
             url: "",
-            meta: "Xiyue Zhang · Formulated a PINN-DFT surrogate enforcing variational equilibrium δH[φ]/δφ = 0 to predict 11 free-energy coefficients; integrated into Polyorder.jl SCFT, cutting iterations from ~2,750 (uninformed init) to ~1,650 and saving 50–100 iterations over RPA initialization."
+            linkLabel: ""
           },
           {
-            venue: "GPU Kernel Optimization · BIREN Challenge (Shanghai AI Lab × BIREN) · 2026",
-            title: "Tensor-Core Complex GEMM, Radix-8 C2C FFT, Adaptive MoE Dispatch & Spectral Convolution",
+            date: "2026.07–09",
+            title: "Tensor-Core Complex GEMM, Radix-8 FFT, Adaptive MoE Dispatch & Spectral Convolution on BIREN GPUs",
+            sub: "BIREN Challenge (Shanghai AI Lab × BIREN) · Third Prize & 29-Finalist Hackathon Popularity Award",
+            desc: "Built a SUPA/C++ Spectral Convolution PyTorch Extension (13/13 tests passed, max rel. error 8.93e-08) and achieved active-cycle speedups during the 36-hour on-site hackathon: Complex GEMM 17.50× (2/32), C2C FFT 1.83× (8/32), and MoE Dispatch 4.43× (9/32).",
             url: BIREN_HACKATHON_URL,
-            meta: "Selected among 29 on-site SUPA finalists out of 3,000+ entrants; built a SUPA/C++ Spectral Convolution PyTorch Extension (13/13 tests passed, max rel. error 8.93e-08) and achieved active-cycle speedups of 17.50× on Complex GEMM (0.0092 ms, 2/32), 1.83× on C2C FFT (8/32), and 4.43× on MoE Dispatch (9/32)."
+            linkLabel: "Official Report ↗"
           },
           {
-            venue: "Open-Source Production Pipeline · Fudan University OIT · 2026",
-            title: "Campus Digital-Twin Electricity Forecasting Pipeline (Electricity_Consumption_Forecast)",
+            date: "2026.03–06",
+            title: "Campus Digital-Twin Electricity Forecasting Pipeline",
+            sub: "Fudan University Office of Information Technology · Open-Source Production System",
+            desc: "Automated PostgreSQL + Open-Meteo weather + calendar pipeline (18/52 features) separating original-only vs. imputed R²; Chemistry Building Ensemble achieved R² 0.856 and MAPE 4.53%, upserting rolling 30-day forecasts into 5 production tables.",
             url: REPO_ELEC,
-            meta: "Automated PostgreSQL + weather + academic calendar forecasting pipeline (18/52 features) separating original-only vs. imputed R²; achieved R² 0.856 and MAPE 4.53% on Jiangwan Chemistry Building, upserting rolling 30-day forecasts into 5 production tables."
+            linkLabel: "GitHub ↗"
           }
+        ]
+      },
+      experience: {
+        title: "Research & Industry Experience",
+        filters: [
+          { id: "all", label: "All (4)" },
+          { id: "academic", label: "Research & Systems (2)" },
+          { id: "quant", label: "Quant Research (2)" }
         ],
-        footnote: "* All reported metrics are drawn from verified preprints, thesis evaluations, and reproducible benchmarks."
+        items: [
+          {
+            cat: "academic",
+            date: "2025.09 – Present",
+            title: "Fudan University · Graduate Researcher",
+            sub: "Department of Macromolecular Science · AI for Science & Field Theory",
+            bullets: [
+              "Built a 100k-topology block copolymer graph dataset and 5-layer GINE encoder (<strong>arXiv:2610.20374</strong>), establishing systematic benchmarks across in-domain accuracy, zero-shot 6–10 block extrapolation, and wavenumber transfer.",
+              "Extended undergraduate PINN-DFT variational free-energy surrogates for warm-starting Polyorder.jl SCFT numerical solvers."
+            ]
+          },
+          {
+            cat: "quant",
+            date: "2026.08 – 2026.11",
+            title: "Gaowei Private Fund · Quantitative Research Intern",
+            sub: "Shanghai · Intraday Multi-Factor Alpha & Lower-Tail Risk Control",
+            bullets: [
+              "Built a 10:00 AM multi-factor pipeline across <strong>1,913 features</strong> with industry/log-size neutralization, lifting 2020–2024 5-fold OOF daily Pearson IC from <strong>0.0950 to 0.1123</strong> (Rank IC 0.0596 → 0.0685).",
+              "Constructed an execution-constrained Top-50 portfolio with a 15-feature tradability predictor and EWMA smoothing reaching <strong>225.70%</strong> cum. net return (Sharpe 0.998); lower-tail Factor Transformer lifted Sharpe to <strong>1.158</strong> and cut MaxDD to -25.32%.",
+              "Ran GP+EI HPO (OOF IC 0.1174 / 0.0879) and LambdaRank attribution (2021–2024 baseline Sharpe 0.848 → 1.076)."
+            ]
+          },
+          {
+            cat: "quant",
+            date: "2026.05 – 2026.08",
+            title: "Lianghan Technology · Quantitative Research Intern",
+            sub: "Shanghai · Directed Industry GNN & Sector ETF Rotation",
+            bullets: [
+              "Designed a point-in-time Shenwan industry-hierarchy directed lead-lag GNN with Qlib Alpha158 and 8-fold causal rolling retraining (5-day purge); beat CSI 800 in 5/5 phases during 2025.01–2026.10 blind test (<strong>+13.88% ann., +10.16% excess</strong> vs. +0.54% graph-free MLP, Sharpe +0.95, MaxDD 14.06%).",
+              "Evaluated 90 signal × risk configs; sector ETF rotation achieved <strong>+30.52% ann.</strong> (+19.91% Alpha, IR +2.08), stress-tested across 36-param plateaus, 20bp slippage, Top-20 trade exclusion, and 1,540-ETF deduplication."
+            ]
+          },
+          {
+            cat: "academic",
+            date: "2024.08 – 2026.06",
+            title: "Fudan University OIT · Graduate Research Assistant",
+            sub: "Shanghai · Campus Digital-Twin Forecasting (2026) & Physics-Constrained Simulation (2024–2025)",
+            bullets: [
+              "Deployed automated training and 30-day rolling forecasting across four Fudan campuses and Jiangwan Chemistry Building (<strong>R² 0.856, MAPE 4.53%</strong>); open-sourced on GitHub.",
+              "Optimized a physics-constrained 1D evacuation surrogate cutting simulation cost by 20% alongside campus BI analytics."
+            ]
+          }
+        ]
       },
       projects: {
-        title: "Research & Industry Experience",
-        moreLabel: "Full CV & Detailed Metrics ↗",
-        groups: [
+        title: "Projects, Open Source & Competitions",
+        note: "Reproducible Systems & Benchmarks",
+        items: [
           {
-            org: "Quantitative ML Research Internships",
-            cols: "cols-2",
-            items: [
-              {
-                date: "2026.08 — 2026.11",
-                title: "Gaowei Private Fund · Intraday Multi-Factor Alpha & Tail Control",
-                desc: "Engineered a 1,913-feature 10:00 AM alpha pipeline with industry/log-size neutralization (5-fold OOF IC 0.0950 → 0.1123). Execution-constrained Top-50 replay reached 225.70% cum. net return (Sharpe 0.998); lower-tail Factor Transformer lifted Sharpe to 1.158 and narrowed MaxDD to -25.32%.",
-                link: null
-              },
-              {
-                date: "2026.05 — 2026.08",
-                title: "Lianghan Technology · CSI 800 Directed GNN & Sector ETF Rotation",
-                desc: "Built a point-in-time Shenwan industry-hierarchy directed gated GNN with 8-fold causal rolling retraining beating CSI 800 in 5/5 phases (+13.88% ann., +10.16% excess vs. +0.54% graph-free MLP); sector ETF rotation achieved +30.52% ann. across 36-param plateau & 1,540-ETF deduplication stress tests.",
-                link: null
-              }
-            ]
+            tag: "GPU KERNELS",
+            date: "2026.07–09",
+            title: "BIREN GPU Model & Operator Challenge + SUPA Hackathon",
+            desc: "Selected among 29 finalists out of 3,000+ entrants for the 36-hour on-site challenge. Built Spectral Convolution SUPA/C++ extension (13/13 passed) and accelerated Complex GEMM (17.50×, 2/32), C2C FFT (1.83×, 8/32), and MoE Dispatch (4.43×, 9/32).",
+            stack: "SUPA · C++ · WGMMA/TMA",
+            link: { label: "Official Report ↗", url: BIREN_HACKATHON_URL }
           },
           {
-            org: "University Systems, Open Source & Modeling",
-            cols: "",
-            items: [
-              {
-                date: "2026.03 — 2026.06",
-                title: "Fudan Campus Digital-Twin Energy Forecasting",
-                desc: "Deployed automated training and 30-day rolling forecasting across four Fudan campuses and Jiangwan Chemistry Building (R² 0.856, MAPE 4.53%).",
-                link: { label: "GitHub Repo ↗", url: REPO_ELEC }
-              },
-              {
-                date: "2026.05",
-                title: "East China Cup · Symbolic Alpha Mining (34.17M Rows)",
-                desc: "Built a GPU-batched AlphaTree genetic programming framework with Normal/Extreme regime stratification, lifting Extreme-Ret60 IC from -0.0061 to +0.0495.",
-                link: null
-              },
-              {
-                date: "2024.01 — Present",
-                title: "DanXi Campus App Open-Source Maintenance",
-                desc: "Refactored Swift modules and resolved performance bottlenecks for Fudan's open-source campus community app, cutting bug feedback by 15%.",
-                link: { label: "DanXi-swift ↗", url: REPO_DANXI }
-              }
-            ]
+            tag: "OPEN SOURCE",
+            date: "2026.03–06",
+            title: "Fudan Campus Digital-Twin Electricity Forecasting",
+            desc: "Production PostgreSQL forecasting pipeline across four campuses and Jiangwan Chemistry Building with original-only R² diagnostics and automated acceptance tests (R² 0.856, MAPE 4.53%).",
+            stack: "Python · PostgreSQL · Ensemble",
+            link: { label: "GitHub Repo ↗", url: REPO_ELEC }
+          },
+          {
+            tag: "QUANT MODELING",
+            date: "2026.05",
+            title: "East China Cup · Symbolic Alpha Mining (34.17M Rows)",
+            desc: "Engineered 44 predictive alphas via GPU-batched AlphaTree genetic programming across 30 high-frequency datasets with Normal/Extreme stratification, lifting Extreme-Ret60 IC from -0.0061 to +0.0495.",
+            stack: "Genetic Prog. · LightGBM · Ridge",
+            link: null
+          },
+          {
+            tag: "OPEN SOURCE & OR",
+            date: "2023 – Present",
+            title: "DanXi Campus App & CUMCM Optimization",
+            desc: "Refactored Swift modules in Fudan's open-source DanXi app (cutting bug feedback by 15%). In CUMCM (Shanghai 2nd Prize), coupled ARIMA demand forecasting with mixed-integer programming across 251 SKUs.",
+            stack: "Swift · ARIMA · MIP",
+            link: { label: "DanXi-swift ↗", url: REPO_DANXI }
           }
         ]
       },
-      honors: {
-        title: "Honors & Awards",
-        items: [
-          { year: "2026.09", title: "BIREN GPU Hackathon Popularity Award (29/3,000+ On-Site Finalist)", org: "Shanghai AI Lab × BIREN", url: BIREN_HACKATHON_URL, linkLabel: "Official Report ↗" },
-          { year: "2026.07", title: "BIREN GPU Model & Operator Challenge — Third Prize", org: "Shanghai AI Lab × BIREN", url: BIREN_TRACK_URL, linkLabel: "Competition ↗" },
-          { year: "2025", title: "Graduate Excellence Scholarship", org: "Fudan University", url: "", linkLabel: "" },
-          { year: "2023.09", title: "CUMCM — Shanghai Second Prize", org: "CSIAM Shanghai", url: "", linkLabel: "" },
-          { year: "2022–2024", title: "Undergraduate 2nd & 3rd Prize Scholarships", org: "Fudan University", url: "", linkLabel: "" }
-        ]
-      },
-      timeline: {
-        title: "Academic Timeline",
-        items: [
+      education: {
+        title: "Education, Honors & Technical Stack",
+        note: "Fudan University · 2021 – 2028",
+        edu: [
           {
-            date: "2026.10",
-            title: "First-Author Preprint Posted on arXiv & Submitted to J. Chem. Inf. Model.",
-            url: ARXIV_URL,
-            desc: "Released arXiv:2610.20374 demonstrating unified graph neural representations for block copolymer RPA instability prediction, zero-shot block-count extrapolation, and wavenumber transfer."
+            period: "Sep 2025 – Jun 2028 (Expected)",
+            deg: "M.S. in Polymer Condensed Matter Physics",
+            inst: "Department of Macromolecular Science, Fudan University",
+            note: "GPA 3.55 / 4.00 · Graduate Excellence Scholarship · Focus: AI for Science, GNNs, PINNs, Statistical Field Theory · Coursework: Quantitative Finance Practice."
           },
           {
-            date: "2026.09",
-            title: "Selected for 29-Finalist BIREN On-Site SUPA Hackathon & Won Popularity Award",
-            url: BIREN_HACKATHON_URL,
-            desc: "Following the Third Prize in July, independently optimized Complex GEMM (2/32), C2C FFT (8/32), and MoE Dispatch (9/32) kernels during the 36-hour on-site hackathon at BIREN Shanghai HQ."
-          },
-          {
-            date: "2026.05 — 2026.11",
-            title: "Quantitative Research Internships at Lianghan Technology & Gaowei Private Fund",
-            desc: "Applied graph learning, strict causal validation, and numerical rigor to CSI 800 industry lead-lag GNNs, ETF rotation, and 1,913-feature intraday multi-factor modeling."
-          },
-          {
-            date: "2025.09",
-            title: "Started M.S. in Polymer Condensed Matter Physics at Fudan University",
-            desc: "Expanded from B.Eng. PINN-DFT thesis work into large-scale graph representation learning for polymer statistical field theory; awarded the Graduate Excellence Scholarship."
+            period: "Sep 2021 – Jun 2025",
+            deg: "B.Eng. in Polymer Materials & Engineering",
+            inst: "Department of Macromolecular Science, Fudan University",
+            note: "Undergraduate Thesis on PINN-DFT acceleration of block copolymer SCFT · 2nd & 3rd Prize Scholarships · CUMCM Shanghai Second Prize."
           }
+        ],
+        honorsKicker: "Honors & Awards",
+        honors: [
+          { date: "2026.09", title: "BIREN On-Site SUPA Hackathon · Popularity Award (29 / 3,000+ Finalist)", sub: "Shanghai AI Laboratory × BIREN Technology", url: BIREN_HACKATHON_URL, linkLabel: "Official Report ↗" },
+          { date: "2026.07", title: "BIREN GPU Model & Operator Challenge · Third Prize", sub: "Shanghai AI Laboratory × BIREN Technology", url: BIREN_TRACK_URL, linkLabel: "Competition ↗" },
+          { date: "2025", title: "Graduate Excellence Scholarship", sub: "Fudan University", url: "", linkLabel: "" },
+          { date: "2023.09", title: "CUMCM · Shanghai Second Prize", sub: "CSIAM Shanghai", url: "", linkLabel: "" },
+          { date: "2022–2024", title: "Undergraduate 2nd & 3rd Prize Scholarships", sub: "Fudan University", url: "", linkLabel: "" }
+        ],
+        stackKicker: "Technical Stack & Languages",
+        stack: [
+          ["Languages", "Python (Proficient), C++, SQL / PostgreSQL, DolphinDB, Julia, Swift, Git"],
+          ["AI4S & ML", "PyTorch, PyTorch Geometric (GINE / GAT), PINN, Transformer, LightGBM / XGBoost, SCFT / RPA"],
+          ["GPU & HPC", "SUPA Kernel Programming, WGMMA / TMA Double Buffering, PyTorch C++ Extensions, Active-Cycle Profiling"],
+          ["Quant ML", "Multi-Factor Alpha (IC / Rank IC), Neutralization, Causal Walk-Forward, GP Factor Mining, Qlib / VeighNa"],
+          ["English", "CET-6 566 (Academic Writing & Technical Interviews)"]
         ]
       },
-      bottomLinks: [
-        { label: "Full Academic CV ↗", href: "cv.html", external: false },
-        { label: "arXiv:2610.20374 ↗", href: ARXIV_URL, external: true },
-        { label: "GitHub ↗", href: GITHUB_URL, external: true },
-        { label: "Forecasting Repo ↗", href: REPO_ELEC, external: true },
-        { label: "Email ↗", href: "mailto:" + EMAIL, external: false }
-      ],
-      footerLeft: "© 2026 Xiyue Zhang (张曦月) · Department of Macromolecular Science, Fudan University",
-      footerRight: "Hosted on GitHub Pages · Updated Dec 2026"
+      footerLeft: "© 2026 Xiyue Zhang (张曦月) · Fudan University",
+      footerRight: "kachrel.github.io · Updated Dec 2026"
     }
   };
 
   const state = {
     lang: "zh",
-    theme: "light"
+    theme: "light",
+    expFilter: "all"
   };
 
   let toastTimer = null;
@@ -398,29 +470,23 @@
     const params = new URLSearchParams(window.location.search);
     const qLang = params.get("lang");
     const savedLang = localStorage.getItem("hp_lang");
-    if (qLang === "en" || qLang === "zh") {
-      state.lang = qLang;
-    } else if (savedLang === "en" || savedLang === "zh") {
-      state.lang = savedLang;
-    } else {
-      const navLang = (navigator.language || "en").toLowerCase();
-      state.lang = navLang.startsWith("zh") ? "zh" : "en";
-    }
+    if (qLang === "en" || qLang === "zh") state.lang = qLang;
+    else if (savedLang === "en" || savedLang === "zh") state.lang = savedLang;
+    else state.lang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
 
     const savedTheme = localStorage.getItem("hp_theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-      state.theme = savedTheme;
-    }
+    if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
     applyTheme();
   }
 
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
-    const btn = document.getElementById("theme-toggle");
-    if (btn) {
-      btn.textContent = state.theme === "dark" ? "☀" : "☾";
-      btn.title = state.theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
-    }
+    const t = CONTENT[state.lang];
+    const label = state.theme === "dark" ? t.themeToLight : t.themeToDark;
+    ["theme-toggle", "m-theme-toggle"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = label;
+    });
   }
 
   function showToast(msg) {
@@ -474,226 +540,261 @@
     document.getElementById("lightbox").classList.remove("open");
   }
 
+  function renderExperience() {
+    const t = CONTENT[state.lang].experience;
+    const filtersEl = document.getElementById("exp-filters");
+    filtersEl.innerHTML = t.filters.map(function (f) {
+      return (
+        '<button type="button" class="filter-tab ' + (state.expFilter === f.id ? "active" : "") + '" data-exp-filter="' + f.id + '">' +
+          f.label +
+        "</button>"
+      );
+    }).join("");
+
+    filtersEl.querySelectorAll("[data-exp-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.expFilter = btn.getAttribute("data-exp-filter");
+        renderExperience();
+      });
+    });
+
+    const filtered = t.items.filter(function (it) {
+      return state.expFilter === "all" || it.cat === state.expFilter;
+    });
+
+    document.getElementById("exp-list").innerHTML = filtered.map(function (it) {
+      return (
+        '<div class="ledger-row">' +
+          '<div class="ledger-date">' + it.date + "</div>" +
+          "<div>" +
+            '<div class="ledger-title">' + it.title + "</div>" +
+            '<div class="ledger-sub">' + it.sub + "</div>" +
+            '<ul class="exp-bullets">' + it.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul>" +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
   function render() {
     const t = CONTENT[state.lang];
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.title = t.pageTitle;
 
-    document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
-    document.getElementById("lang-zh").classList.toggle("active", state.lang === "zh");
+    ["lang-en", "m-lang-en"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("active", state.lang === "en");
+    });
+    ["lang-zh", "m-lang-zh"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("active", state.lang === "zh");
+    });
+    applyTheme();
 
-    // Top Nav
-    document.getElementById("top-nav").innerHTML = t.topNav.map(function (n) {
-      const href = n.href === "cv.html" ? "cv.html?lang=" + state.lang : n.href;
-      return '<a href="' + href + '" class="' + (n.active ? "active" : "") + '">' + n.label + "</a>";
+    // Sidebar & Mobile Brand
+    document.getElementById("mobile-brand").textContent = t.sidebar.name;
+    document.getElementById("side-name").textContent = t.sidebar.name;
+    document.getElementById("side-alt-name").textContent = t.sidebar.altName;
+    document.getElementById("side-affil").innerHTML = t.sidebar.affil;
+
+    document.getElementById("side-meta").innerHTML = t.sidebar.meta.map(function (m) {
+      if (m.action === "copyEmail") {
+        return '<button type="button" class="side-meta-link" data-copy-email="1"><span class="k">' + m.k + '</span><span class="v">' + m.v + "</span></button>";
+      }
+      const href = m.href === "cv.html" ? "cv.html?lang=" + state.lang : m.href;
+      const attrs = m.href.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return '<a class="side-meta-link" href="' + href + '"' + attrs + '><span class="k">' + m.k + '</span><span class="v">' + m.v + "</span></a>";
     }).join("");
 
-    // Hero
-    document.getElementById("hero-name").textContent = t.hero.name;
-    document.getElementById("hero-subname").textContent = t.hero.subname;
-    document.getElementById("hero-role").textContent = t.hero.role;
-    document.getElementById("hero-lab").textContent = t.hero.lab;
-    document.getElementById("hero-headline").textContent = t.hero.headline;
-    document.getElementById("hero-bio").textContent = t.hero.bio;
+    document.getElementById("side-nav").innerHTML = t.sidebar.nav.map(function (n, idx) {
+      return '<a href="' + n.href + '" class="' + (idx === 0 ? "active" : "") + '"><span class="idx">' + n.idx + "</span><span>" + n.label + "</span></a>";
+    }).join("");
 
-    document.getElementById("hero-actions").innerHTML =
-      '<a class="btn-primary-soft" href="#publications">' + t.hero.ctaPrimary + "</a>" +
-      '<a class="hero-link" href="cv.html?lang=' + state.lang + '">' + t.hero.ctaCv + "</a>" +
-      '<a class="hero-link" href="mailto:' + EMAIL + '">' + t.hero.ctaContact + "</a>" +
-      '<button type="button" class="hero-link" id="copy-email-btn">' + t.hero.ctaCopy + "</button>";
+    // Opening Statement
+    document.getElementById("opening-kicker").textContent = t.opening.kicker;
+    document.getElementById("opening-headline").textContent = t.opening.headline;
+    document.getElementById("opening-bio").innerHTML = t.opening.bio;
+    document.getElementById("opening-actions").innerHTML =
+      '<a class="btn-crimson" href="cv.html?lang=' + state.lang + '">' + t.opening.btnCv + "</a>" +
+      '<a class="btn-outline" href="' + ARXIV_URL + '" target="_blank" rel="noopener noreferrer">' + t.opening.btnArxiv + "</a>" +
+      '<button type="button" class="btn-outline" data-copy-email="1">' + t.opening.btnEmail + "</button>";
 
-    document.getElementById("copy-email-btn").addEventListener("click", function () {
-      copyText(EMAIL, t.hero.emailCopied);
+    document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        copyText(EMAIL, t.opening.emailCopied);
+      });
     });
 
-    // Subnav
-    document.getElementById("subnav-strip").innerHTML = t.subnav.map(function (s, idx) {
-      return '<a href="' + s.href + '" class="' + (idx === 0 ? "active" : "") + '">' + s.label + "</a>";
+    document.getElementById("focus-strip").innerHTML = t.opening.focus.map(function (f, i) {
+      const idx = i + 1;
+      return (
+        "<div>" +
+          '<div class="axis-node-row">' +
+            '<span class="axis-circle c' + idx + '">' + f.num + "</span>" +
+            '<span class="axis-line l' + idx + '"></span>' +
+          "</div>" +
+          '<div class="axis-title">' + f.title + "</div>" +
+          '<div class="axis-desc">' + f.desc + "</div>" +
+        "</div>"
+      );
     }).join("");
 
-    // Publications
+    // 01 Publications Spotlight
     document.getElementById("pub-sec-title").textContent = t.publications.title;
-    document.getElementById("pub-sec-more").textContent = t.publications.moreLabel;
+    document.getElementById("pub-sec-note").textContent = t.publications.note;
 
-    const repGrid = document.getElementById("rep-grid");
-    const isSingle = t.publications.featured.length === 1;
-    repGrid.classList.toggle("single", isSingle);
-
-    repGrid.innerHTML = t.publications.featured.map(function (item, idx) {
-      const figs = item.figures || [{ tab: "", src: item.img, alt: item.imgAlt, cap: item.title }];
-      const firstFig = figs[0];
-      const figTabsHtml = figs.length > 1
-        ? '<div class="rep-fig-tabs">' + figs.map(function (f, fi) {
+    const sp = t.publications.spotlight;
+    const firstFig = sp.figures[0];
+    document.getElementById("pub-spotlight-wrap").innerHTML =
+      '<article class="pub-spotlight">' +
+        '<div class="pub-meta-bar">' +
+          '<span class="pub-venue-tag">' + sp.venue + "</span>" +
+          '<span class="pub-status-chip">' + sp.status + "</span>" +
+        "</div>" +
+        '<h3 class="pub-spotlight-title">' + sp.title + "</h3>" +
+        '<div class="pub-authors-line">' + sp.authorsHtml + "</div>" +
+        '<div class="pub-fig-stage" id="pub-fig-stage" data-zoom-src="' + firstFig.src + '" data-zoom-cap="' + firstFig.cap + '">' +
+          '<img id="pub-fig-img" src="' + firstFig.src + '" alt="' + firstFig.alt + '" />' +
+        "</div>" +
+        '<div class="fig-bar">' +
+          '<div class="fig-tabs">' +
+            sp.figures.map(function (f, i) {
+              return '<button type="button" class="fig-tab ' + (i === 0 ? "active" : "") + '" data-fig-idx="' + i + '">' + f.tab + "</button>";
+            }).join("") +
+          "</div>" +
+          '<span class="fig-zoom-note">' + t.publications.zoomNote + "</span>" +
+        "</div>" +
+        '<p class="pub-summary">' + sp.summary + "</p>" +
+        '<div class="metrics-strip">' +
+          sp.metrics.map(function (m) {
             return (
-              '<button type="button" class="rep-fig-tab ' + (fi === 0 ? "active" : "") + '" ' +
-                'data-fig-card="' + idx + '" data-fig-idx="' + fi + '">' + f.tab + "</button>"
+              '<div class="m-cell">' +
+                '<div class="m-k">' + m.k + "</div>" +
+                '<div class="m-v">' + m.v + "</div>" +
+                '<div class="m-sub">' + m.sub + "</div>" +
+              "</div>"
             );
-          }).join("") + "</div>"
-        : "";
-      const bibBtns = item.bibtex
-        ? '<button type="button" class="inline-btn" data-toggle="bib-' + idx + '">' + t.publications.btnBibtex + "</button>" +
-          '<button type="button" class="inline-btn" data-copy-bib="' + idx + '">' + t.publications.btnCopyBib + "</button>"
-        : "";
-      const bibDrawer = item.bibtex
-        ? '<div class="drawer-box" id="bib-' + idx + '"><pre class="bibtex-pre">' + item.bibtex + "</pre></div>"
-        : "";
+          }).join("") +
+        "</div>" +
+        '<div class="inline-actions">' +
+          '<a class="text-action" href="' + ARXIV_URL + '" target="_blank" rel="noopener noreferrer">' + t.publications.btnArxiv + "</a>" +
+          '<button type="button" class="text-action" data-toggle="pub-abs">' + t.publications.btnAbstract + "</button>" +
+          '<button type="button" class="text-action" data-toggle="pub-bib">' + t.publications.btnBibtex + "</button>" +
+          '<button type="button" class="text-action" id="copy-bib-btn">' + t.publications.btnCopyBib + "</button>" +
+        "</div>" +
+        '<div class="drawer-box" id="pub-abs">' + sp.abstract + "</div>" +
+        '<div class="drawer-box" id="pub-bib"><pre class="bibtex-pre">' + BIBTEX_RPA + "</pre></div>" +
+      "</article>";
 
-      const mediaCol =
-        '<div class="rep-media-col">' +
-          '<div class="rep-fig-wrap" id="fig-wrap-' + idx + '" data-zoom-src="' + firstFig.src + '" data-zoom-cap="' + firstFig.cap + '" style="margin-bottom:0;">' +
-            '<img id="fig-img-' + idx + '" src="' + firstFig.src + '" alt="' + firstFig.alt + '" loading="lazy" />' +
-            '<span class="rep-fig-hint">' + t.publications.zoomHint + "</span>" +
-          "</div>" +
-          figTabsHtml +
-        "</div>";
+    document.getElementById("pub-fig-stage").addEventListener("click", function () {
+      openLightbox(this.getAttribute("data-zoom-src"), this.getAttribute("data-zoom-cap"));
+    });
 
-      const bodyCol =
-        '<div class="rep-body-col">' +
-          '<div class="rep-venue">' + item.venue + "</div>" +
-          '<h3 class="rep-title">' + item.title + "</h3>" +
-          '<p class="rep-desc">' + item.desc + "</p>" +
-          '<div class="rep-citation">' +
-            '<div class="rep-paper-en">' + item.paperEn + "</div>" +
-            '<div class="rep-authors">' + item.authorsHtml + "</div>" +
-            '<div class="inline-actions">' +
-              '<a class="inline-btn" href="' + ARXIV_URL + '" target="_blank" rel="noopener noreferrer">' + t.publications.btnArxiv + "</a>" +
-              '<button type="button" class="inline-btn" data-toggle="abs-' + idx + '">' + t.publications.btnAbstract + "</button>" +
-              bibBtns +
-            "</div>" +
-            '<div class="drawer-box" id="abs-' + idx + '">' + item.abstract + "</div>" +
-            bibDrawer +
-          "</div>" +
-        "</div>";
-
-      return '<article class="rep-card ' + (isSingle ? "featured-wide" : "") + '">' + mediaCol + bodyCol + "</article>";
-    }).join("");
-
-    document.querySelectorAll("[data-fig-card]").forEach(function (btn) {
+    document.querySelectorAll("[data-fig-idx]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const cardIdx = Number(btn.getAttribute("data-fig-card"));
-        const figIdx = Number(btn.getAttribute("data-fig-idx"));
-        const fig = t.publications.featured[cardIdx].figures[figIdx];
-        const imgEl = document.getElementById("fig-img-" + cardIdx);
-        const wrapEl = document.getElementById("fig-wrap-" + cardIdx);
-        if (imgEl && wrapEl && fig) {
-          imgEl.src = fig.src;
-          imgEl.alt = fig.alt;
-          wrapEl.setAttribute("data-zoom-src", fig.src);
-          wrapEl.setAttribute("data-zoom-cap", fig.cap);
-        }
-        document.querySelectorAll('[data-fig-card="' + cardIdx + '"]').forEach(function (b) {
+        const idx = Number(btn.getAttribute("data-fig-idx"));
+        const f = sp.figures[idx];
+        const img = document.getElementById("pub-fig-img");
+        const stage = document.getElementById("pub-fig-stage");
+        img.src = f.src;
+        img.alt = f.alt;
+        stage.setAttribute("data-zoom-src", f.src);
+        stage.setAttribute("data-zoom-cap", f.cap);
+        document.querySelectorAll("[data-fig-idx]").forEach(function (b) {
           b.classList.toggle("active", b === btn);
         });
       });
     });
 
-    document.querySelectorAll("[data-zoom-src]").forEach(function (box) {
-      box.addEventListener("click", function () {
-        openLightbox(box.getAttribute("data-zoom-src"), box.getAttribute("data-zoom-cap"));
-      });
-    });
-
     document.querySelectorAll("[data-toggle]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const target = document.getElementById(btn.getAttribute("data-toggle"));
-        if (target) target.classList.toggle("open");
+        const el = document.getElementById(btn.getAttribute("data-toggle"));
+        if (el) el.classList.toggle("open");
       });
     });
 
-    document.querySelectorAll("[data-copy-bib]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const idx = Number(btn.getAttribute("data-copy-bib"));
-        const bib = t.publications.featured[idx].bibtex;
-        if (bib) copyText(bib, t.hero.bibtexCopied);
-      });
+    document.getElementById("copy-bib-btn").addEventListener("click", function () {
+      copyText(BIBTEX_RPA, t.opening.bibtexCopied);
     });
 
-    document.getElementById("other-works-title").textContent = t.publications.otherTitle;
-    document.getElementById("other-works-list").innerHTML = t.publications.others.map(function (o) {
-      const titleHtml = o.url
-        ? '<a href="' + o.url + '" target="_blank" rel="noopener noreferrer">' + o.title + " ↗</a>"
-        : o.title;
+    // Other Selected Work
+    document.getElementById("other-kicker").textContent = t.publications.otherKicker;
+    document.getElementById("other-list").innerHTML = t.publications.others.map(function (o) {
+      const linkPill = o.url
+        ? '<a class="ext-pill" href="' + o.url + '" target="_blank" rel="noopener noreferrer">' + o.linkLabel + "</a>"
+        : "";
       return (
-        '<div class="minimal-pub-item">' +
-          '<div class="mp-venue">' + o.venue + "</div>" +
-          '<div class="mp-title">' + titleHtml + "</div>" +
-          '<div class="mp-meta">' + o.meta + "</div>" +
+        '<div class="ledger-row">' +
+          '<div class="ledger-date">' + o.date + "</div>" +
+          "<div>" +
+            '<div class="ledger-title">' + o.title + linkPill + "</div>" +
+            '<div class="ledger-sub">' + o.sub + "</div>" +
+            '<div class="ledger-desc">' + o.desc + "</div>" +
+          "</div>" +
         "</div>"
       );
     }).join("");
-    document.getElementById("pub-footnote").textContent = t.publications.footnote;
 
-    // Projects & Internships
+    // 02 Experience
+    document.getElementById("exp-sec-title").textContent = t.experience.title;
+    renderExperience();
+
+    // 03 Projects
     document.getElementById("proj-sec-title").textContent = t.projects.title;
-    const projMore = document.getElementById("proj-sec-more");
-    projMore.textContent = t.projects.moreLabel;
-    projMore.href = "cv.html?lang=" + state.lang;
-
-    document.getElementById("org-projects").innerHTML = t.projects.groups.map(function (g) {
+    document.getElementById("proj-sec-note").textContent = t.projects.note;
+    document.getElementById("proj-grid").innerHTML = t.projects.items.map(function (pr, idx) {
+      const linkHtml = pr.link
+        ? '<a class="text-action" href="' + pr.link.url + '" target="_blank" rel="noopener noreferrer">' + pr.link.label + "</a>"
+        : "";
+      const accentCls = idx % 2 === 0 ? "accent-crimson" : "";
       return (
-        '<div class="org-block">' +
-          '<h3 class="org-name">' + g.org + "</h3>" +
-          '<div class="proj-row-grid ' + g.cols + '">' +
-            g.items.map(function (it) {
-              const linkHtml = it.link
-                ? '<a class="proj-cell-link" href="' + it.link.url + '" target="_blank" rel="noopener noreferrer">' + it.link.label + "</a>"
-                : "";
-              return (
-                '<article class="proj-cell">' +
-                  '<div class="proj-date">' + it.date + "</div>" +
-                  '<div class="proj-cell-title">' + it.title + "</div>" +
-                  '<p class="proj-cell-desc">' + it.desc + "</p>" +
-                  linkHtml +
-                "</article>"
-              );
-            }).join("") +
+        '<article class="proj-entry ' + accentCls + '">' +
+          '<div class="proj-top"><span class="proj-tag">' + pr.tag + '</span><span class="proj-date">' + pr.date + "</span></div>" +
+          '<h3 class="proj-title">' + pr.title + "</h3>" +
+          '<p class="proj-desc">' + pr.desc + "</p>" +
+          '<div class="proj-foot"><span>' + pr.stack + "</span>" + linkHtml + "</div>" +
+        "</article>"
+      );
+    }).join("");
+
+    // 04 Education, Honors & Stack
+    document.getElementById("edu-sec-title").textContent = t.education.title;
+    document.getElementById("edu-sec-note").textContent = t.education.note;
+    document.getElementById("edu-grid").innerHTML = t.education.edu.map(function (e) {
+      return (
+        '<div class="edu-box">' +
+          '<div class="edu-period">' + e.period + "</div>" +
+          '<div class="edu-deg">' + e.deg + "</div>" +
+          '<div class="edu-inst">' + e.inst + "</div>" +
+          '<div class="edu-note">' + e.note + "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    document.getElementById("honors-kicker").textContent = t.education.honorsKicker;
+    document.getElementById("honors-list").innerHTML = t.education.honors.map(function (h) {
+      const pill = h.url
+        ? '<a class="ext-pill" href="' + h.url + '" target="_blank" rel="noopener noreferrer">' + h.linkLabel + "</a>"
+        : "";
+      return (
+        '<div class="ledger-row">' +
+          '<div class="ledger-date">' + h.date + "</div>" +
+          "<div>" +
+            '<div class="ledger-title">' + h.title + pill + "</div>" +
+            '<div class="ledger-desc">' + h.sub + "</div>" +
           "</div>" +
         "</div>"
       );
     }).join("");
 
-    // Honors
-    document.getElementById("honors-sec-title").textContent = t.honors.title;
-    document.getElementById("honors-list").innerHTML = t.honors.items.map(function (h) {
-      const titleHtml = h.url
-        ? '<a href="' + h.url + '" target="_blank" rel="noopener noreferrer">' + h.title + '<span class="ext-tag">' + (h.linkLabel || "↗") + "</span></a>"
-        : h.title;
-      return (
-        '<div class="honor-row">' +
-          '<div class="honor-year">' + h.year + "</div>" +
-          '<div class="honor-title">' + titleHtml + "</div>" +
-          '<div class="honor-org">' + h.org + "</div>" +
-        "</div>"
-      );
+    document.getElementById("stack-kicker").textContent = t.education.stackKicker;
+    document.getElementById("stack-grid").innerHTML = t.education.stack.map(function (row) {
+      return '<div class="stack-k">' + row[0] + '</div><div class="stack-v">' + row[1] + "</div>";
     }).join("");
 
-    // Timeline
-    document.getElementById("tl-sec-title").textContent = t.timeline.title;
-    document.getElementById("tl-list").innerHTML = t.timeline.items.map(function (item) {
-      const titleHtml = item.url
-        ? '<a href="' + item.url + '" target="_blank" rel="noopener noreferrer">' + item.title + ' <span style="color:var(--venue);">↗</span></a>'
-        : item.title;
-      return (
-        '<div class="tl-item">' +
-          '<div class="tl-date">' + item.date + "</div>" +
-          '<div class="tl-card">' +
-            '<div class="tl-title">' + titleHtml + "</div>" +
-            '<p class="tl-desc">' + item.desc + "</p>" +
-          "</div>" +
-        "</div>"
-      );
-    }).join("");
-
-    // Bottom Links & Footer
-    document.getElementById("bottom-links").innerHTML = t.bottomLinks.map(function (l) {
-      const href = l.href === "cv.html" ? "cv.html?lang=" + state.lang : l.href;
-      const attrs = l.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-      return '<a href="' + href + '"' + attrs + ">" + l.label + "</a>";
-    }).join("");
-
-    document.getElementById("site-footer").innerHTML =
-      "<span>" + t.footerLeft + "</span>" +
-      '<span class="mono">' + t.footerRight + "</span>";
+    // Footer
+    document.getElementById("col-footer").innerHTML =
+      "<span>" + t.footerLeft + "</span><span>" + t.footerRight + "</span>";
   }
 
   function setupScrollSpy() {
@@ -701,38 +802,46 @@
     window.addEventListener("scroll", function () {
       let current = sections[0] ? sections[0].id : "about";
       for (let i = 0; i < sections.length; i++) {
-        if (sections[i].getBoundingClientRect().top <= 130) {
+        if (sections[i].getBoundingClientRect().top <= 120) {
           current = sections[i].id;
         }
       }
-      document.querySelectorAll("#subnav-strip a").forEach(function (a) {
+      document.querySelectorAll("#side-nav a").forEach(function (a) {
         a.classList.toggle("active", a.getAttribute("href") === "#" + current);
       });
     }, { passive: true });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    initPrefs();
-    render();
-    setupScrollSpy();
-
-    document.getElementById("lang-en").addEventListener("click", function () {
-      state.lang = "en";
-      localStorage.setItem("hp_lang", "en");
+  function bindLangTheme() {
+    function setLang(l) {
+      state.lang = l;
+      localStorage.setItem("hp_lang", l);
       render();
-    });
-
-    document.getElementById("lang-zh").addEventListener("click", function () {
-      state.lang = "zh";
-      localStorage.setItem("hp_lang", "zh");
-      render();
-    });
-
-    document.getElementById("theme-toggle").addEventListener("click", function () {
+    }
+    function toggleTheme() {
       state.theme = state.theme === "light" ? "dark" : "light";
       localStorage.setItem("hp_theme", state.theme);
       applyTheme();
+    }
+    ["lang-en", "m-lang-en"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", function () { setLang("en"); });
     });
+    ["lang-zh", "m-lang-zh"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", function () { setLang("zh"); });
+    });
+    ["theme-toggle", "m-theme-toggle"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", toggleTheme);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initPrefs();
+    render();
+    bindLangTheme();
+    setupScrollSpy();
 
     document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
     document.getElementById("lightbox").addEventListener("click", function (e) {
