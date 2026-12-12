@@ -4,6 +4,8 @@
   const EMAIL = "25210440034@m.fudan.edu.cn";
   const GITHUB = "https://github.com/kachrel";
   const ARXIV = "https://arxiv.org/abs/2610.20374";
+  const BIREN_HACKATHON = "https://www.birentech.com/news/wt7ai73vylhdotina0w9np0f/";
+  const BIREN_TRACK = "https://ai4scompetition.intern-ai.org.cn/detail/operator";
 
   const CV = {
     zh: {
@@ -94,7 +96,7 @@
       competitions: [
         {
           title: "壁仞飞翔杯 · 模型与算子挑战赛 — 三等奖（2026.07）& 黑客松人气奖（2026.09）",
-          sub: "上海人工智能实验室 × 壁仞科技 · 3,000+ 人中入选 29 人线下 SUPA 黑客松",
+          sub: '上海人工智能实验室 × 壁仞科技 · 3,000+ 人中入选 29 人线下 SUPA 黑客松 · <a href="' + BIREN_HACKATHON + '" target="_blank" rel="noopener noreferrer">官方报道 ↗</a> · <a href="' + BIREN_TRACK + '" target="_blank" rel="noopener noreferrer">赛事官网 ↗</a>',
           date: "2026.07 — 2026.09",
           bullets: [
             "独立实现 SUPA/C++ Spectral Convolution PyTorch Extension（13/13 数值用例通过，最大相对误差 8.93e-08）；线下赛基于 WGMMA/TMA 双缓冲、radix-8 分解与三路径自适应 warp 路由优化三项 GPU 算子，活跃周期基准实测：复数 GEMM <strong>0.0092 ms（2/32，17.50×）</strong>、C2C FFT <strong>0.00575 ms（8/32，1.83×）</strong>、MoE 分发 <strong>0.211 ms（9/32，4.43×）</strong>。"
@@ -214,7 +216,7 @@
       competitions: [
         {
           title: "BIREN GPU Model & Operator Challenge — Third Prize (Jul 2026) & Hackathon Popularity Award (Sep 2026)",
-          sub: "Shanghai AI Laboratory × BIREN Technology · 29 On-Site SUPA Finalists / 3,000+ Entrants",
+          sub: 'Shanghai AI Laboratory × BIREN Technology · 29 On-Site SUPA Finalists / 3,000+ Entrants · <a href="' + BIREN_HACKATHON + '" target="_blank" rel="noopener noreferrer">Official Report ↗</a> · <a href="' + BIREN_TRACK + '" target="_blank" rel="noopener noreferrer">Competition Page ↗</a>',
           date: "Jul 2026 — Sep 2026",
           bullets: [
             "Built a SUPA/C++ Spectral Convolution PyTorch Extension (13/13 reference tests passed, max rel. error 8.93e-08) and independently optimized Complex GEMM (<strong>0.0092 ms, 2/32, 17.50×</strong>), C2C FFT (<strong>0.00575 ms, 8/32, 1.83×</strong>), and MoE Dispatch (<strong>0.211 ms, 9/32, 4.43×</strong>) via WGMMA/TMA pipelining and radix-8 decomposition."

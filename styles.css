@@ -776,6 +776,20 @@ a:hover {
   color: var(--text);
 }
 
+.honor-title a {
+  color: var(--text);
+}
+
+.honor-title a:hover {
+  color: var(--accent);
+}
+
+.honor-title .ext-arrow {
+  color: var(--venue);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
 .honor-org {
   font-size: 12.8px;
   color: var(--text-muted);
@@ -841,6 +855,14 @@ a:hover {
   font-size: 15px;
   font-weight: 700;
   color: var(--text);
+}
+
+.tl-title a {
+  color: var(--text);
+}
+
+.tl-title a:hover {
+  color: var(--accent);
 }
 
 .tl-desc {

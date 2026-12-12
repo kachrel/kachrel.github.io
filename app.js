@@ -6,6 +6,8 @@
   const ARXIV_URL = "https://arxiv.org/abs/2610.20374";
   const REPO_ELEC = "https://github.com/kachrel/Electricity_Consumption_Forecast";
   const REPO_DANXI = "https://github.com/DanXi-Dev/DanXi-swift";
+  const BIREN_HACKATHON_URL = "https://www.birentech.com/news/wt7ai73vylhdotina0w9np0f/";
+  const BIREN_TRACK_URL = "https://ai4scompetition.intern-ai.org.cn/detail/operator";
 
   const BIBTEX_RPA = `@misc{zhang2026effective,
   title         = {Effective Graph Neural Representation of Chain Architectures of Block Copolymers Tested by Predicting RPA Instability Limits},
@@ -93,7 +95,7 @@
           {
             venue: "GPU 自定义算子优化 · 壁仞飞翔杯（上海 AI Lab × 壁仞科技）· 2026",
             title: "面向壁仞 GPU 的复数 GEMM、Radix-8 FFT、自适应 MoE 分发与 Spectral Convolution 算子",
-            url: "",
+            url: BIREN_HACKATHON_URL,
             meta: "从 3,000 余人中入选 29 人线下 SUPA 黑客松；独立实现 SUPA/C++ Spectral Convolution PyTorch Extension（13/13 数值用例通过，最大相对误差 8.93e-08）；活跃周期基准实测复数 GEMM 0.0092 ms（2/32，17.50×）、C2C FFT 0.00575 ms（8/32，1.83×）、MoE 分发 0.211 ms（9/32，4.43×）。"
           },
           {
@@ -156,11 +158,11 @@
       honors: {
         title: "荣誉与奖项",
         items: [
-          { year: "2026.09", title: "壁仞飞翔杯线下 SUPA 黑客松 · 人气奖（3,000+ 人中入选 29 人决赛）", org: "上海 AI Lab × 壁仞科技" },
-          { year: "2026.07", title: "壁仞飞翔杯·模型与算子挑战赛 · 三等奖", org: "上海 AI Lab × 壁仞科技" },
-          { year: "2025", title: "复旦大学硕士优秀奖学金", org: "复旦大学" },
-          { year: "2023.09", title: "全国大学生数学建模竞赛（CUMCM）· 上海赛区二等奖", org: "上海市工业与应用数学学会" },
-          { year: "2022–2024", title: "复旦大学本科生二等、三等奖学金", org: "复旦大学" }
+          { year: "2026.09", title: "壁仞飞翔杯线下 SUPA 黑客松 · 人气奖（3,000+ 人中入选 29 人决赛）", org: "上海 AI Lab × 壁仞科技", url: BIREN_HACKATHON_URL },
+          { year: "2026.07", title: "壁仞飞翔杯·模型与算子挑战赛 · 三等奖", org: "上海 AI Lab × 壁仞科技", url: BIREN_TRACK_URL },
+          { year: "2025", title: "复旦大学硕士优秀奖学金", org: "复旦大学", url: "" },
+          { year: "2023.09", title: "全国大学生数学建模竞赛（CUMCM）· 上海赛区二等奖", org: "上海市工业与应用数学学会", url: "" },
+          { year: "2022–2024", title: "复旦大学本科生二等、三等奖学金", org: "复旦大学", url: "" }
         ]
       },
       timeline: {
@@ -169,12 +171,14 @@
           {
             date: "2026.10",
             title: "第一作者预印本上线 arXiv 并投稿 J. Chem. Inf. Model.",
+            url: ARXIV_URL,
             desc: "发布论文 arXiv:2610.20374，系统验证图表示学习在多嵌段共聚物 RPA 失稳极限预测、跨嵌段数零样本外推及波数迁移中的有效性。"
           },
           {
             date: "2026.09",
             title: "入选壁仞飞翔杯 29 人线下 SUPA 黑客松并获人气奖",
-            desc: "继 7 月获模型与算子赛道三等奖后，在 48 小时线下黑客松中独立完成复数 GEMM（2/32）、C2C FFT（8/32）与 MoE 分发（9/32）三项底层 GPU 算子调优。"
+            url: BIREN_HACKATHON_URL,
+            desc: "继 7 月获模型与算子赛道三等奖后，在壁仞上海总部 36 小时线下黑客松中独立完成复数 GEMM（2/32）、C2C FFT（8/32）与 MoE 分发（9/32）三项底层 GPU 算子调优。"
           },
           {
             date: "2026.05 — 2026.11",
@@ -274,7 +278,7 @@
           {
             venue: "GPU Kernel Optimization · BIREN Challenge (Shanghai AI Lab × BIREN) · 2026",
             title: "Tensor-Core Complex GEMM, Radix-8 C2C FFT, Adaptive MoE Dispatch & Spectral Convolution",
-            url: "",
+            url: BIREN_HACKATHON_URL,
             meta: "Selected among 29 on-site SUPA finalists out of 3,000+ entrants; built a SUPA/C++ Spectral Convolution PyTorch Extension (13/13 tests passed, max rel. error 8.93e-08) and achieved active-cycle speedups of 17.50× on Complex GEMM (0.0092 ms, 2/32), 1.83× on C2C FFT (8/32), and 4.43× on MoE Dispatch (9/32)."
           },
           {
@@ -337,11 +341,11 @@
       honors: {
         title: "Honors & Awards",
         items: [
-          { year: "2026.09", title: "BIREN GPU Hackathon Popularity Award (29/3,000+ On-Site Finalist)", org: "Shanghai AI Lab × BIREN" },
-          { year: "2026.07", title: "BIREN GPU Model & Operator Challenge — Third Prize", org: "Shanghai AI Lab × BIREN" },
-          { year: "2025", title: "Graduate Excellence Scholarship", org: "Fudan University" },
-          { year: "2023.09", title: "CUMCM — Shanghai Second Prize", org: "CSIAM Shanghai" },
-          { year: "2022–2024", title: "Undergraduate 2nd & 3rd Prize Scholarships", org: "Fudan University" }
+          { year: "2026.09", title: "BIREN GPU Hackathon Popularity Award (29/3,000+ On-Site Finalist)", org: "Shanghai AI Lab × BIREN", url: BIREN_HACKATHON_URL },
+          { year: "2026.07", title: "BIREN GPU Model & Operator Challenge — Third Prize", org: "Shanghai AI Lab × BIREN", url: BIREN_TRACK_URL },
+          { year: "2025", title: "Graduate Excellence Scholarship", org: "Fudan University", url: "" },
+          { year: "2023.09", title: "CUMCM — Shanghai Second Prize", org: "CSIAM Shanghai", url: "" },
+          { year: "2022–2024", title: "Undergraduate 2nd & 3rd Prize Scholarships", org: "Fudan University", url: "" }
         ]
       },
       timeline: {
@@ -350,12 +354,14 @@
           {
             date: "2026.10",
             title: "First-Author Preprint Posted on arXiv & Submitted to J. Chem. Inf. Model.",
+            url: ARXIV_URL,
             desc: "Released arXiv:2610.20374 demonstrating unified graph neural representations for block copolymer RPA instability prediction, zero-shot block-count extrapolation, and wavenumber transfer."
           },
           {
             date: "2026.09",
             title: "Selected for 29-Finalist BIREN On-Site SUPA Hackathon & Won Popularity Award",
-            desc: "Following the Third Prize in July, independently optimized Complex GEMM (2/32), C2C FFT (8/32), and MoE Dispatch (9/32) kernels on BIREN GPUs."
+            url: BIREN_HACKATHON_URL,
+            desc: "Following the Third Prize in July, independently optimized Complex GEMM (2/32), C2C FFT (8/32), and MoE Dispatch (9/32) kernels during the 36-hour on-site hackathon at BIREN Shanghai HQ."
           },
           {
             date: "2026.05 — 2026.11",
@@ -609,10 +615,13 @@
     // Honors
     document.getElementById("honors-sec-title").textContent = t.honors.title;
     document.getElementById("honors-list").innerHTML = t.honors.items.map(function (h) {
+      const titleHtml = h.url
+        ? '<a href="' + h.url + '" target="_blank" rel="noopener noreferrer">' + h.title + '<span class="ext-arrow">↗</span></a>'
+        : h.title;
       return (
         '<div class="honor-row">' +
           '<div class="honor-year">' + h.year + "</div>" +
-          '<div class="honor-title">' + h.title + "</div>" +
+          '<div class="honor-title">' + titleHtml + "</div>" +
           '<div class="honor-org">' + h.org + "</div>" +
         "</div>"
       );
@@ -621,11 +630,14 @@
     // Timeline
     document.getElementById("tl-sec-title").textContent = t.timeline.title;
     document.getElementById("tl-list").innerHTML = t.timeline.items.map(function (item) {
+      const titleHtml = item.url
+        ? '<a href="' + item.url + '" target="_blank" rel="noopener noreferrer">' + item.title + ' <span style="color:var(--venue);">↗</span></a>'
+        : item.title;
       return (
         '<div class="tl-item">' +
           '<div class="tl-date">' + item.date + "</div>" +
           '<div class="tl-card">' +
-            '<div class="tl-title">' + item.title + "</div>" +
+            '<div class="tl-title">' + titleHtml + "</div>" +
             '<p class="tl-desc">' + item.desc + "</p>" +
           "</div>" +
         "</div>"
