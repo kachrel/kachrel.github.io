@@ -42,6 +42,13 @@
         bibtexCopied: "已复制 BibTeX 引用"
       },
       bio: '复旦大学高分子凝聚态物理方向在读硕士（2025 年获复旦工学学士），师从 <a href="' + LAB_URL + '" target="_blank" rel="noopener noreferrer">刘一新教授</a>。我的研究结合图神经网络（GNN）、物理信息神经网络（PINN）与高性能数值计算，致力于加速复杂嵌段共聚物的统计场论预测（RPA / SCFT），并在量化多因子建模与 GPU 自定义算子优化方面开展实践。',
+      education: {
+        kicker: "教育背景",
+        items: [
+          { date: "2025 – 2028", title: "复旦大学 · 高分子凝聚态物理 · 理学硕士（GPA 3.55 / 硕士优秀奖学金 · Polyorder 课题组）" },
+          { date: "2021 – 2025", title: "复旦大学 · 高分子材料与工程 · 工学学士（本科生二、三等奖学金）" }
+        ]
+      },
       research: {
         title: "学术研究",
         moreLabel: "arXiv:2610.20374 ↗",
@@ -110,7 +117,7 @@
         ]
       },
       projects: {
-        title: "代表项目、学历与荣誉",
+        title: "代表项目与荣誉",
         moreLabel: "GitHub @kachrel ↗",
         items: [
           {
@@ -135,10 +142,8 @@
             link: { label: "DanXi-swift ↗", url: REPO_DANXI }
           }
         ],
-        eduHonorsKicker: "教育背景与主要荣誉",
-        eduHonors: [
-          { date: "2025 – 2028", title: "复旦大学 · 高分子凝聚态物理 · 理学硕士（GPA 3.55 / 硕士优秀奖学金）", url: "", linkLabel: "" },
-          { date: "2021 – 2025", title: "复旦大学 · 高分子材料与工程 · 工学学士（本科生二、三等奖学金）", url: "", linkLabel: "" },
+        honorsKicker: "主要荣誉",
+        honors: [
           { date: "2026.07–09", title: "壁仞飞翔杯·模型与算子三等奖 & 线下 SUPA 黑客松人气奖（上海 AI Lab × 壁仞科技）", url: BIREN_HACKATHON_URL, linkLabel: "官方报道 ↗", url2: BIREN_TRACK_URL, linkLabel2: "赛事官网 ↗" },
           { date: "2023.09", title: "全国大学生数学建模竞赛（CUMCM）· 上海赛区二等奖", url: "", linkLabel: "" }
         ]
@@ -167,6 +172,13 @@
         bibtexCopied: "BibTeX copied to clipboard"
       },
       bio: 'I am an M.S. student in Polymer Condensed Matter Physics at Fudan University (B.Eng. 2025), advised by <a href="' + LAB_URL + '" target="_blank" rel="noopener noreferrer">Prof. Yi-Xin Liu</a>. My work combines graph neural networks (GNNs), physics-informed neural networks (PINNs), and high-performance computing to accelerate polymer statistical field theory (RPA / SCFT), alongside quantitative multi-factor modeling and GPU kernel optimization.',
+      education: {
+        kicker: "Education",
+        items: [
+          { date: "2025 – 2028", title: "Fudan University · M.S. in Polymer Condensed Matter Physics (GPA 3.55 · Graduate Excellence Scholarship · Polyorder Lab)" },
+          { date: "2021 – 2025", title: "Fudan University · B.Eng. in Polymer Materials & Engineering (2nd & 3rd Prize Scholarships)" }
+        ]
+      },
       research: {
         title: "Academic Research",
         moreLabel: "arXiv:2610.20374 ↗",
@@ -235,7 +247,7 @@
         ]
       },
       projects: {
-        title: "Projects, Education & Honors",
+        title: "Selected Projects & Honors",
         moreLabel: "GitHub @kachrel ↗",
         items: [
           {
@@ -260,10 +272,8 @@
             link: { label: "DanXi-swift ↗", url: REPO_DANXI }
           }
         ],
-        eduHonorsKicker: "Education & Selected Honors",
-        eduHonors: [
-          { date: "2025 – 2028", title: "Fudan University · M.S. in Polymer Condensed Matter Physics (GPA 3.55 · Graduate Excellence Scholarship)", url: "", linkLabel: "" },
-          { date: "2021 – 2025", title: "Fudan University · B.Eng. in Polymer Materials & Engineering (2nd & 3rd Prize Scholarships)", url: "", linkLabel: "" },
+        honorsKicker: "Selected Honors",
+        honors: [
           { date: "2026.07–09", title: "BIREN GPU Challenge Third Prize & On-Site SUPA Hackathon Popularity Award (Shanghai AI Lab × BIREN)", url: BIREN_HACKATHON_URL, linkLabel: "Official Report ↗", url2: BIREN_TRACK_URL, linkLabel2: "Competition ↗" },
           { date: "2023.09", title: "CUMCM · Shanghai Second Prize (ARIMA Forecasting & Mixed-Integer Programming)", url: "", linkLabel: "" }
         ]
@@ -433,8 +443,17 @@
       copyText(EMAIL, t.hero.emailCopied);
     });
 
-    // Brief Intro
+    // Brief Intro & Education (top of page)
     document.getElementById("intro-bio").innerHTML = t.bio;
+    document.getElementById("edu-kicker").textContent = t.education.kicker;
+    document.getElementById("edu-list").innerHTML = t.education.items.map(function (e) {
+      return (
+        '<div class="ledger-row" style="padding:10px 0;">' +
+          '<div class="ledger-date">' + e.date + "</div>" +
+          '<div class="ledger-title" style="font-size:14.2px; margin-bottom:0; font-weight:600;">' + e.title + "</div>" +
+        "</div>"
+      );
+    }).join("");
 
     // 01 Research
     document.getElementById("pub-sec-title").textContent = t.research.title;
@@ -539,8 +558,8 @@
       );
     }).join("");
 
-    document.getElementById("edu-honors-kicker").textContent = t.projects.eduHonorsKicker;
-    document.getElementById("edu-honors-list").innerHTML = t.projects.eduHonors.map(function (h) {
+    document.getElementById("honors-kicker").textContent = t.projects.honorsKicker;
+    document.getElementById("honors-list").innerHTML = t.projects.honors.map(function (h) {
       const p1 = h.url ? '<a class="ext-pill" href="' + h.url + '" target="_blank" rel="noopener noreferrer">' + h.linkLabel + "</a>" : "";
       const p2 = h.url2 ? '<a class="ext-pill" href="' + h.url2 + '" target="_blank" rel="noopener noreferrer">' + h.linkLabel2 + "</a>" : "";
       return (
