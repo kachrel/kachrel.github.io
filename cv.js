@@ -3,6 +3,7 @@
 
   const EMAIL = "25210440034@m.fudan.edu.cn";
   const GITHUB = "https://github.com/kachrel";
+  const HOMEPAGE = "https://kachrel.github.io/";
   const ARXIV = "https://arxiv.org/abs/2610.20374";
   const LAB = "https://www.yxliu.group/";
   const REPO_ELEC = "https://github.com/kachrel/Electricity_Consumption_Forecast";
@@ -19,6 +20,7 @@
       name: "Xiyue Zhang",
       contactHtml:
         'Shanghai, China | <a href="mailto:' + EMAIL + '">' + EMAIL + '</a> | ' +
+        '<a href="' + HOMEPAGE + '" target="_blank" rel="noopener noreferrer">kachrel.github.io</a> | ' +
         '<a href="' + GITHUB + '" target="_blank" rel="noopener noreferrer">GitHub</a> | ' +
         '<a href="' + ARXIV + '" target="_blank" rel="noopener noreferrer">arXiv:2610.20374</a> | ' +
         '<a href="' + LAB + '" target="_blank" rel="noopener noreferrer">Polyorder Lab</a>',
@@ -155,6 +157,7 @@
       name: "张曦月 (Xiyue Zhang)",
       contactHtml:
         '中国上海 | <a href="mailto:' + EMAIL + '">' + EMAIL + '</a> | ' +
+        '<a href="' + HOMEPAGE + '" target="_blank" rel="noopener noreferrer">kachrel.github.io</a> | ' +
         '<a href="' + GITHUB + '" target="_blank" rel="noopener noreferrer">GitHub</a> | ' +
         '<a href="' + ARXIV + '" target="_blank" rel="noopener noreferrer">arXiv:2610.20374</a> | ' +
         '<a href="' + LAB + '" target="_blank" rel="noopener noreferrer">Polyorder 课题组</a>',
