@@ -53,11 +53,9 @@
         }
       ],
       skills: [
-        ["Methods:", "Multi-factor alpha modeling (IC/Rank IC, industry/size neutralization, walk-forward validation), graph neural networks (GINE/GAT), physics-informed ML (PINN), statistical field theory (RPA/SCFT), genetic programming"],
-        ["Machine learning:", "PyTorch, PyTorch Geometric, LightGBM, XGBoost, CatBoost, Transformer, GRU, Ridge stacking, scikit-learn"],
-        ["Programming:", "Python (proficient), C++, SQL, DolphinDB, Julia, Swift, Git, Linux"],
-        ["Tools & Systems:", "SUPA GPU kernel programming (WGMMA/TMA pipelining, active-cycle profiling), Qlib, VeighNa, PostgreSQL, Polyorder.jl"],
-        ["Languages:", "Mandarin Chinese (native), English (CET-6: 566, academic writing & technical interviews)"]
+        ["Programming & Systems:", "Python, C++, SQL, DolphinDB, Julia, Linux, Git; SUPA GPU kernels, Qlib, PostgreSQL"],
+        ["Quantitative & ML:", "PyTorch / PyG, LightGBM, XGBoost, Transformer / GRU; multi-factor alpha, genetic programming, Bayesian HPO"],
+        ["Languages:", "Mandarin Chinese (native), English (CET-6: 566; technical writing & interviews)"]
       ],
       work: [
         {
@@ -190,11 +188,9 @@
         }
       ],
       skills: [
-        ["研究方法：", "多因子体系（IC/Rank IC、行业市值中性化、严格因果 Walk-Forward）、图神经网络（GINE/GAT）、物理信息神经网络（PINN）、统计场论（RPA/SCFT）、遗传编程因子挖掘"],
-        ["机器学习：", "PyTorch、PyTorch Geometric、LightGBM、XGBoost、CatBoost、Transformer、GRU、Ridge 集成、scikit-learn"],
-        ["编程语言：", "Python（熟练）、C++、SQL、DolphinDB、Julia、Swift、Git、Linux"],
-        ["系统与工具：", "SUPA GPU 自定义算子开发（WGMMA/TMA 双缓冲、活跃周期 Profiling）、Qlib、VeighNa、PostgreSQL、Polyorder.jl"],
-        ["语言能力：", "中文（母语）、英语（CET-6 566，可流畅英文论文写作与技术面试）"]
+        ["编程与系统：", "Python（熟练）、C++、SQL、DolphinDB、Julia、Linux、Git；SUPA GPU 算子、Qlib、PostgreSQL"],
+        ["建模与量化：", "PyTorch / PyG（GNN）、LightGBM / XGBoost、Transformer / GRU；多因子体系、遗传编程因子、贝叶斯优化"],
+        ["语言能力：", "英语 CET-6 566（英文学术写作与技术面试）"]
       ],
       work: [
         {
@@ -204,7 +200,7 @@
           bullets: [
             "<strong>开盘首窗口多因子体系：</strong>以 10:00 为决策时点构建 <strong>1,913 维特征</strong>（91 维首半小时量价、1,051 维公式因子、771 维前日日频），按行业与 log 市值中性化；全 A 可交易池 2020–2024 五折扩展 OOF 日频 Pearson IC 由 <strong>0.0950 提至 0.1123</strong>（Rank IC 0.0596 → 0.0685，+18%）；",
             "<strong>全约束组合构建与回放：</strong>结合 15 维可买概率预测与 EWMA 排名平滑（5 日半衰期），纳入涨跌停、T+1、5% 成交量参与率、双边佣金、卖出印花税及动态半价差约束，主策略 2020–2024 扣费净收益 <strong>225.70%</strong>（年化 26.60%、Sharpe 0.998、日均换手 4.40%，相对沪深 300 超额约 230pct）；",
-            "<strong>下尾风控与调参归因：</strong>对比 LightGBM 与 <strong>13 组因子 Transformer + 10% 下尾二分类</strong>，将尾部持仓权重由 5.78%–9.64% 降至 1.18%–1.35%，达到 <strong>Sharpe 1.158、最大回撤 -25.32%</strong>；GP+EI 年度折调参（100 / 60 组）将 OOF IC 提至 0.1174 / 0.0879，并验证 <strong>LambdaRank</strong> 将 2021–2024 基线 Sharpe 由 0.848 提至 1.076。"
+            "<strong>下尾风控与贝叶斯优化：</strong>对比 LightGBM 与 <strong>13 组因子 Transformer + 10% 下尾二分类</strong>，将尾部持仓权重由 5.78%–9.64% 降至 1.18%–1.35%，达到 <strong>Sharpe 1.158、最大回撤 -25.32%</strong>；以 <strong>GP+EI 贝叶斯超参优化</strong>（100 / 60 组）将 OOF IC 提至 0.1174 / 0.0879，并验证 <strong>LambdaRank</strong> 将 2021–2024 基线 Sharpe 由 0.848 提至 1.076。"
           ]
         },
         {
