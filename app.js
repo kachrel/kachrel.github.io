@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   "use strict";
 
   const EMAIL = "25210440034@m.fudan.edu.cn";
@@ -280,6 +280,11 @@
     }
   };
 
+  if (document.documentElement.hasAttribute("data-graph")) {
+    window.profileContent = CONTENT;
+    return;
+  }
+
   const state = {
     lang: "zh",
     theme: "light",
@@ -417,6 +422,11 @@
     const t = CONTENT[state.lang];
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.title = t.pageTitle;
+    const graph = document.getElementById("graph-link");
+    if (graph) {
+      graph.href = "index.html?lang=" + state.lang;
+      graph.textContent = state.lang === "zh" ? "图谱" : "Graph";
+    }
     document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
     document.getElementById("lang-zh").classList.toggle("active", state.lang === "zh");
     applyTheme();

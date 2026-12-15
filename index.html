@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-graph>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,119 +9,19 @@
   <meta property="og:description" content="Polyorder Lab, Fudan University · Graph Representation Learning, Polymer Physics & Quantitative ML" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2316284c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='28' font-weight='700'%3EXZ%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=20261213-11" />
+  <link rel="stylesheet" href="graph.css?v=1">
 </head>
 <body>
-  <!-- Clean Top Navigation -->
-  <header class="site-nav">
-    <div class="site-nav-inner">
-      <a href="#top" class="nav-brand">Xiyue Zhang<span>.</span></a>
-      <nav class="nav-links" id="nav-links" aria-label="Main navigation"></nav>
-      <div class="nav-controls">
-        <button type="button" class="nav-ctrl-btn" id="theme-toggle">深色</button>
-        <div class="nav-ctrl-seg" role="group" aria-label="Language switch">
-          <button type="button" id="lang-en">EN</button>
-          <button type="button" id="lang-zh">中文</button>
-        </div>
-      </div>
-    </div>
-  </header>
 
-  <!-- Compact Scientific Visual Hero Banner -->
-  <section id="top" class="hero-banner">
-    <div class="hero-banner-inner">
-      <div class="hero-portrait">
-        <img src="assets/avatar.jpg" alt="Portrait of Xiyue Zhang" loading="eager" />
-      </div>
-      <div class="hero-text">
-        <div class="hero-kicker" id="hero-kicker"></div>
-        <div class="hero-title-row">
-          <h1 class="hero-name" id="hero-name"></h1>
-          <span class="hero-alt-name" id="hero-alt-name"></span>
-        </div>
-        <p class="hero-tagline" id="hero-tagline"></p>
-        <div class="hero-actions" id="hero-actions"></div>
-      </div>
-    </div>
-  </section>
+<canvas></canvas><header><strong><button onclick="home()">Xiyue Zhang<b>.</b></button></strong><nav id=menu><button onclick="openGroup(1)">研究</button><button onclick="openGroup(4)">量化</button><button onclick="openGroup(7)">项目</button><button onclick="openGroup(2)">教程</button></nav><div id=switcher><a id=original href="classic.html?lang=zh">经典主页 ↗</a><button id=language onclick="changeLanguage()">EN</button></div><button hidden id=back onclick="exitRead()">← 返回</button></header>
+<div id=space><div id=pins></div><div id=intro><img id=portrait src="assets/avatar.jpg" alt="张曦月"><h1>Xiyue Zhang<b>.</b></h1><h2>张曦月</h2><p>复旦大学 · 高分子凝聚态物理硕士在读</p><small>图神经网络　 /　 统计场论　 /　 量化研究</small><div id=contact><a href="cv.html?lang=zh" target=_blank>学术简历 ↗</a><a href="https://github.com/kachrel" target=_blank>GitHub ↗</a><a href="mailto:25210440034@m.fudan.edu.cn">邮箱 ↗</a></div></div>
+<div id=leaves></div><aside hidden id=side></aside>
+<footer><span>拖动旋转　 /　 点击节点展开</span><div><button id=pause>Ⅱ 暂停</button>　<button onclick="home()">↺ 全景</button></div></footer></div>
 
-  <!-- Calm Single-Column Editorial Stream -->
-  <main class="main-wrap">
-    <!-- Brief Introduction & Education -->
-    <section id="about" class="intro-section sec-anchor">
-      <p class="intro-bio" id="intro-bio"></p>
-      <div style="margin-top:22px;">
-        <div class="sub-kicker" id="edu-kicker"></div>
-        <div class="ledger-list" id="edu-list"></div>
-      </div>
-    </section>
+<main hidden id=reader><div id=cover></div><div id=content></div></main>
+<dialog id=zoomBox><button onclick="zoomBox.close()">关闭 ×</button><img alt="成果图放大"></dialog>
 
-    <!-- 01 / Academic Research -->
-    <section id="research" class="mono-sec sec-anchor">
-      <div class="mono-sec-hd">
-        <div class="mono-sec-title-wrap">
-          <span class="mono-sec-num">01</span>
-          <h2 class="mono-sec-title" id="pub-sec-title"></h2>
-        </div>
-        <a class="mono-sec-link" id="pub-sec-link" href="https://arxiv.org/abs/2610.20374" target="_blank" rel="noopener noreferrer"></a>
-      </div>
-
-      <div id="pub-spotlight-wrap"></div>
-      <div class="ledger-list" id="thesis-list"></div>
-    </section>
-
-    <!-- 02 / Quantitative Research & Backtests -->
-    <section id="quant" class="mono-sec sec-anchor">
-      <div class="mono-sec-hd">
-        <div class="mono-sec-title-wrap">
-          <span class="mono-sec-num">02</span>
-          <h2 class="mono-sec-title" id="quant-sec-title"></h2>
-        </div>
-        <a class="mono-sec-link" id="quant-sec-link" href="cv.html"></a>
-      </div>
-
-      <div id="quant-showcase-wrap"></div>
-    </section>
-
-    <!-- 03 / Selected Projects, Education & Honors -->
-    <section id="projects" class="mono-sec sec-anchor">
-      <div class="mono-sec-hd">
-        <div class="mono-sec-title-wrap">
-          <span class="mono-sec-num">03</span>
-          <h2 class="mono-sec-title" id="proj-sec-title"></h2>
-        </div>
-        <a class="mono-sec-link" id="proj-sec-link" href="https://github.com/kachrel" target="_blank" rel="noopener noreferrer"></a>
-      </div>
-
-      <div class="proj-columns" id="proj-grid"></div>
-
-      <div class="calm-divider-block">
-        <div class="sub-kicker" id="honors-kicker"></div>
-        <div class="ledger-list" id="honors-list"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Minimal Dark Footer -->
-  <footer class="site-footer-band">
-    <div class="site-footer-inner" id="site-footer"></div>
-  </footer>
-
-  <!-- Figure Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure preview">
-    <div class="lightbox-inner">
-      <div class="lightbox-top">
-        <span class="lightbox-cap" id="lightbox-cap"></span>
-        <button type="button" class="ctrl-btn" id="lightbox-close">ESC / ✕</button>
-      </div>
-      <div class="lightbox-img-box">
-        <img id="lightbox-img" src="" alt="" />
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="app.js?v=20261213-13"></script>
-</body>
-</html>
+<noscript>请启用 JavaScript。 Enable JavaScript to explore the graph.</noscript>
+<script src="app.js?v=graph1"></script>
+<script src="graph.js?v=1"></script>
+</body></html>
