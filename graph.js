@@ -21,6 +21,13 @@ function cluster(x,y,z,color,n,spread,topic){
  let near=[];for(let q=root;q<k;q++){let a=pts[q];near.push([(p.x-a.x)**2+(p.y-a.y)**2+(p.z-a.z)**2,q])}
  near.sort((a,b)=>a[0]-b[0]);for(let q=0;q<Math.min(near.length,2+(j%3===0));q++)connect(near[q][1],k)
  }
+ // Reposition the entire cluster in 3D for portrait screens, including its hub.
+ const [px,py]=[[0,-414],[222,-306],[234,282],[110,411],[-228,291],[-115,397],[-222,-302]][anchors.length-1]
+ for(let n=root;n<pts.length;n++){
+   const p=pts[n]
+   p.portraitX=px-(p.y-y)*.86
+   p.portraitY=py+(p.x-x)*.82
+ }
  return root
 }
 if(!m){
@@ -85,7 +92,7 @@ function labels(){
  document.querySelector('footer span').textContent=tr('拖动旋转　 /　 点击节点展开','Drag to rotate   /   Select a node')
  pause.nextElementSibling.textContent=tr('↺ 全景','↺ Reset')
  zoomBox.querySelector('button').textContent=tr('关闭 ×','Close ×')
- for(let [i,j] of anchors)pts[j].el.textContent=groups[i][0]
+ for(let [i,j] of anchors)pts[j].el.firstChild.textContent=groups[i][0]
  toggle()
 }
 function changeLanguage(){
@@ -189,7 +196,7 @@ function branches(now){
  if(focus<.999||!el.style.left||el._w!==w||el._h!==h){el.style.left=Math.round(X)+'px';el.style.top=Math.round(Y)+'px';el.style.opacity=focus;el._w=w;el._h=h}
  }
 }
-for(let [i,j] of anchors){let el=document.createElement('button');el.textContent=groups[i][0];el.onclick=()=>openGroup(i);el.style.cssText='--ink:'+pts[j].color+';--halo:'+pts[j].color+'22';pins.append(el);pts[j].el=el}
+for(let [i,j] of anchors){let el=document.createElement('button');el.append(document.createElement('span'));el.firstChild.textContent=groups[i][0];el.onclick=()=>openGroup(i);el.style.cssText='--ink:'+pts[j].color+';--halo:'+pts[j].color+'22';pins.append(el);pts[j].el=el}
 function diagram(){
  let coords=[[45,106],[159,106],[272,45],[272,165],[388,45],[388,165],[505,106]],links=[[0,1],[1,2],[1,3],[2,4],[3,5],[5,6]]
  return '<div id=demo><svg viewBox="0 0 550 210">'+links.map(([a,b])=>'<line stroke="#7996b6" stroke-width="2" x1="'+coords[a][0]+'" y1="'+coords[a][1]+'" x2="'+coords[b][0]+'" y2="'+coords[b][1]+'"/>').join('')+coords.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="19" fill="'+(i?'#375578':'#f48caa')+'"/>').join('')+'</svg><button onclick="step()">下一层 →</button>　<span id=level>输入 · 起始节点</span><p>以一个节点为起点，青色表示信息已经能到达的邻居。这里展示五层消息传递的感受野，未运行论文模型。</p></div>'
@@ -202,6 +209,9 @@ function readMore(){reader.scrollTo({top:content.offsetTop-72,behavior:reduced?'
 reader.onscroll=()=>document.body.classList.toggle('reading',reader.scrollTop>30)
 function smooth(a){a=Math.max(0,Math.min(1,a));return a*a*(3-2*a)}
 let dirty=true,renderedAt=0,slow=0
+for(const [,id] of anchors){
+ pts[id].neighbors=edges.filter(([a,b])=>a===id||b===id).map(([a,b])=>a===id?b:a).filter(k=>Math.abs(k-id)<149).slice(0,6)
+}
 const byColor=[C,N,G].map(col=>[col,edges.filter(([i])=>pts[i].color===col),pts.filter(p=>p.color===col)])
 for(const e of ['resize','pointerdown','wheel','scroll','hashchange','click','keydown'])addEventListener(e,()=>dirty=true,{capture:true,passive:true})
 function frame(now){
@@ -214,13 +224,16 @@ function frame(now){
  focus+=((group>=0?1:0)-focus)*(reduced?1:1-Math.exp(-dt/205));
  let mix=smooth((u-.18)/.82),arc=sin(PI*u),night=idx===2||idx===7
  let glide=1-Math.exp(-dt/(drag?32:82));yaw+=(tx-yaw)*glide;pitch+=(ty-pitch)*glide;zoom+=(tz-zoom)*glide
- let a=yaw+.17*sin(t*.25)+arc*.25,b=pitch+.08*sin(t*.4),s=mobile?Math.min(w/740,h/1320):Math.min(w/1290,h/880)
+ let a=yaw+.17*sin(t*.25)+arc*.25,b=pitch+.08*sin(t*.4),s=mobile?Math.min(w/700,h/1190):Math.min(w/1290,h/880)
  let hub=pts[(anchors.find(e=>e[0]===idx)||anchors[0])[1]]
  g.clearRect(0,0,w,h)
  let scroll=reader.hidden?0:reader.scrollTop,sa=sin(a),ca=cos(a),sb=sin(b),cb=cos(b)
  for(let i=0;i<pts.length;i++){
   let p=pts[i],x=p.x+sin(t*.56+p.z*.02)*7-hub.x*arc,y=p.y+cos(t*.43+p.x*.01)*7-hub.y*arc,z=p.z-hub.z*arc
-  if(mobile)[x,y]=[-y,x]
+  if(mobile){
+    x=p.portraitX+sin(t*.56+p.z*.02)*7-hub.portraitX*arc
+    y=p.portraitY+cos(t*.43+p.x*.01)*7-hub.portraitY*arc
+  }
   let q=x*sa+z*ca,d=1250/Math.max(300,1250-q*cb-y*sb),k=d*s*zoom*(1+arc*.95)
   let X=w*.5+(x*ca-z*sa)*k,Y=h*.48+(y*cb-q*sb)*k
   let center=pts[activeHub],v=focus*(1-mix)
@@ -238,19 +251,30 @@ function frame(now){
   p.X=X*(1-mix)+p.x2*mix;p.Y=Y*(1-mix)+p.y2*mix;p.rad=Math.max(.6,p.r*d*Math.sqrt(s)*(1-mix)+p.size*mix)
  }
  if(!space.hidden&&group<0){
- let boxes=[]
- for(let [,j] of anchors){let p=pts[j],el=p.el,x=Math.max(64,Math.min(w-64,p.X)),y=Math.max(94,Math.min(h-73,p.Y+28))
- if(mobile){let n=anchors.findIndex(a=>a[1]===j);x=w*[.19,.5,.81,.81,.62,.36,.19][n];y=h*[.247,.158,.247,.739,.843,.843,.739][n]}
- else if(h<=550||w<960){
-   let n=anchors.findIndex(a=>a[1]===j)
-   x=w*[.13,.29,.71,.87,.8,.20,.10][n]
-   y=h*[.46,.27,.27,.46,.75,.75,.24][n]
-   if(n===6){x=w*.12;y=h*.72}
-   if(n===5){x=w*.30;y=h*.76}
- }else if(Math.abs(y-h*.5)<195&&Math.abs(x-w*.5)<w*.205)x=w*(x<w*.5?.255:.745);for(let n=0;n<7&&!mobile&&h>550&&w>=960&&boxes.some(([a,b])=>Math.abs(a-x)<99&&Math.abs(b-y)<47);n++)y+=y>h*.5?-49:49
- boxes.push([x,y]);let follow=reduced||mobile||h<=550||!el._x?1:1-Math.exp(-dt/100)
- el._x=(el._x||x)+(x-(el._x||x))*follow;el._y=(el._y||y)+(y-(el._y||y))*follow;x=el._x;y=el._y
- let trf='translate('+Math.round(x)+'px,'+Math.round(y)+'px) translate(-50%,-50%)';if(el._tr!==trf){el.style.transform=trf;el._tr=trf}
+ // Keep each clickable marker at exactly the same projection as the graph vertex.
+ const boxes=[]
+ const small=mobile||h<=550
+ for(const [,j] of anchors){
+  const p=pts[j],el=p.el,label=el.firstChild
+  const x=p.X,y=p.Y
+  el.style.transform='translate3d('+(x-16)+'px,'+(y-16)+'px,0)'
+  const half=english?(small?37:47):(small?32:42)
+  const gap=small?24:28
+  const options=[[0,gap],[0,-gap],[half+14,0],[-half-14,0],[half,gap],[-half,gap],[half,-gap],[-half,-gap]]
+  let best=Infinity,lx=x,ly=y
+  for(let k=0;k<options.length;k++){
+   const xx=Math.max(half+3,Math.min(w-half-3,x+options[k][0]))
+   const yy=Math.max(small?56:85,Math.min(h-(small?49:70),y+options[k][1]))
+   let cost=hypot(xx-x,yy-y)+k*2+(p.last===k?0:10)
+   if(Math.abs(xx-w*.5)<(mobile?w*.35:w*.17)+half&&Math.abs(yy-h*.49)<(mobile?Math.min(h*.16,138):Math.min(h*.27,197)))cost+=240
+   for(const [bx,by] of boxes)if(Math.abs(xx-bx)<half*2&&Math.abs(yy-by)<30)cost+=500
+   for(const [,id] of anchors)if(Math.abs(xx-pts[id].X)<half+6&&Math.abs(yy-pts[id].Y)<19)cost+=600
+   if(cost<best){best=cost;lx=xx;ly=yy;p.next=k}
+  }
+  p.last=p.next;boxes.push([lx,ly])
+  const offset='translate('+(lx-x)+'px,'+(ly-y)+'px) translate(-50%,-50%)'
+  if(label.style.transform!==offset)label.style.transform=offset
+  if(hypot(lx-x,ly-y)>gap+4){g.beginPath();g.moveTo(x,y);g.lineTo(lx,ly);g.strokeStyle=p.color+'99';g.lineWidth=1;g.stroke()}
  if(!mobile&&!drag&&slow<5){let haze=g.createRadialGradient(p.X,p.Y,0,p.X,p.Y,190*s);haze.addColorStop(0,p.color+'19');haze.addColorStop(1,p.color+'00');g.fillStyle=haze;g.fillRect(p.X-190*s,p.Y-190*s,380*s,380*s)}
  }}
  function segment(p,q){g.moveTo(p.X,p.Y);g.lineTo(q.X,q.Y)}
@@ -261,6 +285,13 @@ function frame(now){
   if(mix){g.beginPath();for(let i=0;i<pts.length;i++){let p=pts[i];if(p.color!==col)continue;if(i%29)segment(p,pts[i-1]);if(i>=29&&(!night||hypot(p.X-pts[i-29].X,p.Y-pts[i-29].Y)<w*.24))segment(p,pts[i-29])}g.globalAlpha=mix*.25;g.stroke()}
   g.globalAlpha=.78*(1-.63*focus*(1-mix));g.beginPath();for(let p of dots){if(p.X<0||p.X>w||p.Y<0||p.Y>h)continue;if(p.rad<1.1){g.rect(p.X-.8,p.Y-.8,1.6,1.6);continue}g.moveTo(p.X+p.rad,p.Y);g.arc(p.X,p.Y,p.rad,0,7)}g.fill()
  }
- g.globalAlpha=1;branches(now);slow=Math.max(0,Math.min(12,slow+(performance.now()-now>17?1:-.5)));requestAnimationFrame(frame)
+ g.globalAlpha=1
+ if(!space.hidden&&group<0)for(const [,j] of anchors){
+  const root=pts[j]
+  g.beginPath()
+  for(const k of root.neighbors)segment(root,pts[k])
+  g.strokeStyle=root.color+'70';g.lineWidth=1;g.stroke()
+ }
+ branches(now);slow=Math.max(0,Math.min(12,slow+(performance.now()-now>17?1:-.5)));requestAnimationFrame(frame)
 }
 labels();route();requestAnimationFrame(frame)

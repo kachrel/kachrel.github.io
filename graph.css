@@ -48,3 +48,11 @@ header{white-space:nowrap;gap:8px}header strong{white-space:nowrap}#intro{backgr
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(orientation:landscape) and (max-height:550px){#intro{min-width:43%;background:radial-gradient(ellipse,#f5f8fc 45%,#f5f8fcbf 62%,transparent 75%)}#menu{display:none}#side .expand{display:none}#leaves button:lang(en){font-size:10px}#side h2{margin:7px 0}}
 @media(min-width:761px) and (max-width:959px){#menu{display:none}#intro h1{font-size:5.6vw}#intro p{font-size:13px}#intro small{font-size:10px}}
+#pins button,#pins button:lang(en){position:absolute;top:0;left:0;width:32px;height:32px;padding:0;background:none;box-shadow:none;border:0;transform-origin:center;overflow:visible}
+#pins button:before{box-sizing:border-box;width:14px;height:14px;left:9px;top:9px}
+#pins button:after{display:none}
+#pins button span{position:absolute;left:50%;top:50%;background:#fffffff2;color:#16284c;padding:6px 11px;border-radius:18px;box-shadow:0 2px 12px #16284c12;font-size:14px;white-space:nowrap}
+#pins button:hover span,#pins button:focus-visible span{color:white;background:var(--ink)}
+#pins button:hover{background:none}
+#pins{position:fixed;inset:0;overflow:hidden}
+@media(max-width:760px),(max-height:550px){#pins button span{font-size:11px;padding:6px 8px}}
