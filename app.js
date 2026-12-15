@@ -30,6 +30,7 @@
         { label: "量化实践", href: "#quant" },
         { label: "项目与荣誉", href: "#projects" }
       ],
+      tutorialsNavLabel: "研究教程",
       demoNavLabel: "交互演示",
       cvNavLabel: "简历 CV ↗",
       hero: {
@@ -158,6 +159,7 @@
         { label: "Quantitative ML", href: "#quant" },
         { label: "Projects & Honors", href: "#projects" }
       ],
+      tutorialsNavLabel: "Tutorials",
       demoNavLabel: "Demos",
       cvNavLabel: "Full CV ↗",
       hero: {
@@ -423,6 +425,7 @@
     document.getElementById("nav-links").innerHTML = t.nav.map(function (n) {
       return '<a href="' + n.href + '">' + n.label + "</a>";
     }).join("") +
+      '<a href="tutorials.html?lang=' + state.lang + '">' + t.tutorialsNavLabel + "</a>" +
       '<a href="demos.html?lang=' + state.lang + '">' + t.demoNavLabel + "</a>" +
       '<a href="cv.html?lang=' + state.lang + '">' + t.cvNavLabel + "</a>";
 

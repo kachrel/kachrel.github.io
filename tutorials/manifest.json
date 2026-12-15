@@ -1,0 +1,61 @@
+{
+  "updated_at": "2026-12-15",
+  "categories": [
+    {
+      "id": "mathematics",
+      "title": "数学与统计",
+      "title_en": "Mathematics & Statistics",
+      "description": "线性代数、微积分与变分、概率论、随机过程、优化与偏微分方程"
+    },
+    {
+      "id": "machine-learning",
+      "title": "机器学习与 AI",
+      "title_en": "Machine Learning & AI",
+      "description": "统计学习、图神经网络（GNN）、物理信息网络（PINN）与大模型系统"
+    },
+    {
+      "id": "physics-materials",
+      "title": "物理建模与材料",
+      "title_en": "Physics & Materials Modeling",
+      "description": "凝聚态物理、高分子统计场论（RPA / SCFT）、格林函数与材料机器学习"
+    },
+    {
+      "id": "quant-finance",
+      "title": "量化金融与优化",
+      "title_en": "Quant Finance & Optimization",
+      "description": "金融计量、时间序列、因子模型、风险管理与随机分析"
+    },
+    {
+      "id": "computing-systems",
+      "title": "计算与系统",
+      "title_en": "Computing & Systems",
+      "description": "数值线性代数、谱方法、Python/C++、GPU 并行计算与密码学"
+    }
+  ],
+  "tutorials": [
+    {
+      "slug": "math-00-linear-algebra-roadmap",
+      "code": "M01 · 导览",
+      "topic": "mathematics",
+      "title": "线性代数三书并行路线：直觉、算子与应用的统一视角",
+      "title_en": "A Three-Book Linear Algebra Roadmap: Intuition, Operators, and Applications",
+      "summary": "以 Gilbert Strang 建几何与矩阵分解直觉，以 Sheldon Axler 补抽象算子与无行列式证明，以 David Lay 补工程与统计应用，搭建贯穿后续 ML、物理场论与量化建模的共同骨架。",
+      "summary_en": "Combining Strang's geometric intuition, Axler's coordinate-free operator rigor, and Lay's statistical/engineering applications into a unified foundation.",
+      "sources": [
+        "Strang 5e",
+        "Axler 4e",
+        "Lay 6e"
+      ],
+      "tags": [
+        "线性代数",
+        "路线图",
+        "SVD",
+        "谱定理"
+      ],
+      "featured": true,
+      "date": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "version": 1
+    }
+  ]
+}

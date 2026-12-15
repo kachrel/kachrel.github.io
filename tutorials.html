@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>研究教程 Tutorials — 张曦月 Xiyue Zhang</title>
+  <meta name="description" content="系统整理数学与统计、机器学习、高分子物理建模、量化金融与计算系统的研究教程与推导笔记。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2316284c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='28' font-weight='700'%3EXZ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=20261215-1" />
+  <link rel="stylesheet" href="tutorials.css?v=20261215-1" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="nav-brand">Xiyue Zhang<span>.</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation"></nav>
+      <div class="nav-controls">
+        <button type="button" class="nav-ctrl-btn" id="theme-toggle">深色</button>
+        <div class="nav-ctrl-seg" role="group" aria-label="Language switch">
+          <button type="button" id="lang-en">EN</button>
+          <button type="button" id="lang-zh">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="tut-wrap">
+    <header class="tut-header">
+      <div>
+        <div class="tut-kicker" id="tut-kicker"></div>
+        <h1 class="tut-h1" id="tut-h1"></h1>
+        <p class="tut-subtitle" id="tut-subtitle"></p>
+      </div>
+      <a class="ctrl-btn" id="back-home-btn" href="index.html" style="padding:8px 14px;"></a>
+    </header>
+
+    <section class="featured-sec" id="featured-sec" hidden>
+      <div class="featured-sec-hd">
+        <h2 class="featured-sec-title" id="featured-title"></h2>
+      </div>
+      <div class="featured-grid" id="featured-grid"></div>
+    </section>
+
+    <div class="explore-layout">
+      <aside class="topic-sidebar">
+        <nav class="topic-filters" id="topic-filters" aria-label="主题分类"></nav>
+        <select class="topic-select" id="topic-select" aria-label="选择主题"></select>
+      </aside>
+
+      <div class="explore-content">
+        <div class="directory-search">
+          <svg class="directory-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="directory-search" placeholder="搜索教程标题、关键词或教材来源…" autocomplete="off" />
+        </div>
+
+        <div class="explore-results-head">
+          <h2 id="results-title"></h2>
+          <span class="results-count-pill" id="results-count"></span>
+        </div>
+
+        <p class="directory-empty" id="directory-empty" hidden></p>
+        <div class="explore-list" id="explore-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer-band">
+    <div class="site-footer-inner" id="site-footer"></div>
+  </footer>
+
+  <script src="tutorials.js?v=20261215-1"></script>
+</body>
+</html>
