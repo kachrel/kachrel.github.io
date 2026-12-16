@@ -100,7 +100,7 @@ function changeLanguage(){
  let url=new URL(location.href);url.searchParams.set('lang',english?'en':'zh')
  try{localStorage.setItem("hp_lang",english?"en":"zh")}catch{};try{history.replaceState(null,'',url)}catch{}
  D=english?EN:ZH;R=D.research.spotlight;T=D.research.thesis;Q=D.quant.strategies;P=D.projects.items
- groups=getGroups();labels()
+ groups=graphNotes();labels()
  if(!reader.hidden){const pos=reader.scrollTop,old=content.offsetTop;render(true);reader.scrollTop=pos+(pos>=old?content.offsetTop-old:0)}
  else if(group>=0){let pos=side.scrollTop;showPanel(true);side.scrollTop=pos}
  dirty=true
@@ -116,7 +116,20 @@ function getGroups(){if(english)return englishGroups();return {
  7:['工程项目','Engineering',P.map((a,i)=>[['GPU 算子','用电预测','符号因子','旦挞'][i],a])]
 }
 }
-let groups=getGroups()
+let catalog=null
+function graphNotes(){
+ const result=getGroups()
+ if(!catalog)return result
+ const lessons=result[2][2]
+ const notes=catalog.tutorials.filter(item=>item.slug!==tutorial.slug).map(item=>{
+   const category=catalog.categories.find(c=>c.id===item.topic)
+   const label=category?(english?category.title_en:category.title):item.topic
+   return [label,{...item,title:english?(item.title_en||item.title):item.title,summary:english?(item.summary_en||item.summary):item.summary,readerUrl:'tutorial.html?slug='+encodeURIComponent(item.slug)+'&lang='+(english?'en':'zh')}]
+ })
+ lessons.splice(1,0,...notes)
+ return result
+}
+let groups=graphNotes()
 let savedTop=0,group=-1,leaf=0,focus=0,activeHub=0,readKey='',chart=0
 const order=[1,3,4,7,6,2,0]
 function pageState(g=group,l=leaf,read=false){return 'graph'+(g<0?'':'/'+g+'/'+l+(read?'/read':''))}
@@ -142,7 +155,8 @@ function preview(i,j){
  if(a.url)html+=link(a.url,'官方报道 ↗')
  if(a.link)html+=link(a.link.url,a.link.label)
  if(a===R)html+=link('https://arxiv.org/abs/2610.20374','arXiv ↗')
- if([1,2,4,7].includes(i))html+='<button class="paper" onclick="dive('+i+','+j+')">'+(i===2?'进入教程':'查看详情')+' →</button>'
+ if(a.readerUrl)html+='<a class="paper" href="'+a.readerUrl+'">'+tr('进入教程','Open tutorial')+' →</a>'
+ else if([1,2,4,7].includes(i))html+='<button class="paper" onclick="dive('+i+','+j+')">'+(i===2?'进入教程':'查看详情')+' →</button>'
  return localize(html)
 }
 function showPanel(keep=false){
@@ -175,6 +189,7 @@ function route(){dirty=true;side.classList.remove('expanded')
  space.hidden=deep
  pins.hidden=intro.hidden=group>=0;leaves.hidden=side.hidden=group<0||deep
  if(group>=0){activeHub=anchors.find(e=>e[0]===group)[1];if(!deep){showPanel();if(wasReading)side.scrollTop=savedTop}}
+ if(deep&&groups[group][2][leaf][1].readerUrl){location.replace(groups[group][2][leaf][1].readerUrl);return}
  if(deep){idx=group;stage=1;document.body.classList.toggle('night',idx===2||idx===7);if(u>=1){stage=0;render()}return}
  if(u>0){stage=-1;space.hidden=true}else{stage=0;idx=-1}
 }
@@ -294,4 +309,8 @@ function frame(now){
  }
  branches(now);slow=Math.max(0,Math.min(12,slow+(performance.now()-now>17?1:-.5)));requestAnimationFrame(frame)
 }
-labels();route();requestAnimationFrame(frame)
+labels();requestAnimationFrame(frame)
+fetch('tutorials/manifest.json',{cache:'no-cache'}).then(r=>{
+ if(!r.ok)throw Error('Tutorial directory unavailable')
+ return r.json()
+}).then(data=>{catalog=data;groups=graphNotes()}).catch(console.error).finally(route)

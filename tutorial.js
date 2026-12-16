@@ -111,6 +111,8 @@
       return;
     }
 
+    const code = state.lang === "en" ? (item.code_en || item.code) : item.code;
+    const sources = state.lang === "en" ? (item.sources_en || item.sources) : item.sources;
     const title = state.lang === "en" ? (item.title_en || item.title) : item.title;
     const summary = state.lang === "en" ? (item.summary_en || item.summary) : item.summary;
     document.title = title + " — Xiyue Zhang";
@@ -119,13 +121,13 @@
       '<a href="tutorials.html?lang=' + state.lang + '">' + t.tutorialsHome + "</a>" +
       "<span>/</span>" +
       '<a href="tutorials.html?topic=' + encodeURIComponent(item.topic) + "&lang=" + state.lang + '">' + esc(topicName(item.topic)) + "</a>" +
-      (item.code ? "<span>/</span><span>" + esc(item.code) + "</span>" : "");
+      (code ? "<span>/</span><span>" + esc(code) + "</span>" : "");
 
     document.getElementById("article-title").textContent = title;
     document.getElementById("article-summary").textContent = summary;
     document.getElementById("article-meta").innerHTML =
       '<span class="topic-pill" data-topic="' + esc(item.topic) + '">' + esc(topicName(item.topic)) + "</span>" +
-      (item.code ? '<span class="tut-code-badge">' + esc(item.code) + "</span>" : "") +
+      (code ? '<span class="tut-code-badge">' + esc(code) + "</span>" : "") +
       "<span>" + esc(item.updated_at || item.date || "") + "</span>" +
       (item.version ? '<span class="mono">v' + esc(item.version) + "</span>" : "");
 
@@ -176,12 +178,12 @@
 
     // Sources box
     const srcBox = document.getElementById("article-sources");
-    if (item.sources && item.sources.length) {
+    if (sources && sources.length) {
       srcBox.hidden = false;
       srcBox.innerHTML =
         "<h4>" + t.sourcesTitle + "</h4>" +
         '<div class="tutorial-card-foot">' +
-        item.sources.map(function (s) {
+        sources.map(function (s) {
           return '<span class="tut-source-chip">' + esc(s) + "</span>";
         }).join("") +
         "</div>";
@@ -223,16 +225,15 @@
       localStorage.setItem("hp_theme", state.theme);
       applyTheme();
     });
-    document.getElementById("lang-zh").addEventListener("click", function () {
-      state.lang = "zh";
-      localStorage.setItem("hp_lang", "zh");
-      renderArticle();
-    });
-    document.getElementById("lang-en").addEventListener("click", function () {
-      state.lang = "en";
-      localStorage.setItem("hp_lang", "en");
-      renderArticle();
-    });
+    for (const lang of ["zh", "en"]) {
+      document.getElementById("lang-" + lang).addEventListener("click", function () {
+        if (lang === state.lang) return;
+        const url = new URL(location.href);
+        url.searchParams.set("lang", lang);
+        localStorage.setItem("hp_lang", lang);
+        location.replace(url);
+      });
+    }
   }
 
   initPrefs();
@@ -247,7 +248,7 @@
         renderArticle();
         return;
       }
-      return fetch("tutorials/posts/" + encodeURIComponent(item.slug) + ".md?v=" + Date.now())
+      return fetch("tutorials/posts/" + encodeURIComponent(item.slug) + (state.lang === "en" && item.has_english_body ? ".en" : "") + ".md?v=" + Date.now())
         .then(function (r) { return r.text(); })
         .then(function (md) {
           state.markdownRaw = md;

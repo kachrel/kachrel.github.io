@@ -41,6 +41,9 @@
   "tutorials": [
     {
       "slug": "ai-infra-01-request",
+      "has_english_body": true,
+      "code_en": "AI01 · Study note",
+      "sources_en": ["Selected AI infrastructure talks and reading lists"],
       "code": "AI01 · 学习笔记",
       "topic": "ai-infrastructure",
       "title": "一次大模型请求如何跑完",
