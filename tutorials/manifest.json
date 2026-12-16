@@ -45,8 +45,8 @@
       "topic": "ai-infrastructure",
       "title": "一次大模型请求如何跑完",
       "title_en": "The Life of an LLM Request",
-      "summary": "从长会议记录生成短摘要，沿一次请求理解预填充、逐步解码、显存带宽和 KV 缓存，再用一个对照实验分开测量首 token 延迟与输出速度。",
-      "summary_en": "Follow a summarization request through prefill and decoding, estimate memory traffic, and measure first-token latency and output speed separately.",
+      "summary": "沿一次推理请求理解预填充、解码与 KV 缓存，并用 RTX 3090 实测输入长度和并发数对首 token 延迟、输出间隔与整批吞吐的影响。",
+      "summary_en": "Trace prefill, decoding and the KV cache, then compare first-token latency, output intervals and batch throughput on an RTX 3090.",
       "sources": [
         "AI Infra 视频与图文选读"
       ],
@@ -59,7 +59,7 @@
       "featured": true,
       "date": "2026-12-17",
       "updated_at": "2026-12-17",
-      "version": 1
+      "version": 2
     },
     {
       "slug": "math-00-linear-algebra-roadmap",
