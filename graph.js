@@ -164,7 +164,9 @@ function showPanel(keep=false){
  leaves.innerHTML='<button class=root onclick="home()">'+name+' ×</button>'+children.map(([n],j)=>'<button class="'+(j===leaf?'active':'')+'" onclick="openGroup('+group+','+j+')">'+n+'</button>').join('')
  leaves.style.setProperty('--ink',pts[activeHub].color)
  side.innerHTML='<button class=expand onclick="side.classList.toggle(&quot;expanded&quot;);this.textContent=side.classList.contains(&quot;expanded&quot;)?this.dataset.less:this.dataset.more" data-more="'+tr('展开 ↑','Expand ↑')+'" data-less="'+tr('收起 ↓','Collapse ↓')+'">'+tr('展开 ↑','Expand ↑')+'</button><button class=close onclick="home()">关闭 ×</button><small>'+en.toUpperCase()+'</small><h2>'+name+'</h2>'+children.map(([n],j)=>'<button class="tab '+(leaf===j?'selected':'')+'" onclick="openGroup('+group+','+j+')">'+n+'</button>').join('')+'<hr>'+preview(group,leaf)
- side.querySelector('.close').textContent=tr('关闭 ×','Close ×');side.scrollTop=0;side.classList.remove("expanded")
+ side.querySelector('.close').textContent=tr('关闭 ×','Close ×');if(!keep){side.scrollTop=0;side.classList.remove('expanded')}
+ const expand=side.querySelector('.expand')
+ expand.textContent=side.classList.contains('expanded')?expand.dataset.less:expand.dataset.more
 }
 function render(keep=false){
  let [label,a]=groups[group][2][leaf],night=idx===2||idx===7

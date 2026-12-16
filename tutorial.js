@@ -227,12 +227,42 @@
     });
     for (const lang of ["zh", "en"]) {
       document.getElementById("lang-" + lang).addEventListener("click", function () {
-        if (lang === state.lang) return;
+        state.lang = lang;
         const url = new URL(location.href);
         url.searchParams.set("lang", lang);
+        history.replaceState(history.state, "", url);
         localStorage.setItem("hp_lang", lang);
-        location.replace(url);
+        loadArticle();
       });
+    }
+  }
+
+  const bodies = new Map();
+  let revision = 0;
+  async function loadArticle() {
+    const ticket = ++revision;
+    const item = state.manifest.tutorials.find(x => x.slug === state.slug);
+    if (!item) { renderArticle(); return; }
+    const suffix = state.lang === "en" && item.has_english_body ? ".en.md" : ".md";
+    const path = "tutorials/posts/" + encodeURIComponent(item.slug) + suffix;
+    if (!bodies.has(path)) {
+      bodies.set(path, fetch(path, {cache: "no-cache"}).then(response => {
+        if (!response.ok) throw Error("Could not load " + path);
+        return response.text();
+      }).catch(error => { bodies.delete(path); throw error; }));
+    }
+    const markdown = await bodies.get(path);
+    if (ticket !== revision) return;
+    const headings = [...document.querySelectorAll("#article-body h2, #article-body h3")];
+    const section = headings.findLast(h => h.getBoundingClientRect().top <= 90);
+    const top = section && section.getBoundingClientRect().top;
+    state.markdownRaw = markdown;
+    renderArticle();
+    if (section) {
+      const target = document.getElementById(section.id);
+      if (target) window.scrollBy({top: target.getBoundingClientRect().top - top, behavior: "instant"});
+    } else if (!headings.length && /^#sec-\d+$/.test(location.hash)) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
   }
 
@@ -243,17 +273,7 @@
     .then(function (r) { return r.json(); })
     .then(function (data) {
       state.manifest = data;
-      const item = data.tutorials.find(function (x) { return x.slug === state.slug; });
-      if (!item) {
-        renderArticle();
-        return;
-      }
-      return fetch("tutorials/posts/" + encodeURIComponent(item.slug) + (state.lang === "en" && item.has_english_body ? ".en" : "") + ".md?v=" + Date.now())
-        .then(function (r) { return r.text(); })
-        .then(function (md) {
-          state.markdownRaw = md;
-          renderArticle();
-        });
+      return loadArticle();
     })
     .catch(function (err) {
       console.error("Failed to load tutorial:", err);

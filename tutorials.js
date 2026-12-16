@@ -262,11 +262,17 @@
     });
     document.getElementById("lang-zh").addEventListener("click", function () {
       state.lang = "zh";
+      const url = new URL(location.href);
+      url.searchParams.set("lang", state.lang);
+      history.replaceState(history.state, "", url);
       localStorage.setItem("hp_lang", "zh");
       render();
     });
     document.getElementById("lang-en").addEventListener("click", function () {
       state.lang = "en";
+      const url = new URL(location.href);
+      url.searchParams.set("lang", state.lang);
+      history.replaceState(history.state, "", url);
       localStorage.setItem("hp_lang", "en");
       render();
     });
