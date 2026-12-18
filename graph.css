@@ -56,3 +56,7 @@ header{white-space:nowrap;gap:8px}header strong{white-space:nowrap}#intro{backgr
 #pins button:hover{background:none}
 #pins{position:fixed;inset:0;overflow:hidden}
 @media(max-width:760px),(max-height:550px){#pins button span{font-size:11px;padding:6px 8px}}
+#switcher #demos{color:#b12f4a;font-weight:600;border-right:1px solid #dce4ee}
+#switcher #demos:hover{text-decoration:underline}
+@media(max-width:420px){#switcher a,#switcher button{padding:8px 7px;font-size:11px}header strong{font-size:16px}}
+@media(max-width:760px){header:has(#back:not([hidden])) #demos{display:none}}
