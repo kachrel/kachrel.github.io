@@ -160,6 +160,7 @@ function preview(i,j){
  return localize(html)
 }
 function showPanel(keep=false){
+ if(group===3){education();return}
  let [name,en,children]=groups[group];if(!keep)chart=0
  leaves.innerHTML='<button class=root onclick="home()">'+name+' ×</button>'+children.map(([n],j)=>'<button class="'+(j===leaf?'active':'')+'" onclick="openGroup('+group+','+j+')">'+n+'</button>').join('')
  leaves.style.setProperty('--ink',pts[activeHub].color)
@@ -185,6 +186,8 @@ function route(){dirty=true;side.classList.remove('expanded')
 
  let [v,i,j,r]=location.hash.slice(1).split('/'),wasReading=!reader.hidden||u>0
  if(v==='classic'){location.replace(original.href);return}group=Object.hasOwn(groups,i)?Number(i):-1;leaf=group>=0&&groups[group][2][j]?Number(j):0
+ if(group!==3){atlas.hidden=true;document.body.classList.remove('edu');fromHub=null}
+ else {u=0;stage=0}
  let deep=group>=0&&r==='read'&&[1,2,4,7].includes(group)
  reader.hidden=true;document.body.classList.remove('reading','night')
  menu.hidden=deep;back.hidden=!deep
@@ -232,6 +235,10 @@ for(const [,id] of anchors){
 const byColor=[C,N,G].map(col=>[col,edges.filter(([i])=>pts[i].color===col),pts.filter(p=>p.color===col)])
 for(const e of ['resize','pointerdown','wheel','scroll','hashchange','click','keydown'])addEventListener(e,()=>dirty=true,{capture:true,passive:true})
 function frame(now){
+ if(group===3){
+  if(journey<1||dirty){dirty=false;mapFrame(now)}
+  last=now;requestAnimationFrame(frame);return
+ }
  const moving=stage||drag||Math.abs(yaw-tx)+Math.abs(pitch-ty)+Math.abs(zoom-tz)>.002||Math.abs(focus-(group>=0?1:0))>.003
  if(!moving&&!dirty&&(!playing||document.hidden||(!reader.hidden&&reader.scrollTop>h*.9)||now-renderedAt<12)){requestAnimationFrame(frame);return}
  dirty=false;renderedAt=now

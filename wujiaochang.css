@@ -1,0 +1,31 @@
+﻿#atlas{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0}
+#atlas button,#atlas a{pointer-events:auto}
+#atlas .credit{position:absolute;bottom:15px;left:3%;font:11px Arial;color:#52657e;background:#f7f9fce6;padding:5px 8px;border-radius:5px}
+#atlas a{padding:0}
+#atlas .heading{position:absolute;left:5%;top:14%;padding:12px;background:radial-gradient(ellipse,#f5f8fc 35%,transparent)}
+#atlas h1{font:italic 5vw Georgia;margin:8px 0;letter-spacing:-.06em}
+#atlas .heading small{color:#b12f4a;font-weight:bold}
+#atlas .tools{display:flex;gap:8px;position:absolute;left:4%;bottom:65px}
+#atlas .tools button{background:white;border:1px solid #d5e0eb;border-radius:30px;padding:10px 16px;font-size:13px}
+body.edu #side{height:fit-content;max-height:74dvh;top:50%;bottom:auto;transform:translateY(-50%);opacity:var(--reveal);box-shadow:0 12px 60px #172a4114}
+body.edu #leaves,body.edu footer{display:none}
+body.edu header{background:linear-gradient(#f5f8fc,transparent)}
+body.edu #side h2{font:bold 28px Georgia,SimSun}
+body.edu #side .degree{display:block;width:100%;border-left:2px solid #dfe6ef;text-align:left;padding:10px 20px;position:relative;margin-left:4px;white-space:normal}
+.degree b{display:block;margin:6px 0;font-size:16px;color:#16284c}
+.degree:before{content:'';height:10px;width:10px;background:#d1deea;position:absolute;left:-6px;border-radius:50%;top:18px}
+.degree.selected{border-color:#c23652;color:#16284c;background:#fdf4f6}
+.degree.selected:before{background:#c23652}
+#campus,#roundabout{position:absolute;transform:translate(-50%,-100%);border-radius:9px;padding:7px 12px;font-weight:bold;white-space:nowrap;color:white;background:#16284c;font-size:15px;box-shadow:0 6px 18px #16284c18}
+#campus{background:#b82e49}
+#atlas .tools button:hover{border-color:#c23652}
+@media(max-width:760px) and (orientation:portrait){
+body.edu #side{top:56%;bottom:0;transform:none;height:auto;max-height:none;z-index:4;padding:15px 6%}
+body.edu #side h2{font-size:20px;margin:7px 0}body.edu #side p{font-size:12px;margin:6px 0}
+body.edu #side .degree{padding:6px 14px;font-size:12px}.degree b{font-size:14px;margin:3px 0}
+#atlas .heading{top:7%;left:2%}#atlas h1{font-size:30px;margin:3px 0}#atlas .tools{top:9%;bottom:auto;right:4%;left:auto}
+#atlas .tools button{font-size:11px;padding:7px 9px}#atlas .credit{bottom:44.5%;font-size:9px}#campus,#roundabout{font-size:12px;padding:6px 8px}
+}
+@media(max-height:540px){#atlas .heading{top:10%}#atlas h1{font-size:24px}body.edu #side{max-height:78dvh}#atlas .tools{bottom:32px}#atlas .credit{bottom:3px}}
+
+body.edu #side{pointer-events:auto}body.edu #side .degree{width:calc(100% - 4px)}
