@@ -1,0 +1,16 @@
+﻿{
+  "categories": [
+    {"id":"physics-materials","title":"高分子物理","title_en":"Polymer Physics"}
+  ],
+  "demos": [
+    {
+      "title": "BCP-GraphRPA",
+      "topic": "physics-materials",
+      "url": "https://app.yxliu.group/BCP-GraphRPA/",
+      "summary": "选择嵌段共聚物的链结构，查看模型预测的失稳极限和临界波数 k*，比较不同拓扑结构的影响。",
+      "summary_en": "Explore how block copolymer architecture affects the predicted spinodal limit and critical wavenumber k*.",
+      "tags": ["图神经网络", "嵌段共聚物", "随机相近似", "graph neural networks", "topology"],
+      "sources": ["GNN", "RPA", "Spinodal", "k*"]
+    }
+  ]
+}

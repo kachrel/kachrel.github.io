@@ -11,7 +11,7 @@
         { label: "量化实践", href: "index.html?lang=zh#quant" },
         { label: "项目与荣誉", href: "index.html?lang=zh#projects" },
         { label: "研究教程", href: "tutorials.html?lang=zh", active: true },
-        { label: "交互演示", href: "https://app.yxliu.group/BCP-GraphRPA/" },
+        { label: "交互演示", href: "demos.html?lang=zh" },
         { label: "简历 CV ↗", href: "cv.html?lang=zh" }
       ],
       kicker: "RESEARCH TUTORIALS & NOTES",
@@ -35,7 +35,7 @@
         { label: "Quantitative ML", href: "index.html?lang=en#quant" },
         { label: "Projects & Honors", href: "index.html?lang=en#projects" },
         { label: "Tutorials", href: "tutorials.html?lang=en", active: true },
-        { label: "Demos", href: "https://app.yxliu.group/BCP-GraphRPA/" },
+        { label: "Demos", href: "demos.html?lang=en" },
         { label: "Full CV ↗", href: "cv.html?lang=en" }
       ],
       kicker: "RESEARCH TUTORIALS & NOTES",
@@ -51,6 +51,23 @@
       footerLeft: "© 2026 Xiyue Zhang (张曦月) · Fudan University"
     }
   };
+
+  const isDemos = document.body.dataset.directory === "demos";
+  if (isDemos) {
+    Object.assign(I18N.zh, {
+      pageTitle: "交互演示 — 张曦月 Xiyue Zhang", kicker: "INTERACTIVE RESEARCH",
+      h1: "交互演示", subtitle: "调整模型输入，观察研究结果如何变化。",
+      searchPlaceholder: "搜索演示名称、模型或关键词…", emptyMsg: "没有匹配的演示。", countUnit: "个演示"
+    });
+    Object.assign(I18N.en, {
+      pageTitle: "Demos — Xiyue Zhang", kicker: "INTERACTIVE RESEARCH",
+      h1: "Demos", subtitle: "Change model inputs and explore how the predictions respond.",
+      searchPlaceholder: "Search demos, models, or keywords…", emptyMsg: "No matching demos found.", countUnit: "demos"
+    });
+    for (const t of Object.values(I18N)) {
+      for (const n of t.nav) n.active = n.href.startsWith("demos.html");
+    }
+  }
 
   const TOPIC_ICONS = {
     all: '<svg class="topic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
@@ -127,6 +144,8 @@
   function render() {
     const t = I18N[state.lang];
     document.title = t.pageTitle;
+    document.querySelector(".nav-brand").href = "index.html?lang=" + state.lang;
+    document.getElementById("directory-search").setAttribute("aria-label", t.searchPlaceholder);
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.getElementById("lang-zh").classList.toggle("active", state.lang === "zh");
     document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
@@ -146,7 +165,7 @@
     backBtn.href = "index.html?lang=" + state.lang;
 
     // Featured Tutorials
-    const featured = state.manifest.tutorials.filter(function (x) { return x.featured; }).slice(0, 3);
+    const featured = isDemos ? [] : state.manifest.tutorials.filter(function (x) { return x.featured; }).slice(0, 3);
     const featSec = document.getElementById("featured-sec");
     if (featured.length > 0) {
       featSec.hidden = false;
@@ -220,7 +239,7 @@
     const t = I18N[state.lang];
     const filtered = getFilteredTutorials();
     document.getElementById("results-title").textContent = topicName(state.topic);
-    document.getElementById("results-count").textContent = filtered.length + " " + t.countUnit;
+    document.getElementById("results-count").textContent = filtered.length + " " + (isDemos && state.lang === "en" && filtered.length === 1 ? "demo" : t.countUnit);
 
     const emptyEl = document.getElementById("directory-empty");
     const listEl = document.getElementById("explore-list");
@@ -234,16 +253,20 @@
       const title = state.lang === "en" ? (item.title_en || item.title) : item.title;
       const summary = state.lang === "en" ? (item.summary_en || item.summary) : item.summary;
       const href = "tutorial.html?slug=" + encodeURIComponent(item.slug) + "&lang=" + state.lang;
+      const cardLink = isDemos
+        ? 'href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer"'
+        : 'href="' + href + '"';
       const sourcesHtml = (item.sources || []).map(function (s) {
         return '<span class="tut-source-chip">' + esc(s) + "</span>";
       }).join("");
       return (
         '<article class="tutorial-card" data-topic="' + esc(item.topic) + '">' +
-          '<a class="tutorial-card-main" href="' + href + '">' +
+          '<a class="tutorial-card-main" ' + cardLink + '>' +
             '<div class="tutorial-card-top">' +
               '<span class="topic-pill" data-topic="' + esc(item.topic) + '">' + esc(topicName(item.topic)) + "</span>" +
               (item.code ? '<span class="tut-code-badge">' + esc(item.code) + "</span>" : "") +
-              '<span class="tut-date">' + esc(item.updated_at || item.date || "") + "</span>" +
+              (isDemos ? '<span class="tut-date">' + (state.lang === "en" ? "Open demo ↗" : "打开演示 ↗") + "</span>"
+                       : '<span class="tut-date">' + esc(item.updated_at || item.date || "") + "</span>") +
             "</div>" +
             "<h3>" + esc(title) + "</h3>" +
             '<p class="tutorial-card-desc">' + esc(summary) + "</p>" +
@@ -289,14 +312,17 @@
   initPrefs();
   bindEvents();
 
-  fetch("tutorials/manifest.json?v=" + Date.now())
+  fetch(isDemos ? "demos.json" : "tutorials/manifest.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      state.manifest = data;
+      state.manifest = isDemos ? {
+        categories: data.categories,
+        tutorials: data.demos.filter(item => /^https:\/\//.test(item.url))
+      } : data;
       render();
     })
     .catch(function (err) {
-      console.error("Failed to load tutorials manifest:", err);
+      console.error("Failed to load directory:", err);
       render();
     });
 })();

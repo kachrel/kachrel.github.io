@@ -436,7 +436,7 @@
       return '<a href="' + n.href + '">' + n.label + "</a>";
     }).join("") +
       '<a href="tutorials.html?lang=' + state.lang + '">' + t.tutorialsNavLabel + "</a>" +
-      '<a href="https://app.yxliu.group/BCP-GraphRPA/">' + t.demoNavLabel + "</a>" +
+      '<a href="demos.html?lang=' + state.lang + '">' + t.demoNavLabel + "</a>" +
       '<a href="cv.html?lang=' + state.lang + '">' + t.cvNavLabel + "</a>";
 
     // Hero

@@ -82,6 +82,7 @@ function labels(){
  document.documentElement.lang=lang;document.title=D.pageTitle
  language.textContent=tr('EN','中文')
  original.textContent=tr('经典主页 ↗','Classic ↗')
+ document.getElementById('demos').href='demos.html?lang='+lang
  original.href='classic.html?lang='+lang
  back.textContent=tr('← 返回','← Back')
  Array.from(menu.children).forEach((b,i)=>b.textContent=tr(['研究','量化','项目','教程'][i],['Research','Quant','Projects','Tutorials'][i]))
