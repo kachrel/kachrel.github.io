@@ -436,7 +436,7 @@
       return '<a href="' + n.href + '">' + n.label + "</a>";
     }).join("") +
       '<a href="tutorials.html?lang=' + state.lang + '">' + t.tutorialsNavLabel + "</a>" +
-      '<a href="demos.html?lang=' + state.lang + '">' + t.demoNavLabel + "</a>" +
+      '<a href="https://app.yxliu.group/BCP-GraphRPA/">' + t.demoNavLabel + "</a>" +
       '<a href="cv.html?lang=' + state.lang + '">' + t.cvNavLabel + "</a>";
 
     // Hero
@@ -494,7 +494,7 @@
         '<p class="pub-summary">' + sp.summary + "</p>" +
         '<div class="inline-actions">' +
           '<a class="text-action" href="' + ARXIV_URL + '" target="_blank" rel="noopener noreferrer">' + t.research.btnArxiv + "</a>" +
-          '<a class="text-action" href="demos.html?lang=' + state.lang + '" style="color:var(--crimson); border-bottom-color:var(--crimson-bd);">' + t.research.btnDemo + "</a>" +
+          '<a class="text-action" href="https://app.yxliu.group/BCP-GraphRPA/" style="color:var(--crimson); border-bottom-color:var(--crimson-bd);">' + t.research.btnDemo + "</a>" +
           '<button type="button" class="text-action" data-toggle="pub-abs">' + t.research.btnAbstract + "</button>" +
           '<button type="button" class="text-action" data-toggle="pub-bib">' + t.research.btnBibtex + "</button>" +
           '<button type="button" class="text-action" id="copy-bib-btn">' + t.research.btnCopyBib + "</button>" +

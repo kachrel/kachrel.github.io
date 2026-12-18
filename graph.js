@@ -6,7 +6,8 @@ let english=locale==='en'
 let D=english?EN:ZH,R=D.research.spotlight,T=D.research.thesis,Q=D.quant.strategies,P=D.projects.items
 const N='#16284c',C='#c23652',G='#1d8f82'
 function link(url,label){return '<a target="_blank" href="'+url+'">'+label+'</a>　'}
-function entry(a){return '<h3>'+a.title+'</h3><p>'+(a.venue||a.sub||a.date||'')+'　'+(a.status||a.badge||'')+'</p><p>'+(a.summary||a.desc||'')+'</p>'+(a===R?link('https://arxiv.org/abs/2610.20374','arXiv ↗')+('<button class="inline" onclick="go(2)">GNN 演示 →</button>')+'<details><summary>论文摘要</summary><p>'+a.abstract+'</p></details>':'')+(a.link?link(a.link.url,a.link.label):'')+(a.figures||[]).map(f=>'<img src="'+f.src+'" alt="'+f.alt+'"><p>'+f.cap+'</p>').join('')}
+const graphRpaLink=()=>link('https://app.yxliu.group/BCP-GraphRPA/','BCP-GraphRPA ↗')
+function entry(a){return '<h3>'+a.title+'</h3><p>'+(a.venue||a.sub||a.date||'')+'　'+(a.status||a.badge||'')+'</p><p>'+(a.summary||a.desc||'')+'</p>'+(a===R?link('https://arxiv.org/abs/2610.20374','arXiv ↗')+graphRpaLink()+'<details><summary>论文摘要</summary><p>'+a.abstract+'</p></details>':'')+(a.link?link(a.link.url,a.link.label):'')+(a.figures||[]).map(f=>'<img src="'+f.src+'" alt="'+f.alt+'"><p>'+f.cap+'</p>').join('')}
 
 const c=document.querySelector('canvas'),g=c.getContext('2d'),{sin,cos,PI,hypot}=Math
 let seed=54,rand=()=> (seed=seed*16807%2147483647)/2147483647,pts=[],edges=[],anchors=[],m=0
@@ -154,7 +155,7 @@ function preview(i,j){
  if(i===0)html+=contact.outerHTML.replace('id="contact"','class="row"')
  if(a.url)html+=link(a.url,'官方报道 ↗')
  if(a.link)html+=link(a.link.url,a.link.label)
- if(a===R)html+=link('https://arxiv.org/abs/2610.20374','arXiv ↗')
+ if(a===R)html+=link('https://arxiv.org/abs/2610.20374','arXiv ↗')+graphRpaLink()
  if(a.readerUrl)html+='<a class="paper" href="'+a.readerUrl+'">'+tr('进入教程','Open tutorial')+' →</a>'
  else if([1,2,4,7].includes(i))html+='<button class="paper" onclick="dive('+i+','+j+')">'+(i===2?'进入教程':'查看详情')+' →</button>'
  return localize(html)

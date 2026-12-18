@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   "use strict";
 
   const I18N = {
@@ -10,7 +10,7 @@
         { label: "量化实践", href: "index.html?lang=zh#quant" },
         { label: "项目与荣誉", href: "index.html?lang=zh#projects" },
         { label: "研究教程", href: "tutorials.html?lang=zh", active: true },
-        { label: "交互演示", href: "demos.html?lang=zh" },
+        { label: "交互演示", href: "https://app.yxliu.group/BCP-GraphRPA/" },
         { label: "简历 CV ↗", href: "cv.html?lang=zh" }
       ],
       tutorialsHome: "研究教程",
@@ -29,7 +29,7 @@
         { label: "Quantitative ML", href: "index.html?lang=en#quant" },
         { label: "Projects & Honors", href: "index.html?lang=en#projects" },
         { label: "Tutorials", href: "tutorials.html?lang=en", active: true },
-        { label: "Demos", href: "demos.html?lang=en" },
+        { label: "Demos", href: "https://app.yxliu.group/BCP-GraphRPA/" },
         { label: "Full CV ↗", href: "cv.html?lang=en" }
       ],
       tutorialsHome: "Tutorials",
