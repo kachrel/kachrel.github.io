@@ -235,7 +235,7 @@ for(const [,id] of anchors){
 const byColor=[C,N,G].map(col=>[col,edges.filter(([i])=>pts[i].color===col),pts.filter(p=>p.color===col)])
 for(const e of ['resize','pointerdown','wheel','scroll','hashchange','click','keydown'])addEventListener(e,()=>dirty=true,{capture:true,passive:true})
 function frame(now){
- if(group===3){
+ if(group===3&&Number.isFinite(pts[activeHub].X)){
   if(journey<1||dirty){dirty=false;mapFrame(now)}
   last=now;requestAnimationFrame(frame);return
  }

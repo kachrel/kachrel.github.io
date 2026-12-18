@@ -17,32 +17,31 @@ const arms=[
  ['翔殷路','Xiangyin Rd',[798,-265],[94,-33],[828,-283],[1570,-533]],
  ['黄兴路','Huangxing Rd',[342,900],[38,96],[405,1045],[630,1670]],
  ['四平路','Siping Rd',[-426,951],[-43,94],[-327,726],[-773,1713]]]
-// Keep junctions shared by several road segments, not arbitrary bends in the geometry.
-const junctions = new Map()
-for(const line of streets.minor){
- for(const point of [line[0],line[line.length-1]]){
-  const key=point.join(',')
-  if(!junctions.has(key))junctions.set(key,{point,degree:0})
-  junctions.get(key).degree++
- }
+let shortTransition=false
+function replayMap(manual=true){
+ journey=0;travelAt=null;dirty=true;fromHub=null
+ shortTransition=reduced&&!manual
+ atlas.style.opacity=0
+ document.body.style.setProperty('--reveal',0)
 }
-const urbanNodes=[...junctions.values()].filter(n=>n.degree>=3).sort((a,b)=>b.degree-a.degree)
-function replayMap(){journey=0;travelAt=performance.now();dirty=true;fromHub=null}
 function education(){
  let fresh=atlas.hidden;side.scrollTop=0
  document.body.classList.add('edu')
  atlas.hidden=false
- atlas.innerHTML='<div class=heading><small>SHANGHAI　 /　 YANGPU</small><h1>Wujiaochang.</h1><div style="font-size:clamp(9px,1vw,13px);color:#47617c">'+tr('● 传播示意节点　• 街道路口','● Signal nodes　• Junctions')+'</div></div><button id=campus onclick="openGroup(3,0)">'+tr('复旦大学','Fudan University')+'</button><button id=roundabout onclick="replayMap()">'+tr('五角场','Wujiaochang')+'</button><div class=tools><button onclick="replayMap()">↻ '+tr('重播','Replay')+'</button><button onclick="home()">← '+tr('返回','Back')+'</button></div><div class=credit>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> · <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · OpenMapTiles</div>'
+ atlas.innerHTML='<div class=heading><small>SHANGHAI　 /　 YANGPU</small><h1>Wujiaochang.</h1></div><button id=campus onclick="openGroup(3,0)">'+tr('复旦大学','Fudan University')+'</button><button id=roundabout onclick="replayMap()">'+tr('五角场','Wujiaochang')+'</button><div class=tools><button onclick="replayMap()">↻ '+tr('重播','Replay')+'</button><button onclick="home()">← '+tr('返回','Back')+'</button></div><div class=credit>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> · <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · OpenMapTiles</div>'
  side.innerHTML='<button class=close onclick="home()">×</button><small>EDUCATION　 /　 2021 — 2028</small><h2>'+tr('复旦大学 · 邯郸校区','Fudan University')+'</h2><p>'+tr('从五角场沿邯郸路向西，就是复旦大学。我在复旦读完本科，随后继续攻读硕士。','West of Wujiaochang, along Handan Road, is Fudan University, where I studied as an undergraduate and now pursue my master’s degree.')+'</p>'+[1,0].map(j=>'<button class="degree '+(j===leaf?'selected':'')+'" onclick="openGroup(3,'+j+')"><small>'+D.education.items[j].date+'</small><b>'+[tr('理学硕士 · 高分子凝聚态物理','M.S. · Polymer Condensed Matter Physics'),tr('工学学士 · 高分子材料与工程','B.Eng. · Polymer Materials and Engineering')][j]+'</b>'+(j===leaf?D.education.items[j].title.split(/[（(]/).slice(1).join('(').replace(/[）)]$/,''):'')+'</button>').join('')
- if(fresh){atlas.style.opacity=0;document.body.style.setProperty('--reveal',0);replayMap()}
+ if(fresh)replayMap(false)
  dirty=true
 }
 function mapFrame(now){
  if(!fromHub){
   fromHub=pts.map(p=>[p.X||w/2,p.Y||h/2]);[originX,originY]=fromHub[activeHub]
  }
- let v=journey=reduced?1:Math.min(1,Math.max(0,(now-travelAt)/2920))
- let slide=smooth(v/.38),land=smooth((v-.22)/.39),reveal=smooth((v-.64)/.34),spread=smooth((v-.35)/.5)
+ if(travelAt===null)travelAt=now
+ const elapsed=Math.max(0,Math.min(64,now-travelAt))
+ travelAt=now
+ const v=journey=Math.min(1,journey+elapsed/(shortTransition?620:3200))
+ let slide=shortTransition?1:smooth((v-.06)/.42),land=smooth((v-.35)/.37),reveal=smooth((v-.64)/.34),spread=shortTransition?1:smooth((v-.42)/.46)
  let width=mobile?w:w*.66,cy=mobile?h*.338:h*.52,cx=width*(.51+.202*spread),s=Math.min(width/4670,h/(mobile?8250:3260))*(1.64-.64*spread)
  let X=originX+(cx-originX)*slide,Y=originY+(cy-originY)*slide
  g.clearRect(0,0,w,h)
@@ -57,9 +56,9 @@ function mapFrame(now){
   fade.addColorStop(0,'#f5f8fc00');fade.addColorStop(1,'#f5f8fc')
   g.fillStyle=fade;g.globalAlpha=land;g.fillRect(w*.655,0,w*.345,h)
  }
- if(v<.77){
+ if(!shortTransition&&v<.76){
   const dots=[]
-  const morph=smooth(v/.61)
+  const morph=smooth((v-.07)/.6)
   for(let i=0;i<pts.length;i++){
    let a=fromHub[i],q=intersections[i*23%intersections.length],p={};dots.push(p)
    p.X=X+(a[0]-originX)*(1-morph)*(1+sin(morph*PI)) + q[0]*s*morph
@@ -70,55 +69,27 @@ function mapFrame(now){
   g.globalAlpha=.8*(1-smooth((v-.46)/.31))
   for(let i=0;i<dots.length;i++){let p=dots[i];p.r=pts[i].r;g.fillStyle=pts[i].color;g.beginPath();g.arc(p.X,p.Y,Math.max(.8,p.r*.88),0,7);g.fill()}
  }
- const rays=smooth((v-.22)/.43)
- const branchOpacity=smooth((v-.42)/.36)
- function mark(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,PI*2);g.fill()}
- function vertex(x,y,r,col){
-  mark(x,y,r*1.85,col+'23')
-  mark(x,y,r+1.6,'white')
-  mark(x,y,r,col)
- }
+ const rays=shortTransition?1:smooth((v-.21)/.46)
  g.lineCap='round';g.lineJoin='round'
- // Local streets form a secondary graph behind the five arterial roads.
- g.globalAlpha=.51*branchOpacity
- g.save();g.translate(X,Y);g.scale(s,s)
- g.strokeStyle='#6687a3';g.lineWidth=(mobile?1.05:1.5)/s;g.stroke(paths.minor)
- g.restore()
- g.globalAlpha=branchOpacity*.83
- const placed=[]
- for(const {point:[a,b],degree} of urbanNodes){
-  const x=X+s*a,y=Y+s*b
-  if(x<0||x>w||y<0||y>h||hypot(a,b)<230)continue
-  if(placed.some(([u,v])=>hypot(x-u,y-v)<(mobile?13:19)))continue
-  placed.push([x,y])
-  vertex(x,y,(mobile?1.7:2.6)+(degree>3?.6:0),'#486989')
- }
- const radius=Math.max(mobile?11:17,105*s*slide)
+ function mark(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,PI*2);g.fill()}
+ const radius=6+(Math.max(mobile?11:17,105*s)-6)*slide
  const labels=[]
  for(const [j,[zh,en,label,...road]] of arms.entries()){
   const ink=j===0?C:j%2?N:G
   const coords=[[X,Y],...road.map(([a,b])=>[X+s*a,Y+s*b])]
-  const last=coords.at(-1),len=hypot(last[0]-X,last[1]-Y)
-  const distance=rays*(j===0?len:Math.min(len,width*.272))
-  const stop=mobile?4.2:6.2
-  const stations=[]
-  g.globalAlpha=rays
+  const start=fromHub[pts[activeHub].neighbors[j]]
+  const unfold=shortTransition?1:smooth((v-.08)/.52)
+  const extent=shortTransition?1:.26+.74*rays
+  g.globalAlpha=shortTransition?land:smooth(v/.13)
   g.beginPath();g.moveTo(X,Y)
-  let total=0
   for(let k=1;k<coords.length;k++){
-   const [x,y]=coords[k-1],[x2,y2]=coords[k],d=hypot(x2-x,y2-y)
-   const at=offset=>[x+(x2-x)*offset/d,y+(y2-y)*offset/d]
-   for(let m=1;m<=(j===0?5:3);m++){
-    const pos=(j===0?len:Math.min(len,width*.272))*m/(j===0?5:3)
-    if(pos>total&&pos<=total+d+.01&&pos<=distance+.01)stations.push(at(pos-total))
-   }
-   g.lineTo(...at(Math.min(distance-total,d)))
-   total+=d
-   if(total>=distance)break
+   const f=k/(coords.length-1)
+   const dx=(start[0]-originX)*f,dy=(start[1]-originY)*f
+   g.lineTo(X+dx*(1-unfold)+(coords[k][0]-X)*extent*unfold,
+            Y+dy*(1-unfold)+(coords[k][1]-Y)*extent*unfold)
   }
-  g.strokeStyle='white';g.lineWidth=mobile?6:9;g.stroke()
-  g.strokeStyle=ink;g.lineWidth=mobile?2.9:4.2;g.stroke()
-  for(const [x,y] of stations)vertex(x,y,stop,ink)
+  g.strokeStyle='white';g.lineWidth=mobile?5:7;g.stroke()
+  g.strokeStyle=ink;g.lineWidth=mobile?2.6:3.8;g.stroke()
   labels.push([tr(zh,en),label,ink,j])
  }
  g.globalAlpha=1
@@ -135,14 +106,14 @@ function mapFrame(now){
   g.strokeText(name,0,offset);g.fillText(name,0,offset);g.restore()
  }
  let ax=X-2565*s,ay=Y+172*s
- let trail=smooth((v-.6)/.3)
+ let trail=shortTransition?1:smooth((v-.6)/.3)
  g.strokeStyle=C;g.lineWidth=mobile?2:3;g.beginPath();g.moveTo(X,Y)
  let line=[[0,0],...arms[0].slice(3)],f=trail*(line.length-1),endX=X,endY=Y
  for(let j=1;j<line.length&&f>j-1;j++){let k=Math.min(1,f-j+1),a=line[j-1],b=line[j];endX=X+(a[0]+(b[0]-a[0])*k)*s;endY=Y+(a[1]+(b[1]-a[1])*k)*s}
- if(trail>0&&trail<1){mark(endX,endY,7,'white');mark(endX,endY,4,C)}
+ if(trail>0&&trail<1){g.strokeStyle='#ffacb5';g.lineWidth=3;g.beginPath();g.moveTo(endX,endY);g.lineTo(endX+18,endY-6);g.stroke()}
  g.globalAlpha=reveal
  g.setLineDash([4,5]);g.strokeStyle=C;g.lineWidth=1.6;g.beginPath();g.moveTo(endX,endY);g.lineTo(ax,ay);g.stroke();g.setLineDash([])
- mark(ax,ay,19,'#c2365226');mark(ax,ay,9,'white');mark(ax,ay,6,C)
+ g.fillStyle=C;g.fillRect(ax-6,ay-4,12,3);g.fillRect(ax-4,ay-10,2,6);g.fillRect(ax+2,ay-10,2,6);g.beginPath();g.moveTo(ax-8,ay-10);g.lineTo(ax,ay-15);g.lineTo(ax+8,ay-10);g.fill()
  g.globalAlpha=1;g.lineCap='butt'
  atlas.style.opacity=smooth((v-.48)/.32);document.body.style.setProperty('--reveal',reveal)
  for(let [el,x,y] of [[campus,ax,ay-20],[roundabout,X,Y-radius-12]]){el.style.left=x+'px';el.style.top=y+'px'}
