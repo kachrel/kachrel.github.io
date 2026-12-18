@@ -17,12 +17,22 @@ const arms=[
  ['翔殷路','Xiangyin Rd',[798,-265],[94,-33],[828,-283],[1570,-533]],
  ['黄兴路','Huangxing Rd',[342,900],[38,96],[405,1045],[630,1670]],
  ['四平路','Siping Rd',[-426,951],[-43,94],[-327,726],[-773,1713]]]
+// Keep junctions shared by several road segments, not arbitrary bends in the geometry.
+const junctions = new Map()
+for(const line of streets.minor){
+ for(const point of [line[0],line[line.length-1]]){
+  const key=point.join(',')
+  if(!junctions.has(key))junctions.set(key,{point,degree:0})
+  junctions.get(key).degree++
+ }
+}
+const urbanNodes=[...junctions.values()].filter(n=>n.degree>=3).sort((a,b)=>b.degree-a.degree)
 function replayMap(){journey=0;travelAt=performance.now();dirty=true;fromHub=null}
 function education(){
  let fresh=atlas.hidden;side.scrollTop=0
  document.body.classList.add('edu')
  atlas.hidden=false
- atlas.innerHTML='<div class=heading><small>SHANGHAI　 /　 YANGPU</small><h1>Wujiaochang.</h1></div><button id=campus onclick="openGroup(3,0)">'+tr('复旦大学','Fudan University')+'</button><button id=roundabout onclick="replayMap()">'+tr('五角场','Wujiaochang')+'</button><div class=tools><button onclick="replayMap()">↻ '+tr('重播','Replay')+'</button><button onclick="home()">← '+tr('返回','Back')+'</button></div><div class=credit>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> · <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · OpenMapTiles</div>'
+ atlas.innerHTML='<div class=heading><small>SHANGHAI　 /　 YANGPU</small><h1>Wujiaochang.</h1><div style="font-size:clamp(9px,1vw,13px);color:#47617c">'+tr('● 传播示意节点　• 街道路口','● Signal nodes　• Junctions')+'</div></div><button id=campus onclick="openGroup(3,0)">'+tr('复旦大学','Fudan University')+'</button><button id=roundabout onclick="replayMap()">'+tr('五角场','Wujiaochang')+'</button><div class=tools><button onclick="replayMap()">↻ '+tr('重播','Replay')+'</button><button onclick="home()">← '+tr('返回','Back')+'</button></div><div class=credit>© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> · <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · OpenMapTiles</div>'
  side.innerHTML='<button class=close onclick="home()">×</button><small>EDUCATION　 /　 2021 — 2028</small><h2>'+tr('复旦大学 · 邯郸校区','Fudan University')+'</h2><p>'+tr('从五角场沿邯郸路向西，就是复旦大学。我在复旦读完本科，随后继续攻读硕士。','West of Wujiaochang, along Handan Road, is Fudan University, where I studied as an undergraduate and now pursue my master’s degree.')+'</p>'+[1,0].map(j=>'<button class="degree '+(j===leaf?'selected':'')+'" onclick="openGroup(3,'+j+')"><small>'+D.education.items[j].date+'</small><b>'+[tr('理学硕士 · 高分子凝聚态物理','M.S. · Polymer Condensed Matter Physics'),tr('工学学士 · 高分子材料与工程','B.Eng. · Polymer Materials and Engineering')][j]+'</b>'+(j===leaf?D.education.items[j].title.split(/[（(]/).slice(1).join('(').replace(/[）)]$/,''):'')+'</button>').join('')
  if(fresh){atlas.style.opacity=0;document.body.style.setProperty('--reveal',0);replayMap()}
  dirty=true
@@ -38,8 +48,8 @@ function mapFrame(now){
  g.clearRect(0,0,w,h)
  g.save();g.translate(X,Y);g.scale(s,s)
  if(land){
-  for(let [id,col] of [['green','#dcefe6'],['water','#bcdde9'],['blocks','#e0e7f0']]){g.globalAlpha=land*.9;g.fillStyle=col;g.fill(paths[id])}
-  for(let [id,col,r] of [['lanes','#c5d3df',.85],['minor','#a3b8cd',1.6],['major','#849eb9',2.2]]){g.globalAlpha=land*.72;g.strokeStyle=col;g.lineWidth=r/s;g.stroke(paths[id])}
+  for(let [id,col] of [['green','#dcefe6'],['water','#bcdde9'],['blocks','#e0e7f0']]){g.globalAlpha=land*.4;g.fillStyle=col;g.fill(paths[id])}
+  for(let [id,col,r] of [['lanes','#c5d3df',.85],['minor','#a3b8cd',1.6],['major','#849eb9',2.2]]){g.globalAlpha=land*.28;g.strokeStyle=col;g.lineWidth=r/s;g.stroke(paths[id])}
  }
  g.restore()
  if(!mobile){
@@ -60,27 +70,79 @@ function mapFrame(now){
   g.globalAlpha=.8*(1-smooth((v-.46)/.31))
   for(let i=0;i<dots.length;i++){let p=dots[i];p.r=pts[i].r;g.fillStyle=pts[i].color;g.beginPath();g.arc(p.X,p.Y,Math.max(.8,p.r*.88),0,7);g.fill()}
  }
- let rays=smooth((v-.24)/.37)
- g.lineCap='round';g.lineJoin='round'
- for(let [j,[zh,en,label,...road]] of arms.entries()){
-  g.globalAlpha=rays;g.lineWidth=mobile?2.3:3.3;g.strokeStyle=j===0?C:N;g.beginPath()
-  for(let [a,b] of road)g.lineTo(X+s*a*rays,Y+s*b*rays)
-  g.stroke()
-  g.save();g.translate(X+s*label[0],Y+s*label[1]);let angle=Math.atan2(label[1],label[0]);g.rotate(Math.abs(angle)>PI/2?angle+PI:angle)
-  g.globalAlpha=smooth((v-.56)/.23);g.font='600 '+(mobile?10:14)+'px Microsoft Yahei';g.textAlign='center';g.fillStyle=j===0?C:N;g.strokeStyle='#f5f8fc';g.lineWidth=5;let textY=mobile&&j===2?14:-7;g.strokeText(tr(zh,en),0,textY);g.fillText(tr(zh,en),0,textY);g.restore()
- }
+ const rays=smooth((v-.22)/.43)
+ const branchOpacity=smooth((v-.42)/.36)
  function mark(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,PI*2);g.fill()}
- g.globalAlpha=1;let radius=Math.max(8,102*s*slide)
- mark(X,Y,radius+3,'white');mark(X,Y,radius,N);mark(X,Y,radius*.74,'#f6f9fc');mark(X,Y,radius*.33,C)
+ function vertex(x,y,r,col){
+  mark(x,y,r*1.85,col+'23')
+  mark(x,y,r+1.6,'white')
+  mark(x,y,r,col)
+ }
+ g.lineCap='round';g.lineJoin='round'
+ // Local streets form a secondary graph behind the five arterial roads.
+ g.globalAlpha=.51*branchOpacity
+ g.save();g.translate(X,Y);g.scale(s,s)
+ g.strokeStyle='#6687a3';g.lineWidth=(mobile?1.05:1.5)/s;g.stroke(paths.minor)
+ g.restore()
+ g.globalAlpha=branchOpacity*.83
+ const placed=[]
+ for(const {point:[a,b],degree} of urbanNodes){
+  const x=X+s*a,y=Y+s*b
+  if(x<0||x>w||y<0||y>h||hypot(a,b)<230)continue
+  if(placed.some(([u,v])=>hypot(x-u,y-v)<(mobile?13:19)))continue
+  placed.push([x,y])
+  vertex(x,y,(mobile?1.7:2.6)+(degree>3?.6:0),'#486989')
+ }
+ const radius=Math.max(mobile?11:17,105*s*slide)
+ const labels=[]
+ for(const [j,[zh,en,label,...road]] of arms.entries()){
+  const ink=j===0?C:j%2?N:G
+  const coords=[[X,Y],...road.map(([a,b])=>[X+s*a,Y+s*b])]
+  const last=coords.at(-1),len=hypot(last[0]-X,last[1]-Y)
+  const distance=rays*(j===0?len:Math.min(len,width*.272))
+  const stop=mobile?4.2:6.2
+  const stations=[]
+  g.globalAlpha=rays
+  g.beginPath();g.moveTo(X,Y)
+  let total=0
+  for(let k=1;k<coords.length;k++){
+   const [x,y]=coords[k-1],[x2,y2]=coords[k],d=hypot(x2-x,y2-y)
+   const at=offset=>[x+(x2-x)*offset/d,y+(y2-y)*offset/d]
+   for(let m=1;m<=(j===0?5:3);m++){
+    const pos=(j===0?len:Math.min(len,width*.272))*m/(j===0?5:3)
+    if(pos>total&&pos<=total+d+.01&&pos<=distance+.01)stations.push(at(pos-total))
+   }
+   g.lineTo(...at(Math.min(distance-total,d)))
+   total+=d
+   if(total>=distance)break
+  }
+  g.strokeStyle='white';g.lineWidth=mobile?6:9;g.stroke()
+  g.strokeStyle=ink;g.lineWidth=mobile?2.9:4.2;g.stroke()
+  for(const [x,y] of stations)vertex(x,y,stop,ink)
+  labels.push([tr(zh,en),label,ink,j])
+ }
+ g.globalAlpha=1
+ mark(X,Y,radius+8,N+'19');mark(X,Y,radius+3,'white');mark(X,Y,radius,N)
+ mark(X,Y,radius*.7,'white');mark(X,Y,radius*.44,C)
+ for(const [name,[a,b],ink,j] of labels){
+  g.save();g.translate(X+s*a,Y+s*b)
+  const angle=Math.atan2(b,a)
+  g.rotate(Math.abs(angle)>PI/2?angle+PI:angle)
+  g.globalAlpha=smooth((v-.56)/.23)
+  g.font='bold '+(mobile?10:15)+'px Microsoft Yahei';g.textAlign='center'
+  g.fillStyle=ink;g.strokeStyle='#f5f8fc';g.lineWidth=5
+  const offset=mobile&&j===2?17:mobile?-10:-14
+  g.strokeText(name,0,offset);g.fillText(name,0,offset);g.restore()
+ }
  let ax=X-2565*s,ay=Y+172*s
- let trail=smooth((v-.51)/.38)
+ let trail=smooth((v-.6)/.3)
  g.strokeStyle=C;g.lineWidth=mobile?2:3;g.beginPath();g.moveTo(X,Y)
- let line=[[0,0],[-970,343],[-1660,606],[-2210,780],[-2580,890]],f=trail*(line.length-1),endX=X,endY=Y
- for(let j=1;j<line.length&&f>j-1;j++){let k=Math.min(1,f-j+1),a=line[j-1],b=line[j];endX=X+(a[0]+(b[0]-a[0])*k)*s;endY=Y+(a[1]+(b[1]-a[1])*k)*s;g.lineTo(endX,endY)}
- g.stroke();if(trail>0&&trail<1){mark(endX,endY,7,'white');mark(endX,endY,4,C)}
+ let line=[[0,0],...arms[0].slice(3)],f=trail*(line.length-1),endX=X,endY=Y
+ for(let j=1;j<line.length&&f>j-1;j++){let k=Math.min(1,f-j+1),a=line[j-1],b=line[j];endX=X+(a[0]+(b[0]-a[0])*k)*s;endY=Y+(a[1]+(b[1]-a[1])*k)*s}
+ if(trail>0&&trail<1){mark(endX,endY,7,'white');mark(endX,endY,4,C)}
  g.globalAlpha=reveal
  g.setLineDash([4,5]);g.strokeStyle=C;g.lineWidth=1.6;g.beginPath();g.moveTo(endX,endY);g.lineTo(ax,ay);g.stroke();g.setLineDash([])
- mark(ax,ay,16+3*sin(t*2),'#c2365226');mark(ax,ay,9,'white');mark(ax,ay,6,C)
+ mark(ax,ay,19,'#c2365226');mark(ax,ay,9,'white');mark(ax,ay,6,C)
  g.globalAlpha=1;g.lineCap='butt'
  atlas.style.opacity=smooth((v-.48)/.32);document.body.style.setProperty('--reveal',reveal)
  for(let [el,x,y] of [[campus,ax,ay-20],[roundabout,X,Y-radius-12]]){el.style.left=x+'px';el.style.top=y+'px'}
