@@ -152,7 +152,7 @@ function preview(i,j){
  let html='<small>'+meta+'</small><h3>'+a.title+'</h3>'
  if(a===R)html+="<p>"+a.authorsHtml+"</p>";if(a.figures)html+=figure(i,j,chart)
  html+='<p>'+(a.desc||a.summary||'')+'</p>'
- if(i===4)html+='<small>'+D.quant.disclaimer+'</small><br>'
+ if(i===4)html+='<small>'+ (a.disclaimer||D.quant.disclaimer) +'</small><br>'
  if(i===0)html+=contact.outerHTML.replace('id="contact"','class="row"')
  if(a.url)html+=link(a.url,'官方报道 ↗')
  if(a.link)html+=link(a.link.url,a.link.label)
@@ -177,7 +177,7 @@ function render(keep=false){
  cover.innerHTML='<small>'+groups[group][1].toUpperCase()+'　 /　 XIYUE ZHANG</small><h1>'+label+'<b>.</b></h1><p>'+groups[group][0]+'</p><button class=cta onclick="readMore()">向下阅读　↓</button>'
  if(!keep)layer=0
  let html=group===2?(leaf===0?'<h3>'+a.title+'</h3>'+diagram():(english?lessonEN:tutorialBody)):entry(a)
- if(group===4)html+='<p>'+D.quant.disclaimer+'</p>'
+ if(group===4)html+='<p>'+ (a.disclaimer||D.quant.disclaimer) +'</p>'
  content.innerHTML=html+'<div class=row><button onclick="exitRead()">← 返回'+groups[group][0]+'</button><button onclick="home()">星云主页 ↗</button></div>'
  cover.querySelector('button').textContent=tr('向下阅读 ↓','Read more ↓');if(english)content.innerHTML=localize(content.innerHTML);if(group===2&&!leaf)paintLayer();reader.hidden=false;if(!keep)reader.scrollTop=0
  if(!keep&&!reduced)reader.animate([{opacity:0},{opacity:1}],{duration:320})

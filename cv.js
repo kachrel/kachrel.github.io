@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   "use strict";
 
   const EMAIL = "25210440034@m.fudan.edu.cn";
@@ -72,11 +72,11 @@
         {
           org: "Lianghan Technology",
           role: "Quantitative Research Intern, Shanghai",
-          date: "2026.05 – 2026.08",
+          date: "Nov 2026 – Present",
           bullets: [
-            "Evaluated <strong>6 signals × 5 risk layers (90 configs)</strong> across broad-index and 64 pure sector ETF universes; selected a <strong>16-feature causal GRU with IC-MSE loss</strong>, Top-5/8 rank buffer, 10% drawdown/MA20 brake, and 5-phase parallel execution achieving <strong>+30.52% ann.</strong> during 2025.01–2026.10 locked blind test (<strong>+19.91% Alpha, IR +2.08, Sharpe +1.27</strong>, MaxDD 18.96%, beating benchmark in 15/22 months);",
-            "Stress-tested strategy robustness via <strong>36-parameter plateau</strong> (+25.1%–+32.8% ann.), <strong>20bp one-way slippage</strong> (+12.50% ann.), <strong>Top-20 trade exclusion</strong> (+15.78% ann.), and permanent Top-5 ETF removal (+12.56% ann.), ruling out outlier-trade dependence;",
-            "Extended the framework to a <strong>1,540-ETF survivor-free full-market universe</strong> with causal index-tracking deduplication (463-ETF dedup pool + Top-10/20 rank buffer), cutting MaxDD to <strong>11.44%</strong> with <strong>+25.46% ann.</strong> and <strong>Calmar 2.23</strong>."
+            "Built a <strong>temporal graph neural network</strong> using five days of price and volume data and directed industry links. Trained on CSI 800 and CSI 1000 constituents, then ranked CSI 800 stocks at 14:55 and scaled new orders using prior-day signals.",
+            "Ranked <strong>591 historical sector and thematic ETFs</strong> with a shared GRU. Filtered correlated funds, staggered trades across five sleeves and used Bayesian online change-point detection to pause entries when sector leadership became unstable.",
+            "<strong>Historical backtests</strong> over 441 trading days yielded annualized net returns of <strong>43.46%</strong> for CSI 800 stock selection and <strong>30.80%</strong> for ETF rotation, with maximum drawdowns of <strong>9.51%</strong> and <strong>10.53%</strong>, respectively. The same period was used to compare rules."
           ]
         }
       ],
@@ -206,11 +206,11 @@
         {
           org: "量函科技有限公司",
           role: "量化研究实习生，上海",
-          date: "2026.05 – 2026.08",
+          date: "2026.11 – 至今",
           bullets: [
-            "<strong>行业 ETF 轮动与机构级归因：</strong>完成 <strong>6 信号底座 × 5 风控层（90 组）</strong>控制变量对照，锁定 64 只纯净行业 ETF 的 <strong>16 维因果量价 GRU（IC-MSE 联合损失）</strong>+ Top-5/8 排名缓冲带 + 10% 回撤/MA20 动态刹车与五相位并行方案，双边 0.08% 佣金下 2025.01–2026.10 锁定盲测年化 <strong>+30.52%</strong>（相对等权基准 <strong>Alpha +19.91%、IR +2.08、Sharpe +1.27</strong>、回撤 18.96%，22 个月中 15 个月跑赢）；",
-            "<strong>极端压力测试与收益归因审计：</strong>完成 <strong>36 组双参高原检验</strong>（五相位年化全落 +25.1%–+32.8%）、<strong>单边 20bp 滑点压测</strong>（仍达 +12.50%/年）及<strong>最赚钱交易消融</strong>（事前禁买 Top-20 笔顺延替补仍达 +15.78%/年、永久剔除 Top-5 只 ETF 仍有 +12.56%/年），排除单笔暴击依赖；",
-            "<strong>全市场扩池与跟踪指数因果去重：</strong>在全市场 <strong>1,540 只零幸存者偏差 ETF</strong> 上验证跟踪指数因果去重，463 只股票去重池 + Top-10/20 缓冲将回撤压至 <strong>11.44%</strong>，实现盲测年化 <strong>+25.46%、卡玛比率 2.23</strong>。"
+            "<strong>中证 800 尾盘选股</strong>：在中证 800 与中证 1000 成分股上联合训练时序图神经网络，融合近五日量价特征与行业有向图，14:55 在中证 800 内排序，依据前一日的评分差和补涨信号调整新单预算。",
+            "<strong>行业 ETF 五日轮动</strong>：以 591 只行业与主题 ETF 为历史候选池，用共享 GRU 评分，按残差相关性去重，分五组错峰轮动。利用贝叶斯在线变点检测跟踪行业动量排名，排名不稳时暂停新开仓。",
+            "<strong>历史回测</strong>：在用于规则比较的 441 个交易日内，尾盘选股和 ETF 轮动的扣费年化收益分别为 <strong>43.46%</strong>、<strong>30.80%</strong>，最大回撤分别为 <strong>9.51%</strong>、<strong>10.53%</strong>。"
           ]
         }
       ],
