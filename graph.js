@@ -146,9 +146,11 @@ function figure(i,j,n){chart=n;
  let a=groups[i][2][j][1],f=a.figures[n]
  return '<div class="fig">'+(a.figures.length>1?a.figures.map((b,k)=>'<button class="tab '+(k===n?'selected':'')+'" onclick="this.closest(\'.fig\').outerHTML=figure('+[i,j,k]+')">'+b.tab+'</button>').join(''):'')+'<img src="'+f.src+'" alt="'+f.alt+'"><small>'+f.cap+'</small></div>'
 }
+let studyId=''
 function preview(i,j){
  let [name,a]=groups[i][2][j]
  let meta=[a.venue||a.sub||a.date||a.tag||a.code,a.status||a.badge].filter(Boolean).join(' · ')
+ if(a.studies)return '<small>'+meta+'</small>'+window.strategyCards(a,english?'en':'zh')
  let html='<small>'+meta+'</small><h3>'+a.title+'</h3>'
  if(a===R)html+="<p>"+a.authorsHtml+"</p>";if(a.figures)html+=figure(i,j,chart)
  html+='<p>'+(a.desc||a.summary||'')+'</p>'
@@ -173,6 +175,11 @@ function showPanel(keep=false){
 }
 function render(keep=false){
  let [label,a]=groups[group][2][leaf],night=idx===2||idx===7
+ if(a.studies){
+  const study=a.studies.find(item=>item.id===studyId)||a.studies[0]
+  a={...study,venue:a.venue,badge:a.badge,disclaimer:a.disclaimer}
+  label=study.model
+ }
  cover.className=night?'':'light'
  cover.innerHTML='<small>'+groups[group][1].toUpperCase()+'　 /　 XIYUE ZHANG</small><h1>'+label+'<b>.</b></h1><p>'+groups[group][0]+'</p><button class=cta onclick="readMore()">向下阅读　↓</button>'
  if(!keep)layer=0
@@ -186,10 +193,11 @@ function route(){dirty=true;side.classList.remove('expanded')
  const legacy={research:1,quant:4,projects:7,education:3,tutorials:2}
  if(legacy[location.hash.slice(1)])history.replaceState(null,'','#graph/'+legacy[location.hash.slice(1)]+'/0')
 
- let [v,i,j,r]=location.hash.slice(1).split('/'),wasReading=!reader.hidden||u>0
+ let [v,i,j,r,study]=location.hash.slice(1).split('/'),wasReading=!reader.hidden||u>0
  if(v==='classic'){location.replace(original.href);return}group=Object.hasOwn(groups,i)?Number(i):-1;leaf=group>=0&&groups[group][2][j]?Number(j):0
  if(group!==3){atlas.hidden=true;document.body.classList.remove('edu');fromHub=null}
  else {u=0;stage=0}
+ studyId=study||''
  let deep=group>=0&&r==='read'&&[1,2,4,7].includes(group)
  reader.hidden=true;document.body.classList.remove('reading','night')
  menu.hidden=deep;back.hidden=!deep
@@ -203,7 +211,7 @@ function route(){dirty=true;side.classList.remove('expanded')
 function begin(){stage=0;idx=-1;space.hidden=false}
 onhashchange=route
 onkeydown=e=>{if(e.key==='Escape'&&!zoomBox.open){if(!reader.hidden||stage===1)exitRead();else home()}}
-document.addEventListener('click',e=>{if(e.target.matches('#side img,#classic article img,#content img')){zoomBox.querySelector('img').src=e.target.src;zoomBox.showModal()}})
+document.addEventListener('click',e=>{if(e.target.matches('#side .fig img,#content img')){zoomBox.querySelector('img').src=e.target.src;zoomBox.showModal()}})
 function branches(now){
  if(group<0||space.hidden)return
  let x=mobile?w*.5:w*.315,y=mobile?h*.274:h*.49,n=leaves.children.length-1

@@ -100,14 +100,48 @@
             tab: "量函科技 · 选股与 ETF 轮动",
             venue: "量函科技 · 量化研究实习",
             badge: "2026.11 – 至今",
-            title: "时序图神经网络尾盘选股与 GRU 行业 ETF 轮动",
-            figures: [
-              {"tab": "中证 800 · 架构", "src": "assets/lianghan_csi_overview.png", "alt": "M3 时序图神经网络：五日量价特征、行业有向图、联合反向择时与尾盘下单流程。", "cap": "M3 时序图神经网络：五日量价特征、行业有向图、联合反向择时与尾盘下单流程。"},
-              {"tab": "中证 800 · 回测", "src": "assets/lianghan_csi.png", "alt": "中证 800 尾盘选股与中证 800 指数的净值、回撤、累计收益差及月度收益", "cap": "中证 800 尾盘选股与中证 800 指数的净值、回撤、累计收益差及月度收益"},
-              {"tab": "行业 ETF · 架构", "src": "assets/lianghan_gru_overview.png", "alt": "EH7 + BOCPD：GRU 评分、相关性去重、五组错峰轮动与新仓预算。", "cap": "EH7 + BOCPD：GRU 评分、相关性去重、五组错峰轮动与新仓预算。"},
-              {"tab": "行业 ETF · 回测", "src": "assets/lianghan_gru.png", "alt": "行业 ETF 轮动与两组等权基准的净值、回撤、累计收益差及月度收益。等权基准未扣交易费用。", "cap": "行业 ETF 轮动与两组等权基准的净值、回撤、累计收益差及月度收益。等权基准未扣交易费用。"}
+            studies: [
+              {
+                "id": "csi800",
+                "title": "中证 800 尾盘选股",
+                "model": "M3 · Temporal GNN",
+                "summary": "时序图神经网络（M3）融合五日量价特征和行业有向图，在中证 800 与中证 1000 成分股上联合训练，14:55 仅在中证 800 内排序。依据前一日的评分差和补涨信号调整新单预算。扣费年化收益 43.46%，最大回撤 9.51%，夏普比率 2.21。",
+                "figures": [
+                  {
+                    "tab": "中证 800 · 架构",
+                    "src": "assets/lianghan_csi_overview.png",
+                    "alt": "M3 时序图神经网络：五日量价特征、行业有向图、联合反向择时与尾盘下单流程。",
+                    "cap": "M3 时序图神经网络：五日量价特征、行业有向图、联合反向择时与尾盘下单流程。"
+                  },
+                  {
+                    "tab": "中证 800 · 回测",
+                    "src": "assets/lianghan_csi.png",
+                    "alt": "中证 800 尾盘选股与中证 800 指数的净值、回撤、累计收益差及月度收益",
+                    "cap": "中证 800 尾盘选股与中证 800 指数的净值、回撤、累计收益差及月度收益"
+                  }
+                ]
+              },
+              {
+                "id": "etf",
+                "title": "行业 ETF 五日轮动",
+                "model": "GRU · BOCPD",
+                "summary": "共享 GRU 对历史候选池中的 591 只 ETF 逐日评分，按残差相关性去重，分五组错峰轮动。贝叶斯在线变点检测（BOCPD）识别行业排名变化，在排名不稳定时暂停新买入股票 ETF。扣费年化收益 30.80%，最大回撤 10.53%，夏普比率 1.65。",
+                "figures": [
+                  {
+                    "tab": "行业 ETF · 架构",
+                    "src": "assets/lianghan_gru_overview.png",
+                    "alt": "EH7 + BOCPD：GRU 评分、相关性去重、五组错峰轮动与新仓预算。",
+                    "cap": "EH7 + BOCPD：GRU 评分、相关性去重、五组错峰轮动与新仓预算。"
+                  },
+                  {
+                    "tab": "行业 ETF · 回测",
+                    "src": "assets/lianghan_gru.png",
+                    "alt": "行业 ETF 轮动与两组等权基准的净值、回撤、累计收益差及月度收益。等权基准未扣交易费用。",
+                    "cap": "行业 ETF 轮动与两组等权基准的净值、回撤、累计收益差及月度收益。等权基准未扣交易费用。"
+                  }
+                ]
+              }
             ],
-            summary: "<strong>中证 800 尾盘选股。</strong>时序图神经网络（M3）融合五日量价特征和行业有向图，在中证 800 与中证 1000 成分股上联合训练，14:55 仅在中证 800 内排序。依据前一日的评分差和补涨信号调整新单预算。扣费年化收益 43.46%，最大回撤 9.51%，夏普比率 2.21。<br><br><strong>行业 ETF 五日轮动。</strong>共享 GRU 对历史候选池中的 591 只 ETF 逐日评分，按残差相关性去重，分五组错峰轮动。贝叶斯在线变点检测（BOCPD）识别行业排名变化，在排名不稳定时暂停新买入股票 ETF。扣费年化收益 30.80%，最大回撤 10.53%，夏普比率 1.65。",
             disclaimer: "历史模拟区间为 2025-01-02 至 2026-10-30，共 441 个交易日。该区间也用于规则比较，收益不代表实盘表现。",
           }
         ]
@@ -233,14 +267,48 @@
             tab: "Lianghan · Stocks & ETFs",
             venue: "Lianghan Technology · Quantitative Research Intern",
             badge: "Nov 2026 – Present",
-            title: "CSI 800 stock selection with a temporal GNN and sector ETF rotation with a GRU",
-            figures: [
-              {"tab": "CSI 800 · Model", "src": "assets/lianghan_csi_overview.png", "alt": "M3 temporal GNN: five-day inputs, directed industry links, timing signals and closing orders.", "cap": "M3 temporal GNN: five-day inputs, directed industry links, timing signals and closing orders."},
-              {"tab": "CSI 800 · Backtest", "src": "assets/lianghan_csi.png", "alt": "CSI 800 stock selection vs. CSI 800 Index: wealth, drawdown, cumulative return gap and monthly returns", "cap": "CSI 800 stock selection vs. CSI 800 Index: wealth, drawdown, cumulative return gap and monthly returns"},
-              {"tab": "ETF · Model", "src": "assets/lianghan_gru_overview.png", "alt": "EH7 + BOCPD: GRU scoring, correlation filtering, staggered rotation across five sleeves and entry budgets.", "cap": "EH7 + BOCPD: GRU scoring, correlation filtering, staggered rotation across five sleeves and entry budgets."},
-              {"tab": "ETF · Backtest", "src": "assets/lianghan_gru.png", "alt": "ETF rotation vs. two equal-weight benchmarks: wealth, drawdown, cumulative return gaps and monthly returns. Benchmarks exclude trading costs.", "cap": "ETF rotation vs. two equal-weight benchmarks: wealth, drawdown, cumulative return gaps and monthly returns. Benchmarks exclude trading costs."}
+            studies: [
+              {
+                "id": "csi800",
+                "title": "CSI 800 stock selection",
+                "model": "M3 · Temporal GNN",
+                "summary": "I trained a temporal graph neural network (M3) on CSI 800 and CSI 1000 constituents using five days of price and volume data and directed industry links. At 14:55, the model ranked CSI 800 stocks. Prior-day score gaps and catch-up signals determined new order sizes. The backtest returned 43.46% annualized after costs, with a 9.51% maximum drawdown and a Sharpe ratio of 2.21.",
+                "figures": [
+                  {
+                    "tab": "CSI 800 · Model",
+                    "src": "assets/lianghan_csi_overview.png",
+                    "alt": "M3 temporal GNN: five-day inputs, directed industry links, timing signals and closing orders.",
+                    "cap": "M3 temporal GNN: five-day inputs, directed industry links, timing signals and closing orders."
+                  },
+                  {
+                    "tab": "CSI 800 · Backtest",
+                    "src": "assets/lianghan_csi.png",
+                    "alt": "CSI 800 stock selection vs. CSI 800 Index: wealth, drawdown, cumulative return gap and monthly returns",
+                    "cap": "CSI 800 stock selection vs. CSI 800 Index: wealth, drawdown, cumulative return gap and monthly returns"
+                  }
+                ]
+              },
+              {
+                "id": "etf",
+                "title": "Five-day ETF rotation",
+                "model": "GRU · BOCPD",
+                "summary": "A shared GRU scored eligible funds from a historical universe of 591 sector and thematic ETFs. I filtered funds by residual correlation and staggered rebalancing across five sleeves. Bayesian online change-point detection (BOCPD) paused new equity ETF purchases when sector rankings became unstable. The backtest returned 30.80% annualized after costs, with a 10.53% maximum drawdown and a Sharpe ratio of 1.65.",
+                "figures": [
+                  {
+                    "tab": "ETF · Model",
+                    "src": "assets/lianghan_gru_overview.png",
+                    "alt": "EH7 + BOCPD: GRU scoring, correlation filtering, staggered rotation across five sleeves and entry budgets.",
+                    "cap": "EH7 + BOCPD: GRU scoring, correlation filtering, staggered rotation across five sleeves and entry budgets."
+                  },
+                  {
+                    "tab": "ETF · Backtest",
+                    "src": "assets/lianghan_gru.png",
+                    "alt": "ETF rotation vs. two equal-weight benchmarks: wealth, drawdown, cumulative return gaps and monthly returns. Benchmarks exclude trading costs.",
+                    "cap": "ETF rotation vs. two equal-weight benchmarks: wealth, drawdown, cumulative return gaps and monthly returns. Benchmarks exclude trading costs."
+                  }
+                ]
+              }
             ],
-            summary: "<strong>CSI 800 stock selection.</strong> I trained a temporal graph neural network (M3) on CSI 800 and CSI 1000 constituents using five days of price and volume data and directed industry links. At 14:55, the model ranked CSI 800 stocks. Prior-day score gaps and catch-up signals determined new order sizes. The backtest returned 43.46% annualized after costs, with a 9.51% maximum drawdown and a Sharpe ratio of 2.21.<br><br><strong>Five-day ETF rotation.</strong> A shared GRU scored eligible funds from a historical universe of 591 sector and thematic ETFs. I filtered funds by residual correlation and staggered rebalancing across five sleeves. Bayesian online change-point detection (BOCPD) paused new equity ETF purchases when sector rankings became unstable. The backtest returned 30.80% annualized after costs, with a 10.53% maximum drawdown and a Sharpe ratio of 1.65.",
             disclaimer: "Historical simulation from 2 Jan 2025 to 30 Oct 2026 (441 trading days). This period also informed rule comparisons. Results do not represent live trading.",
           }
         ]
@@ -286,6 +354,15 @@
       },
       footerLeft: "© 2026 Xiyue Zhang (张曦月) · Fudan University"
     }
+  };
+
+  window.strategyCards = function (strat, lang, classic = false) {
+    const base = classic ? "index.html?lang=" + lang : "";
+    return '<div class="strategy-cards">' + strat.studies.map(item =>
+      '<a class="strategy-card" href="' + base + '#graph/4/1/read/' + item.id + '">' +
+      '<img src="' + item.figures[0].src + '" alt="">' +
+      '<span><small>' + item.model + '</small><strong>' + item.title + '</strong></span><b aria-hidden="true">→</b></a>'
+    ).join("") + '</div>';
   };
 
   if (document.documentElement.hasAttribute("data-graph")) {
@@ -370,7 +447,7 @@
     if (!wrap) return;
 
     const strat = q.strategies[state.stratIdx] || q.strategies[0];
-    const figs = strat.figures;
+    const figs = strat.figures || [];
     const fIdx = Math.min(state.stratFigIdx, figs.length - 1);
     const activeFig = figs[fIdx];
 
@@ -378,7 +455,7 @@
       return '<button type="button" class="strat-tab ' + (i === state.stratIdx ? "active" : "") + '" data-strat-idx="' + i + '">' + s.tab + "</button>";
     }).join("");
 
-    const figTabsHtml = figs.length > 1
+    const figTabsHtml = !figs.length ? "" : figs.length > 1
       ? figs.map(function (f, i) {
           return '<button type="button" class="fig-tab ' + (i === fIdx ? "active" : "") + '" data-sfig-idx="' + i + '">' + f.tab + "</button>";
         }).join("")
@@ -391,6 +468,7 @@
           '<span class="pub-venue-tag" style="color:var(--teal);">' + strat.venue + "</span>" +
           '<span class="pub-status-chip">' + strat.badge + "</span>" +
         "</div>" +
+        (strat.studies ? window.strategyCards(strat, state.lang, true) :
         '<h3 class="pub-spotlight-title" style="font-size:18.5px; margin-bottom:12px;">' + strat.title + "</h3>" +
         '<div class="pub-fig-stage" id="quant-fig-stage" data-zoom-src="' + activeFig.src + '" data-zoom-cap="' + activeFig.cap + '">' +
           '<img id="quant-fig-img" src="' + activeFig.src + '" alt="' + activeFig.alt + '" loading="lazy" />' +
@@ -399,7 +477,7 @@
           '<div class="fig-tabs">' + figTabsHtml + "</div>" +
           '<span class="fig-zoom-note">' + q.zoomNote + "</span>" +
         "</div>" +
-        '<p class="pub-summary" style="margin-bottom:6px;">' + strat.summary + "</p>" +
+        '<p class="pub-summary" style="margin-bottom:6px;">' + strat.summary + "</p>") +
         '<div class="quant-disclaimer">' + (strat.disclaimer || q.disclaimer) + "</div>" +
       "</article>";
 

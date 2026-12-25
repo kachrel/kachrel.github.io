@@ -1,0 +1,10 @@
+﻿.strategy-cards{display:grid;gap:14px;margin:18px 0}
+.strategy-card{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--rule,#dce5ee);border-radius:12px;background:var(--surface,#fff);color:inherit;text-decoration:none}
+.strategy-card:hover,.strategy-card:focus-visible{border-color:var(--teal,#1d8f82);box-shadow:0 4px 14px #16284c10}
+.strategy-card span{flex:1;min-width:0}
+.strategy-card small{color:var(--teal,#1d786e);font:12px Consolas,monospace}
+.strategy-card strong{display:block;margin-top:6px;font:600 16px/1.35 "Segoe UI","Microsoft Yahei",sans-serif;letter-spacing:0}
+.strategy-card b{color:var(--crimson,#c23652)}
+#side .strategy-card img,.strategy-card img{width:31%;height:auto;object-fit:contain;cursor:pointer}
+.quant-showcase .strategy-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.quant-showcase .strategy-cards{grid-template-columns:1fr}.strategy-card{padding:10px;gap:10px}.strategy-card strong{font-size:14px}}
