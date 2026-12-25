@@ -60,3 +60,17 @@ header{white-space:nowrap;gap:8px}header strong{white-space:nowrap}#intro{backgr
 #switcher #demos:hover{text-decoration:underline}
 @media(max-width:420px){#switcher a,#switcher button{padding:8px 7px;font-size:11px}header strong{font-size:16px}}
 @media(max-width:760px){header:has(#back:not([hidden])) #demos{display:none}}
+
+header strong{order:3}
+header #menu{order:1}
+header #back{order:2}
+header strong button{display:block;text-align:right;line-height:1.05;letter-spacing:-.025em;padding:0}
+.flux-note{display:block;margin-top:4px;font:500 11px/1.15 system-ui,sans-serif;letter-spacing:.01em;opacity:.8}
+.flux-note::after{content:"Flux 连接物理通量、图上信息流和市场订单流。"}
+:lang(en)>.flux-note::after{content:"Flux connects matter, graphs and markets."}
+@media(max-width:959px),(max-height:550px){
+ .flux-note{font-size:10px}
+ .flux-note::after{content:"物质 · 图谱 · 市场"}
+ :lang(en)>.flux-note::after{content:"Matter · Graphs · Markets"}
+}
+@media(max-width:420px){.flux-note{font-size:9px;letter-spacing:-.02em}}
