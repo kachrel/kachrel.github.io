@@ -373,7 +373,7 @@
   const state = {
     lang: "zh",
     theme: "light",
-    stratIdx: 0,
+    stratIdx: 1,
     stratFigIdx: 0
   };
 
@@ -453,7 +453,7 @@
 
     const stratTabsHtml = q.strategies.map(function (s, i) {
       return '<button type="button" class="strat-tab ' + (i === state.stratIdx ? "active" : "") + '" data-strat-idx="' + i + '">' + s.tab + "</button>";
-    }).join("");
+    }).reverse().join("");
 
     const figTabsHtml = !figs.length ? "" : figs.length > 1
       ? figs.map(function (f, i) {

@@ -138,7 +138,8 @@ function pageState(g=group,l=leaf,read=false){return 'graph'+(g<0?'':'/'+g+'/'+l
 function jump(key){if(location.hash.slice(1)===key)route();else location.hash=key}
 function home(){reset();jump('graph')}
 
-function openGroup(i,j=0){jump(pageState(i,j))}
+function firstLeaf(i){return i===4?1:0}
+function openGroup(i,j=firstLeaf(i)){jump(pageState(i,j))}
 function dive(i,j){savedTop=side.scrollTop;jump(pageState(i,j,true))}
 function exitRead(){jump(pageState())}
 function go(i){if(i===2)dive(2,0);else openGroup(i)}
@@ -166,9 +167,11 @@ function preview(i,j){
 function showPanel(keep=false){
  if(group===3){education();return}
  let [name,en,children]=groups[group];if(!keep)chart=0
- leaves.innerHTML='<button class=root onclick="home()">'+name+' ×</button>'+children.map(([n],j)=>'<button class="'+(j===leaf?'active':'')+'" onclick="openGroup('+group+','+j+')">'+n+'</button>').join('')
+ const ordered=children.map(([n],j)=>({n,j}))
+ if(group===4)ordered.reverse()
+ leaves.innerHTML='<button class=root onclick="home()">'+name+' ×</button>'+ordered.map(({n,j})=>'<button class="'+(j===leaf?'active':'')+'" onclick="openGroup('+group+','+j+')">'+n+'</button>').join('')
  leaves.style.setProperty('--ink',pts[activeHub].color)
- side.innerHTML='<button class=expand onclick="side.classList.toggle(&quot;expanded&quot;);this.textContent=side.classList.contains(&quot;expanded&quot;)?this.dataset.less:this.dataset.more" data-more="'+tr('展开 ↑','Expand ↑')+'" data-less="'+tr('收起 ↓','Collapse ↓')+'">'+tr('展开 ↑','Expand ↑')+'</button><button class=close onclick="home()">关闭 ×</button><small>'+en.toUpperCase()+'</small><h2>'+name+'</h2>'+children.map(([n],j)=>'<button class="tab '+(leaf===j?'selected':'')+'" onclick="openGroup('+group+','+j+')">'+n+'</button>').join('')+'<hr>'+preview(group,leaf)
+ side.innerHTML='<button class=expand onclick="side.classList.toggle(&quot;expanded&quot;);this.textContent=side.classList.contains(&quot;expanded&quot;)?this.dataset.less:this.dataset.more" data-more="'+tr('展开 ↑','Expand ↑')+'" data-less="'+tr('收起 ↓','Collapse ↓')+'">'+tr('展开 ↑','Expand ↑')+'</button><button class=close onclick="home()">关闭 ×</button><small>'+en.toUpperCase()+'</small><h2>'+name+'</h2>'+ordered.map(({n,j})=>'<button class="tab '+(leaf===j?'selected':'')+'" onclick="openGroup('+group+','+j+')">'+n+'</button>').join('')+'<hr>'+preview(group,leaf)
  side.querySelector('.close').textContent=tr('关闭 ×','Close ×');if(!keep){side.scrollTop=0;side.classList.remove('expanded')}
  const expand=side.querySelector('.expand')
  expand.textContent=side.classList.contains('expanded')?expand.dataset.less:expand.dataset.more
@@ -191,10 +194,11 @@ function render(keep=false){
 }
 function route(){dirty=true;side.classList.remove('expanded')
  const legacy={research:1,quant:4,projects:7,education:3,tutorials:2}
- if(legacy[location.hash.slice(1)])history.replaceState(null,'','#graph/'+legacy[location.hash.slice(1)]+'/0')
+ const target=legacy[location.hash.slice(1)]
+ if(target)history.replaceState(null,'','#'+pageState(target,firstLeaf(target)))
 
  let [v,i,j,r,study]=location.hash.slice(1).split('/'),wasReading=!reader.hidden||u>0
- if(v==='classic'){location.replace(original.href);return}group=Object.hasOwn(groups,i)?Number(i):-1;leaf=group>=0&&groups[group][2][j]?Number(j):0
+ if(v==='classic'){location.replace(original.href);return}group=Object.hasOwn(groups,i)?Number(i):-1;leaf=group>=0&&groups[group][2][j]?Number(j):firstLeaf(group)
  if(group!==3){atlas.hidden=true;document.body.classList.remove('edu');fromHub=null}
  else {u=0;stage=0}
  studyId=study||''

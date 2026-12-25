@@ -59,6 +59,16 @@
       ],
       work: [
         {
+          org: "Lianghan Technology",
+          role: "Quantitative Research Intern, Shanghai",
+          date: "Nov 2026 – Present",
+          bullets: [
+            "Built a <strong>temporal graph neural network</strong> using five days of price and volume data and directed industry links. Trained on CSI 800 and CSI 1000 constituents, then ranked CSI 800 stocks at 14:55 and scaled new orders using prior-day signals.",
+            "Ranked <strong>591 historical sector and thematic ETFs</strong> with a shared GRU. Filtered correlated funds, staggered trades across five sleeves and used Bayesian online change-point detection to pause entries when sector leadership became unstable.",
+            "<strong>Historical backtests</strong> over 441 trading days yielded annualized net returns of <strong>43.46%</strong> for CSI 800 stock selection and <strong>30.80%</strong> for ETF rotation, with maximum drawdowns of <strong>9.51%</strong> and <strong>10.53%</strong>, respectively. The same period was used to compare rules."
+          ]
+        },
+        {
           org: "Gaowei Private Fund",
           role: "Quantitative Research Intern, Shanghai",
           date: "2026.08 – 2026.11",
@@ -67,16 +77,6 @@
             "Constructed an <strong>execution-constrained Top-50 portfolio</strong> integrating a 15-feature next-window tradability predictor and EWMA rank smoothing (5-day half-life) under limit-up/down, T+1, 5% volume participation, commissions, stamp duty, and dynamic half-spread; achieved <strong>225.70% cumulative net return</strong> (26.60% ann., Sharpe 0.998, 4.40% daily turnover, ~+230pct over CSI 300);",
             "Benchmarked LightGBM against a <strong>13-group Factor Transformer with 10% lower-tail classification</strong>, reducing tail holding weight from 5.78%–9.64% to 1.18%–1.35% and achieving <strong>Sharpe 1.158</strong> with MaxDD narrowed to <strong>-25.32%</strong>;",
             "Conducted <strong>GP+EI Bayesian HPO</strong> (100 LightGBM / 60 Transformer trials, OOF IC 0.1174 / 0.0879) and diagnosed signal-to-portfolio decay, validating <strong>LambdaRank</strong> to lift 2021–2024 baseline Sharpe from 0.848 to 1.076."
-          ]
-        },
-        {
-          org: "Lianghan Technology",
-          role: "Quantitative Research Intern, Shanghai",
-          date: "Nov 2026 – Present",
-          bullets: [
-            "Built a <strong>temporal graph neural network</strong> using five days of price and volume data and directed industry links. Trained on CSI 800 and CSI 1000 constituents, then ranked CSI 800 stocks at 14:55 and scaled new orders using prior-day signals.",
-            "Ranked <strong>591 historical sector and thematic ETFs</strong> with a shared GRU. Filtered correlated funds, staggered trades across five sleeves and used Bayesian online change-point detection to pause entries when sector leadership became unstable.",
-            "<strong>Historical backtests</strong> over 441 trading days yielded annualized net returns of <strong>43.46%</strong> for CSI 800 stock selection and <strong>30.80%</strong> for ETF rotation, with maximum drawdowns of <strong>9.51%</strong> and <strong>10.53%</strong>, respectively. The same period was used to compare rules."
           ]
         }
       ],
@@ -194,16 +194,6 @@
       ],
       work: [
         {
-          org: "高维基金",
-          role: "量化研究实习生，上海",
-          date: "2026.08 – 2026.11",
-          bullets: [
-            "<strong>开盘首窗口多因子体系：</strong>以 10:00 为决策时点构建 <strong>1,913 维特征</strong>（91 维首半小时量价、1,051 维公式因子、771 维前日日频），按行业与 log 市值中性化；全 A 可交易池 2020–2024 五折扩展 OOF 日频 Pearson IC 由 <strong>0.0950 提至 0.1123</strong>（Rank IC 0.0596 → 0.0685，+18%）；",
-            "<strong>全约束组合构建与回放：</strong>结合 15 维可买概率预测与 EWMA 排名平滑（5 日半衰期），纳入涨跌停、T+1、5% 成交量参与率、双边佣金、卖出印花税及动态半价差约束，主策略 2020–2024 扣费净收益 <strong>225.70%</strong>（年化 26.60%、Sharpe 0.998、日均换手 4.40%，相对沪深 300 超额约 230pct）；",
-            "<strong>下尾风控与贝叶斯优化：</strong>对比 LightGBM 与 <strong>13 组因子 Transformer + 10% 下尾二分类</strong>，将尾部持仓权重由 5.78%–9.64% 降至 1.18%–1.35%，达到 <strong>Sharpe 1.158、最大回撤 -25.32%</strong>；以 <strong>GP+EI 贝叶斯超参优化</strong>（100 / 60 组）将 OOF IC 提至 0.1174 / 0.0879，并验证 <strong>LambdaRank</strong> 将 2021–2024 基线 Sharpe 由 0.848 提至 1.076。"
-          ]
-        },
-        {
           org: "量函科技有限公司",
           role: "量化研究实习生，上海",
           date: "2026.11 – 至今",
@@ -211,6 +201,16 @@
             "<strong>中证 800 尾盘选股</strong>：在中证 800 与中证 1000 成分股上联合训练时序图神经网络，融合近五日量价特征与行业有向图，14:55 在中证 800 内排序，依据前一日的评分差和补涨信号调整新单预算。",
             "<strong>行业 ETF 五日轮动</strong>：以 591 只行业与主题 ETF 为历史候选池，用共享 GRU 评分，按残差相关性去重，分五组错峰轮动。利用贝叶斯在线变点检测跟踪行业动量排名，排名不稳时暂停新开仓。",
             "<strong>历史回测</strong>：在用于规则比较的 441 个交易日内，尾盘选股和 ETF 轮动的扣费年化收益分别为 <strong>43.46%</strong>、<strong>30.80%</strong>，最大回撤分别为 <strong>9.51%</strong>、<strong>10.53%</strong>。"
+          ]
+        },
+        {
+          org: "高维基金",
+          role: "量化研究实习生，上海",
+          date: "2026.08 – 2026.11",
+          bullets: [
+            "<strong>开盘首窗口多因子体系：</strong>以 10:00 为决策时点构建 <strong>1,913 维特征</strong>（91 维首半小时量价、1,051 维公式因子、771 维前日日频），按行业与 log 市值中性化；全 A 可交易池 2020–2024 五折扩展 OOF 日频 Pearson IC 由 <strong>0.0950 提至 0.1123</strong>（Rank IC 0.0596 → 0.0685，+18%）；",
+            "<strong>全约束组合构建与回放：</strong>结合 15 维可买概率预测与 EWMA 排名平滑（5 日半衰期），纳入涨跌停、T+1、5% 成交量参与率、双边佣金、卖出印花税及动态半价差约束，主策略 2020–2024 扣费净收益 <strong>225.70%</strong>（年化 26.60%、Sharpe 0.998、日均换手 4.40%，相对沪深 300 超额约 230pct）；",
+            "<strong>下尾风控与贝叶斯优化：</strong>对比 LightGBM 与 <strong>13 组因子 Transformer + 10% 下尾二分类</strong>，将尾部持仓权重由 5.78%–9.64% 降至 1.18%–1.35%，达到 <strong>Sharpe 1.158、最大回撤 -25.32%</strong>；以 <strong>GP+EI 贝叶斯超参优化</strong>（100 / 60 组）将 OOF IC 提至 0.1174 / 0.0879，并验证 <strong>LambdaRank</strong> 将 2021–2024 基线 Sharpe 由 0.848 提至 1.076。"
           ]
         }
       ],
